@@ -140,6 +140,9 @@
 
 .career-image-container {
   height: 200px;
+  /* Reserve the badge row so a long school name never touches the shield. */
+  padding-top: 40px;
+  box-sizing: border-box;
   background-color: var(--color-gray-light);
   position: relative;
   overflow: hidden;
