@@ -1,20 +1,15 @@
-import { schoolShieldPath, schoolFullName } from '../data/schools.js';
+import { schoolFullName } from '../data/schools.js';
 
 export function createCareerCard(career) {
   const isFeatured = career.featured ? 'featured' : '';
-  const shieldSrc = schoolShieldPath(career.school);
-  // If the shield file is missing (owner replaced/deleted it), hide the image
-  // instead of showing a broken-image icon; the school badge still names the school.
-  const shield = shieldSrc
-    ? `<img class="career-shield" src="${shieldSrc}" alt="Escudo de la Escuela de ${career.school}" width="112" height="112" loading="lazy" onerror="this.hidden=true">`
-    : '';
-
+  // Per-career photo: public/careers/<career-id>.jpg. If it is missing the image is
+  // hidden and the CSS placeholder (gray + faint UDI logo) shows instead.
   return `
     <article class="career-card ${isFeatured}" data-school="${career.school}">
       <div class="career-image-container">
+        <img class="career-photo" src="/careers/${career.id}.jpg" alt="" width="400" height="200" loading="lazy" onerror="this.hidden=true">
         <div class="career-overlay"></div>
         <div class="career-badge">${schoolFullName(career.school)}</div>
-        ${shield}
       </div>
       <div class="career-info">
         <h3 class="career-name">${career.name}</h3>
