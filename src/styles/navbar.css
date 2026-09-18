@@ -67,11 +67,13 @@
   /* Long CTA copy must wrap, never overflow or be shortened. */
   white-space: normal;
   text-wrap: balance;
+  min-width: 180px;
   max-width: 240px;
+  flex-shrink: 0;
   line-height: 1.25;
   text-align: center;
   hyphens: auto;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .nav-list > li {
@@ -87,12 +89,6 @@
 
   .nav-link {
     font-size: 0.8rem;
-  }
-
-  .nav-btn {
-    max-width: 180px;
-    font-size: 0.7rem;
-    padding: 8px 12px;
   }
 }
 
@@ -203,10 +199,12 @@
   .nav-menu > .nav-btn {
     flex-shrink: 0;
     width: 100%;
+    min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
+    overflow-wrap: anywhere;
   }
-  
+
   .nav-menu.active {
     left: 0;
   }

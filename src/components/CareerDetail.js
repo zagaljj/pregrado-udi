@@ -106,7 +106,7 @@ export function renderCareerDetail(id) {
                       ${sem.subjects.map(sub => `<li>${sub}</li>`).join('')}
                     </ul>
                   </div>
-                `).join('') : '<p>Consultá la plan de estudios con un asesor.</p>'}
+                `).join('') : '<p>Consultá el plan de estudios con un asesor.</p>'}
               </div>
             </div>
           </div>
