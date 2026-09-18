@@ -81,7 +81,7 @@
 }
 
 /* Tighten the row on narrow desktops so 5 items + CTA still fit */
-@media (min-width: 769px) and (max-width: 1200px) {
+@media (min-width: 961px) and (max-width: 1200px) {
   .nav-menu,
   .nav-list {
     gap: var(--spacing-md);
@@ -177,7 +177,7 @@
   padding-left: 25px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .nav-menu {
     position: fixed;
     top: var(--header-height);
