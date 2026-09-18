@@ -1,6 +1,38 @@
-import { fetchLatestNews } from '../lib/news.js';
+import { INSTAGRAM_HANDLE, INSTAGRAM_PROFILE_URL } from '../config/social.js';
+import { isInstagramWidgetConfigured, mountInstagramWidget } from '../lib/instagramWidget.js';
 
-function renderShell(bodyHtml) {
+const INSTAGRAM_ICON = `
+  <svg class="ig-fallback-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+    <circle cx="12" cy="12" r="4"></circle>
+    <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"></circle>
+  </svg>`;
+
+function renderFallback() {
+  return `
+    <a class="ig-fallback" href="${INSTAGRAM_PROFILE_URL}" target="_blank" rel="noopener noreferrer">
+      ${INSTAGRAM_ICON}
+      <span class="ig-fallback-text">
+        <strong>Seguinos en Instagram ${INSTAGRAM_HANDLE}</strong>
+        <span>Mirá las últimas novedades de nuestra comunidad universitaria.</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>`;
+}
+
+function renderStage() {
+  // Fixed-height stage (see news.css) reserves the space so the widget
+  // rendering in does not shift the layout.
+  return `
+    <div class="ig-stage" aria-busy="true">
+      <div class="ig-skeleton" aria-hidden="true">
+        ${'<span class="ig-skeleton-tile"></span>'.repeat(6)}
+      </div>
+      <div class="ig-embed"></div>
+    </div>`;
+}
+
+function renderSection(configured) {
   return `
     <section id="actualidad" class="news-section section-padding">
       <div class="container">
@@ -10,69 +42,47 @@ function renderShell(bodyHtml) {
           <p class="section-subtitle">Mantenete al tanto de los logros, eventos y el día a día de nuestra comunidad universitaria.</p>
         </div>
 
-        ${bodyHtml}
+        <div class="ig-feed">
+          ${configured ? renderStage() : ''}
+          ${renderFallback()}
+        </div>
       </div>
     </section>
   `;
 }
 
-function renderLoading() {
-  return renderShell(`
-    <div class="news-grid news-grid--loading" aria-live="polite" aria-busy="true">
-      <p class="news-status">Cargando noticias…</p>
-    </div>
-  `);
-}
-
-function renderEmpty() {
-  return renderShell(`
-    <div class="news-grid news-grid--empty" aria-live="polite">
-      <p class="news-status">Todavía no hay noticias publicadas. Volvé a visitarnos pronto.</p>
-    </div>
-  `);
-}
-
-function renderNews(news) {
-  return renderShell(`
-    <div class="news-grid">
-      ${news.map(item => `
-        <article class="news-card">
-          <div class="news-image">
-            <img src="${item.image}" alt="${item.title}" loading="lazy">
-            <span class="news-category">${item.category}</span>
-          </div>
-          <div class="news-body">
-            <span class="news-date">${item.date}</span>
-            <h3 class="news-card-title">${item.title}</h3>
-            <p class="news-excerpt">${item.excerpt}</p>
-            <a href="#" class="news-link">Leer más <span class="arrow">→</span></a>
-          </div>
-        </article>
-      `).join('')}
-    </div>
-
-    <div class="news-footer">
-      <a href="#" class="btn-secondary">Ver todas las noticias</a>
-    </div>
-  `);
-}
-
-export async function initNewsSection() {
+export function initNewsSection() {
   const container = document.querySelector('#news-section-container');
   if (!container) return;
 
-  // Render a loading state immediately, then fetch. `fetchLatestNews()`
-  // never rejects — it resolves to `[]` on any error, missing env vars, or
-  // an empty dataset, so the empty-state branch also covers failures
-  // (spec: content-data / "Sanity fetch failure" — must degrade gracefully,
-  // never crash the page).
-  container.innerHTML = renderLoading();
+  // Idempotent: never re-render (and re-embed) an already mounted section.
+  if (container.querySelector('#actualidad')) return;
 
-  const news = await fetchLatestNews();
+  const configured = isInstagramWidgetConfigured();
+  container.innerHTML = renderSection(configured);
 
-  // Guard against the container having been removed/replaced (e.g. a route
-  // re-render) while the fetch was in flight.
-  if (!document.body.contains(container)) return;
+  // Unconfigured: fallback card only, no skeleton, no third-party script.
+  if (!configured) return;
 
-  container.innerHTML = news.length > 0 ? renderNews(news) : renderEmpty();
+  const stage = container.querySelector('.ig-stage');
+  const embedHost = container.querySelector('.ig-embed');
+  const fallback = container.querySelector('.ig-fallback');
+
+  mountInstagramWidget(embedHost, {
+    onReady() {
+      // A late widget (after the timeout collapsed the stage) must win: restore
+      // the stage and hide the fallback so the two states never both hide.
+      stage.classList.remove('is-collapsed');
+      stage.classList.add('is-ready');
+      stage.removeAttribute('aria-busy');
+      fallback.classList.add('is-hidden');
+    },
+    onFail() {
+      // Collapse the stage without display:none (a late provider can still lay
+      // out inside it) and show the always-present fallback.
+      stage.classList.add('is-collapsed');
+      stage.removeAttribute('aria-busy');
+      fallback.classList.remove('is-hidden');
+    },
+  });
 }
