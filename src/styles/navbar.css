@@ -80,7 +80,7 @@
   flex-shrink: 0;
 }
 
-/* Tighten the row on narrow desktops so 8 items + CTA still fit */
+/* Tighten the row on narrow desktops so 5 items + CTA still fit */
 @media (min-width: 769px) and (max-width: 1200px) {
   .nav-menu,
   .nav-list {

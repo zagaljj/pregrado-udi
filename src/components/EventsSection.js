@@ -14,8 +14,8 @@ export function initEventsSection() {
     ? `<div class="events-grid">
         ${list
           .map(
-            (event) => `
-              <article class="event-card" id="${event.id}">
+            (event, index) => `
+              <article class="event-card" id="evento-${event.id ?? index}-${index}">
                 <p class="event-meta">
                   <span class="event-date">${event.date}</span>
                   <span class="event-location">${event.location}</span>
