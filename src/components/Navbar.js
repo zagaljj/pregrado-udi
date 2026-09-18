@@ -76,7 +76,7 @@ export function initNavbar() {
   dropdowns.forEach(dropdown => {
     const toggle = dropdown.querySelector('.dropdown-toggle');
     toggle.addEventListener('click', (e) => {
-      if (window.innerWidth <= 768) {
+      if (window.innerWidth <= 960) {
         e.preventDefault();
         dropdown.classList.toggle('active');
       }
