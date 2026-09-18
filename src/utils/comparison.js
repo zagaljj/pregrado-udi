@@ -1,4 +1,5 @@
 import { careers } from '../data/careers.js';
+import { schoolFullName } from '../data/schools.js';
 
 /**
  * Pure selector helpers over the existing careers.js data module.
@@ -22,7 +23,7 @@ export function getComparableFields(career) {
   if (!career) return [];
 
   return [
-    { label: 'Escuela', value: career.school },
+    { label: 'Escuela', value: schoolFullName(career.school) },
     { label: 'Duración', value: career.duration },
     { label: 'Título otorgado', value: career.degree },
     { label: 'Modalidad', value: career.modality },

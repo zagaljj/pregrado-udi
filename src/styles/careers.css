@@ -78,7 +78,8 @@
 .showcase-footer {
   display: flex;
   align-items: center;
-  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+  gap: var(--spacing-md) var(--spacing-lg);
 }
 
 .showcase-school {
@@ -86,6 +87,7 @@
   color: var(--color-gray-medium);
   text-transform: uppercase;
   font-size: 0.9rem;
+  overflow-wrap: anywhere;
 }
 
 .showcase-visual {
@@ -140,8 +142,9 @@
 
 .career-image-container {
   height: 200px;
-  /* Reserve the badge row so a long school name never touches the shield. */
-  padding-top: 40px;
+  /* Reserve the badge area: a two-line badge spans top 16px..~54px (2 x 15px lines
+     + 8px padding); with 48px reserved the 112px shield starts at 68px (~14px clearance). */
+  padding-top: 48px;
   box-sizing: border-box;
   background-color: var(--color-gray-light);
   position: relative;
@@ -157,11 +160,15 @@
   right: var(--spacing-md);
   background-color: var(--color-primary);
   color: var(--color-white);
+  max-width: calc(100% - 2 * var(--spacing-md));
   padding: 4px 12px;
   font-size: 0.75rem;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
   font-weight: 700;
   text-transform: uppercase;
-  border-radius: 20px;
+  border-radius: 14px;
   z-index: 2;
 }
 
