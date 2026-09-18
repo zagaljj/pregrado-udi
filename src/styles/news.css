@@ -2,6 +2,12 @@
   background-color: var(--color-white);
 }
 
+/* Hidden on career routes by the router. display:none means the host never
+   intersects, so the lazy widget loader is not triggered while hidden. */
+#news-section-container.is-route-hidden {
+  display: none;
+}
+
 /* Instagram feed: fixed-height stage + skeleton (no layout shift), fallback card. */
 .ig-feed {
   max-width: 960px;

@@ -7,7 +7,7 @@ import { initBecasSection } from './components/BecasSection.js';
 import { initFaqSection } from './components/FaqSection.js';
 import { initEventsSection } from './components/EventsSection.js';
 import { initInstitutionalSection } from './components/InstitutionalSection.js';
-import { initContactSection } from './components/ContactSection.js';
+import { mountContactSection } from './components/ContactSection.js';
 import { initNewsSection } from './components/NewsSection.js';
 import { initWhatsAppButton } from './components/WhatsAppButton.js';
 import { initFooter } from './components/Footer.js';
@@ -23,9 +23,6 @@ export function initHome() {
   // We need to pass the container or use a different pattern
   // For now, let's just make it so they don't clear #app themselves
   const originalApp = document.querySelector('#app');
-
-  // Undo the career-detail page's WhatsApp offset — home has no sticky CTA footer.
-  document.querySelector('.whatsapp-btn')?.classList.remove('whatsapp-btn--raised');
 
   // Surgical update: keep the old content until the new one is ready
   // (In this simple architecture, we just clear and re-render but without the zero-height jump)
@@ -78,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initHome();
   initNewsSection();
-  initContactSection();
+  mountContactSection();
   initFooter();
   initWhatsAppButton();
   initRouter();

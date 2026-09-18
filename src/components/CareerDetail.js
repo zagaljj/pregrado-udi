@@ -1,17 +1,14 @@
 import { careers } from '../data/careers.js';
+import { renderContactForm, bindContactForm } from './contactForm.js';
 
 export function renderCareerDetail(id) {
   const career = careers.find(c => c.id === id);
   const app = document.querySelector('#app');
   
   if (!career) {
-    app.innerHTML = '<div class="container section-padding"><h2>Carrera no encontrada</h2><a href="#">Volver al inicio</a></div>';
+    app.innerHTML = '<div class="career-not-found container section-padding"><h2>Carrera no encontrada</h2><a href="#">Volver al inicio</a></div>';
     return;
   }
-
-  // Raise the WhatsApp button above the sticky CTA footer while this page is mounted
-  // (physical overlap fix, not a z-index issue — see design decision #6).
-  document.querySelector('.whatsapp-btn')?.classList.add('whatsapp-btn--raised');
 
   app.innerHTML = `
     <div class="career-detail-view">
@@ -113,6 +110,17 @@ export function renderCareerDetail(id) {
         </div>
       </section>
 
+      <!-- Embedded inquiry form: the only #contact-form on this route -->
+      <section id="contacto" class="contact-section career-contact section-padding">
+        <div class="container">
+          <div class="career-contact-inner">
+            <h2 class="section-title">Pedí información sobre <span class="text-primary">${career.name}</span></h2>
+            <p class="section-subtitle">Completá el formulario y un asesor se pondrá en contacto con vos para guiarte en el proceso.</p>
+            ${renderContactForm({ preselectedCareer: career.id })}
+          </div>
+        </div>
+      </section>
+
       <!-- Sticky CTA -->
       <div class="sticky-footer">
         <div class="container footer-flex">
@@ -122,6 +130,8 @@ export function renderCareerDetail(id) {
       </div>
     </div>
   `;
+
+  bindContactForm(app.querySelector('#contacto'));
 
   // Add Tab Logic
   const tabs = document.querySelectorAll('.tab-btn');
