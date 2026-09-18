@@ -5,6 +5,8 @@ import { initAdmissionsSection } from './components/AdmissionsSection.js';
 import { initComparisonSection } from './components/ComparisonSection.js';
 import { initBecasSection } from './components/BecasSection.js';
 import { initFaqSection } from './components/FaqSection.js';
+import { initEventsSection } from './components/EventsSection.js';
+import { initInstitutionalSection } from './components/InstitutionalSection.js';
 import { initContactSection } from './components/ContactSection.js';
 import { initNewsSection } from './components/NewsSection.js';
 import { initWhatsAppButton } from './components/WhatsAppButton.js';
@@ -36,6 +38,8 @@ export function initHome() {
   initAdmissionsSection();
   initBecasSection();
   initFaqSection();
+  initEventsSection();
+  initInstitutionalSection();
 
   // Reset min-height once the new content has painted
   requestAnimationFrame(() => {

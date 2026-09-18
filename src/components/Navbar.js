@@ -12,6 +12,8 @@ export function initNavbar() {
             <li><a href="#carreras" class="nav-link">Carreras</a></li>
             <li><a href="#admisiones" class="nav-link">Admisiones</a></li>
             <li><a href="#actualidad" class="nav-link">Actualidad</a></li>
+            <li><a href="#eventos" class="nav-link">Eventos</a></li>
+            <li><a href="#institucional" class="nav-link">Información Institucional</a></li>
             <li class="nav-item has-dropdown">
               <a href="#" class="nav-link dropdown-toggle">
                 Portal <span class="arrow-down">▼</span>
