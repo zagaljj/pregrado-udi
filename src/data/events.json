@@ -1,0 +1,23 @@
+[
+  {
+    "id": "evento-puertas-abiertas",
+    "title": "Jornada de Puertas Abiertas",
+    "date": "[Fecha por confirmar]",
+    "location": "[Lugar por confirmar]",
+    "description": "Conocé el campus, hablá con docentes y descubrí la carrera que mejor se adapta a vos. [Contenido de referencia — el equipo de comunicación debe reemplazar este evento.]"
+  },
+  {
+    "id": "evento-feria-carreras",
+    "title": "Feria de Carreras",
+    "date": "[Fecha por confirmar]",
+    "location": "[Lugar por confirmar]",
+    "description": "Un espacio para explorar todas las escuelas y resolver tus dudas de admisión. [Contenido de referencia — pendiente de confirmación.]"
+  },
+  {
+    "id": "evento-charla-vocacional",
+    "title": "Charla de Orientación Vocacional",
+    "date": "[Fecha por confirmar]",
+    "location": "[Lugar por confirmar]",
+    "description": "Sesión abierta para bachilleres que todavía están decidiendo su futuro profesional. [Contenido de referencia — pendiente de confirmación.]"
+  }
+]

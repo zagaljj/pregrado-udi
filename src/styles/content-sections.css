@@ -86,3 +86,86 @@
   color: var(--color-gray-medium);
   line-height: 1.6;
 }
+
+/* Eventos */
+.events-section {
+  background-color: var(--color-white);
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.event-card {
+  background-color: var(--color-gray-light);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  border-left: 4px solid var(--color-primary);
+  transition: var(--transition-smooth);
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.event-title {
+  color: var(--color-black);
+  font-size: 1.2rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.event-description {
+  color: var(--color-gray-medium);
+  line-height: 1.5;
+}
+
+.events-empty {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--color-gray-medium);
+  line-height: 1.6;
+}
+
+/* Información Institucional */
+.institutional-section {
+  background-color: var(--color-gray-light);
+}
+
+.institutional-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.institutional-card {
+  background-color: var(--color-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  border-top: 4px solid var(--color-primary);
+}
+
+.institutional-title {
+  color: var(--color-black);
+  font-size: 1.3rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.institutional-text {
+  color: var(--color-gray-medium);
+  line-height: 1.6;
+}

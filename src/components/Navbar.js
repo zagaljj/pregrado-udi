@@ -10,7 +10,6 @@ export function initNavbar() {
         <div class="nav-menu">
           <ul class="nav-list">
             <li><a href="#carreras" class="nav-link">Carreras</a></li>
-            <li><a href="#admisiones" class="nav-link">Admisiones</a></li>
             <li><a href="#actualidad" class="nav-link">Actualidad</a></li>
             <li class="nav-item has-dropdown">
               <a href="#" class="nav-link dropdown-toggle">
@@ -29,7 +28,16 @@ export function initNavbar() {
                 <li><a href="https://forms.office.com/r/FcNf8X7pgB" target="_blank">Postulación Posgrado</a></li>
               </ul>
             </li>
-            <li><a href="https://posgrado-site.vercel.app" class="nav-link" target="_blank" rel="noopener noreferrer">Posgrado</a></li>
+            <li class="nav-item has-dropdown">
+              <a href="#" class="nav-link dropdown-toggle">
+                La UDI <span class="arrow-down">▼</span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a href="#institucional">Información Institucional</a></li>
+                <li><a href="#eventos">Eventos</a></li>
+                <li><a href="https://posgrado-site.vercel.app" target="_blank" rel="noopener noreferrer">Posgrado</a></li>
+              </ul>
+            </li>
             <li><a href="#contacto" class="nav-link">Contacto</a></li>
           </ul>
           <a href="#" class="btn-primary nav-btn">Conviértete Prácticamente Indispensable Aquí</a>
