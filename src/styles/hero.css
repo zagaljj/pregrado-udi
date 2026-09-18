@@ -53,6 +53,24 @@
   flex-wrap: wrap;
 }
 
+/* Long secondary CTA: wrap instead of overflowing on narrow screens */
+.hero-actions > .btn-outline {
+  white-space: normal;
+  text-wrap: balance;
+  max-width: 100%;
+  line-height: 1.25;
+  text-align: center;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .hero-actions > .btn-outline {
+    flex: 1 1 100%;
+  }
+}
+
 .btn-lg {
   padding: 16px 32px;
   font-size: 1rem;

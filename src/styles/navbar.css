@@ -64,6 +64,32 @@
 .nav-btn {
   padding: 10px 20px;
   font-size: 0.8rem;
+  /* Long CTA copy must wrap, never overflow or be shortened. */
+  white-space: normal;
+  text-wrap: balance;
+  min-width: 180px;
+  max-width: 240px;
+  flex-shrink: 0;
+  line-height: 1.25;
+  text-align: center;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.nav-list > li {
+  flex-shrink: 0;
+}
+
+/* Tighten the row on narrow desktops so 8 items + CTA still fit */
+@media (min-width: 769px) and (max-width: 1200px) {
+  .nav-menu,
+  .nav-list {
+    gap: var(--spacing-md);
+  }
+
+  .nav-link {
+    font-size: 0.8rem;
+  }
 }
 
 .nav-toggle {
@@ -158,14 +184,27 @@
     left: -100%;
     width: 100%;
     height: calc(100vh - var(--header-height));
+    height: calc(100dvh - var(--header-height));
     background-color: var(--color-white);
     flex-direction: column;
     padding: var(--spacing-xl);
     transition: var(--transition-smooth);
     display: flex;
     overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    align-items: stretch;
   }
-  
+
+  .nav-menu > .nav-btn {
+    flex-shrink: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+
   .nav-menu.active {
     left: 0;
   }
