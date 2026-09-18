@@ -94,7 +94,7 @@ export function renderCareerDetail(id) {
           <!-- Tab: Plan -->
           <div id="tab-plan" class="tab-content">
             <div class="curriculum-section">
-              <h3 class="section-label">Malla Curricular</h3>
+              <h3 class="section-label">Plan de Estudios</h3>
               <div class="curriculum-grid">
                 ${career.curriculum ? career.curriculum.map(sem => `
                   <div class="semester-column">
@@ -106,7 +106,7 @@ export function renderCareerDetail(id) {
                       ${sem.subjects.map(sub => `<li>${sub}</li>`).join('')}
                     </ul>
                   </div>
-                `).join('') : '<p>Consultá la malla curricular con un asesor.</p>'}
+                `).join('') : '<p>Consultá la plan de estudios con un asesor.</p>'}
               </div>
             </div>
           </div>

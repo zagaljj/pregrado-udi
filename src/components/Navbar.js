@@ -29,9 +29,10 @@ export function initNavbar() {
                 <li><a href="https://forms.office.com/r/FcNf8X7pgB" target="_blank">Postulación Posgrado</a></li>
               </ul>
             </li>
+            <li><a href="https://posgrado-site.vercel.app" class="nav-link" target="_blank" rel="noopener noreferrer">Posgrado</a></li>
             <li><a href="#contacto" class="nav-link">Contacto</a></li>
           </ul>
-          <a href="#" class="btn-primary nav-btn">Inscribite</a>
+          <a href="#" class="btn-primary nav-btn">Conviértete Prácticamente Indispensable Aquí</a>
         </div>
         <button class="nav-toggle" aria-label="Abrir menú">
           <span></span>

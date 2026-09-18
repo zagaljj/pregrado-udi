@@ -11,7 +11,7 @@ export function initHero() {
         <p class="hero-subtitle">Viví la experiencia UDI y convertite en el profesional que el mundo de hoy necesita.</p>
         <div class="hero-actions">
           <a href="#carreras" class="btn-primary">Ver Carreras</a>
-          <a href="#contacto" class="btn-outline">Inscribite Ahora</a>
+          <a href="#contacto" class="btn-outline">Conviértete Prácticamente Indispensable Aquí</a>
         </div>
       </div>
     </div>
