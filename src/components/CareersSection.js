@@ -1,6 +1,6 @@
 import { careers } from '../data/careers.js';
 import { createCareerCard } from './CareerCard.js';
-import { SCHOOLS } from '../data/schools.js';
+import { SCHOOLS, schoolShieldPath } from '../data/schools.js';
 import { initFeaturedShowcase } from './FeaturedShowcase.js';
 
 export function initCareersSection() {
@@ -19,7 +19,7 @@ export function initCareersSection() {
       <div id="featured-showcase-container"></div>
       <div class="school-filter" role="group" aria-label="Filtrar carreras por escuela">
         <button type="button" class="school-chip is-active" data-filter="all" aria-pressed="true">Todas</button>
-        ${SCHOOLS.map(s => `<button type="button" class="school-chip" data-filter="${s.name}" aria-pressed="false">${s.name}</button>`).join('')}
+        ${SCHOOLS.map(s => `<button type="button" class="school-chip school-chip--shield" data-filter="${s.name}" aria-pressed="false" aria-label="${s.name}" title="${s.fullName}"><img class="school-chip-img" src="${schoolShieldPath(s.name)}" alt="" width="76" height="76" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="school-chip-fallback" hidden>${s.name}</span></button>`).join('')}
       </div>
       <p class="school-filter-status" role="status" aria-live="polite"></p>
       <div class="careers-grid">
