@@ -1,4 +1,5 @@
 import { careers } from '../data/careers.js';
+import { schoolFullName } from '../data/schools.js';
 
 export function initFeaturedShowcase(containerSelector) {
   const container = document.querySelector(containerSelector);
@@ -15,7 +16,7 @@ export function initFeaturedShowcase(containerSelector) {
           <h2 class="showcase-title">${career.name}</h2>
           <p class="showcase-description">${career.description}</p>
           <div class="showcase-footer">
-            <span class="showcase-school">${career.school}</span>
+            <span class="showcase-school">${schoolFullName(career.school)}</span>
             <a href="#carrera/${career.id}" class="btn-primary">Ver Carrera</a>
           </div>
         </div>

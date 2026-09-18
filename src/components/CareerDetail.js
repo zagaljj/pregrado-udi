@@ -1,4 +1,5 @@
 import { careers } from '../data/careers.js';
+import { schoolFullName } from '../data/schools.js';
 import { renderContactForm, bindContactForm } from './contactForm.js';
 
 export function renderCareerDetail(id) {
@@ -21,7 +22,7 @@ export function renderCareerDetail(id) {
       <header class="detail-hero">
         <div class="container detail-hero-grid">
           <div class="detail-hero-content">
-            <span class="detail-school-tag">${career.school}</span>
+            <span class="detail-school-tag">${schoolFullName(career.school)}</span>
             <h1 class="detail-title">${career.name}</h1>
             <h2 class="detail-tagline">${career.tagline}</h2>
             <p class="detail-description">${career.description}</p>

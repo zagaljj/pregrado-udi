@@ -1,4 +1,4 @@
-import { schoolShieldPath } from '../data/schools.js';
+import { schoolShieldPath, schoolFullName } from '../data/schools.js';
 
 export function createCareerCard(career) {
   const isFeatured = career.featured ? 'featured' : '';
@@ -13,7 +13,7 @@ export function createCareerCard(career) {
     <article class="career-card ${isFeatured}" data-school="${career.school}">
       <div class="career-image-container">
         <div class="career-overlay"></div>
-        <div class="career-badge">${career.school}</div>
+        <div class="career-badge">${schoolFullName(career.school)}</div>
         ${shield}
       </div>
       <div class="career-info">
