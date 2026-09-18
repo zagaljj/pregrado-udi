@@ -21,7 +21,7 @@ export function initCareersSection() {
         <button type="button" class="school-chip is-active" data-filter="all" aria-pressed="true">Todas</button>
         ${SCHOOLS.map(s => `<button type="button" class="school-chip" data-filter="${s.name}" aria-pressed="false">${s.name}</button>`).join('')}
       </div>
-      <p class="school-filter-status visually-hidden" role="status" aria-live="polite"></p>
+      <p class="school-filter-status" role="status" aria-live="polite"></p>
       <div class="careers-grid">
         ${careers.map(career => createCareerCard(career)).join('')}
       </div>
