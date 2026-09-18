@@ -24,9 +24,6 @@ export function initHome() {
   // For now, let's just make it so they don't clear #app themselves
   const originalApp = document.querySelector('#app');
 
-  // Undo the career-detail page's WhatsApp offset — home has no sticky CTA footer.
-  document.querySelector('.whatsapp-btn')?.classList.remove('whatsapp-btn--raised');
-
   // Surgical update: keep the old content until the new one is ready
   // (In this simple architecture, we just clear and re-render but without the zero-height jump)
   app.style.minHeight = app.offsetHeight + 'px';
