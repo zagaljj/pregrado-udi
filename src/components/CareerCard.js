@@ -1,11 +1,20 @@
+import { schoolSlug } from '../data/schools.js';
+
 export function createCareerCard(career) {
   const isFeatured = career.featured ? 'featured' : '';
-  
+  const slug = schoolSlug(career.school);
+  // If the shield file is missing (owner replaced/deleted it), hide the image
+  // instead of showing a broken-image icon; the school badge still names the school.
+  const shield = slug
+    ? `<img class="career-shield" src="/shields/${slug}.svg" alt="Escudo de la Escuela de ${career.school}" width="56" height="64" loading="lazy" onerror="this.hidden=true">`
+    : '';
+
   return `
     <article class="career-card ${isFeatured}" data-school="${career.school}">
       <div class="career-image-container">
         <div class="career-overlay"></div>
         <div class="career-badge">${career.school}</div>
+        ${shield}
       </div>
       <div class="career-info">
         <h3 class="career-name">${career.name}</h3>
