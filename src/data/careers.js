@@ -2,7 +2,7 @@ export const careers = [
   {
     id: 'sistemas',
     name: 'Ingeniería de Sistemas',
-    school: 'Ingeniería',
+    school: 'Informática y Telecomunicaciones',
     tagline: 'Liderá la era digital y transformá el mundo con código.',
     highlight: 'Liderá la era digital',
     description: 'Especializate en desarrollo de software, arquitectura de sistemas y soluciones tecnológicas de vanguardia.',
@@ -29,7 +29,7 @@ export const careers = [
   {
     id: 'gastronomia',
     name: 'Gastronomía',
-    school: 'Gastronomía',
+    school: 'Gastronomía y Turismo',
     tagline: 'Convertí tu pasión en un arte y gestioná negocios gastronómicos de nivel mundial.',
     highlight: 'Excelencia Culinaria',
     description: 'Aprendé con los estándares más altos de la industria en nuestro Restaurante Escuela, único en la región.',
@@ -55,7 +55,7 @@ export const careers = [
   {
     id: 'diseno-grafico',
     name: 'Diseño Gráfico',
-    school: 'Creatividad',
+    school: 'Informática y Telecomunicaciones',
     tagline: 'Creatividad y tecnología para la comunicación visual impactante.',
     highlight: 'Impacto Visual',
     description: 'Dominá la producción en medios digitales y proyectá diseños innovadores.',
@@ -109,7 +109,7 @@ export const careers = [
   {
     id: 'marketing-digital',
     name: 'Marketing y Negocios Digitales',
-    school: 'Negocios',
+    school: 'Administración y Negocios',
     tagline: 'Dominio digital para el marketing estratégico.',
     highlight: 'Estrategia Digital',
     description: 'Innová y generá valor con herramientas tecnológicas avanzadas en roles estratégicos.',
@@ -163,7 +163,7 @@ export const careers = [
   {
     id: 'telecomunicaciones',
     name: 'Ingeniería de Telecomunicaciones y Ciberseguridad',
-    school: 'Ingeniería',
+    school: 'Informática y Telecomunicaciones',
     tagline: 'Seguridad y conectividad para el mundo digital.',
     highlight: 'Conectividad Segura',
     description: 'Experto en infraestructuras de red y políticas de ciberseguridad.',
@@ -217,7 +217,7 @@ export const careers = [
   {
     id: 'agropecuaria',
     name: 'Administración de Empresas Agropecuarias y Gestión de Agronegocios',
-    school: 'Negocios',
+    school: 'Administración y Negocios',
     tagline: 'Liderazgo y gestión para el futuro del campo boliviano.',
     highlight: 'Liderazgo en el Agro',
     description: 'Liderá el sector agroindustrial gestionando eficientemente la cadena de operaciones.',
@@ -243,7 +243,7 @@ export const careers = [
   {
     id: 'turismo-hoteleria',
     name: 'Administración de Empresas Turísticas, Hoteleras y Gastronómicas',
-    school: 'Negocios',
+    school: 'Gastronomía y Turismo',
     tagline: 'Liderá la industria de la hospitalidad y creá experiencias inolvidables.',
     highlight: 'Hospitalidad Premium',
     description: 'Formate para gestionar los destinos y hoteles más exclusivos.',
@@ -269,7 +269,7 @@ export const careers = [
   {
     id: 'contaduria',
     name: 'Contaduría Pública y Finanzas',
-    school: 'Negocios',
+    school: 'Administración y Negocios',
     tagline: 'Transparencia y visión estratégica para el mundo financiero.',
     highlight: 'Gestión Financiera',
     description: 'Especialista en contabilidad financiera y administrativa con sólida visión empresarial.',
