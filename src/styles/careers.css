@@ -140,17 +140,16 @@
 
 .career-image-container {
   height: 200px;
-  background-color: var(--color-gray-dark);
+  /* Reserve the badge row so a long school name never touches the shield. */
+  padding-top: 40px;
+  box-sizing: border-box;
+  background-color: var(--color-gray-light);
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-
-/* Placeholder for career images - using solid colors with brand overlay */
-.career-card[data-school="Ingeniería"] .career-image-container { background-color: var(--color-gray-medium); }
-.career-card[data-school="Gastronomía"] .career-image-container { background-color: var(--color-primary-dark); }
-.career-card[data-school="Salud"] .career-image-container { background-color: var(--color-gray-dark); }
-.career-card[data-school="Arte y Diseño"] .career-image-container { background-color: var(--color-primary); }
-.career-card[data-school="Negocios"] .career-image-container { background-color: var(--color-black); }
 
 .career-badge {
   position: absolute;
@@ -215,15 +214,14 @@
   color: var(--color-primary);
 }
 
-/* School shield (placeholder SVGs in public/shields/) */
+/* School shield (official crests in public/shields/), centered on a neutral background */
 .career-shield {
-  position: absolute;
-  left: var(--spacing-md);
-  bottom: var(--spacing-md);
-  width: 56px;
-  height: auto;
-  z-index: 2;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  width: 112px;
+  height: 112px;
+  max-width: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
 }
 
 .career-shield[hidden] {
