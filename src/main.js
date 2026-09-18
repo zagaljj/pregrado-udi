@@ -7,7 +7,7 @@ import { initBecasSection } from './components/BecasSection.js';
 import { initFaqSection } from './components/FaqSection.js';
 import { initEventsSection } from './components/EventsSection.js';
 import { initInstitutionalSection } from './components/InstitutionalSection.js';
-import { initContactSection } from './components/ContactSection.js';
+import { mountContactSection } from './components/ContactSection.js';
 import { initNewsSection } from './components/NewsSection.js';
 import { initWhatsAppButton } from './components/WhatsAppButton.js';
 import { initFooter } from './components/Footer.js';
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initHome();
   initNewsSection();
-  initContactSection();
+  mountContactSection();
   initFooter();
   initWhatsAppButton();
   initRouter();
