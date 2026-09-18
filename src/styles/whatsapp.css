@@ -1,0 +1,43 @@
+.whatsapp-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25d366;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-main);
+  font-weight: 700;
+  text-decoration: none;
+  z-index: var(--z-modal);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-smooth);
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+  background-color: #128c7e;
+}
+
+.wa-icon {
+  font-size: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .wa-text {
+    display: none;
+  }
+  .whatsapp-btn {
+    padding: 15px;
+    border-radius: 50%;
+  }
+}
+
+/* Raised on career-detail pages so it doesn't sit under the sticky CTA footer.
+   Toggled by CareerDetail.js on mount / by initHome() on unmount (see design decision #6). */
+.whatsapp-btn--raised {
+  bottom: calc(20px + var(--sticky-footer-h, 88px));
+}

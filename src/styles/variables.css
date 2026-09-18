@@ -1,0 +1,35 @@
+:root {
+  /* Colors */
+  --color-primary: #D31011;
+  --color-primary-dark: #A50D0D;
+  --color-black: #2D2D2D; /* Gris Carbón para texto (reemplaza al negro) */
+  --color-gray-dark: #D9D9D9; /* Gris de la Barra Institucional */
+  --color-gray-medium: #8C8C8C; /* Gris del Escudo */
+  --color-gray-light: #F5F5F5;
+  --color-white: #FFFFFF;
+  
+  /* Typography */
+  --font-main: 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 32px;
+  --spacing-xl: 64px;
+  --spacing-xxl: 128px;
+  
+  /* UI Elements */
+  --header-height: 80px;
+  --border-radius: 4px;
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-blur: blur(10px);
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+  
+  /* Z-index */
+  --z-navbar: 1000;
+  --z-modal: 2000;
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "beca-excelencia",
+    "title": "Beca Excelencia Académica",
+    "description": "Descuento sobre la colegiatura para postulantes con un desempeño académico sobresaliente en el bachillerato. [Contenido de referencia — el equipo de admisiones debe confirmar porcentaje y requisitos exactos.]"
+  },
+  {
+    "id": "beca-hermanos",
+    "title": "Beca Familiar (Hermanos UDI)",
+    "description": "Beneficio aplicable cuando dos o más hermanos estudian simultáneamente en la UDI. [Contenido de referencia — pendiente de confirmación de condiciones vigentes.]"
+  },
+  {
+    "id": "credito-educativo",
+    "title": "Crédito Educativo",
+    "description": "Financiamiento de la colegiatura en cuotas mensuales accesibles, coordinado con entidades financieras aliadas. [Contenido de referencia — pendiente de confirmar entidades y tasas vigentes.]"
+  },
+  {
+    "id": "beca-deportiva-cultural",
+    "title": "Beca Deportiva y Cultural",
+    "description": "Apoyo económico para estudiantes que representen a la universidad en disciplinas deportivas o culturales destacadas. [Contenido de referencia — pendiente de confirmación de cupos y criterios de selección.]"
+  }
+]

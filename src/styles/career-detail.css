@@ -1,0 +1,340 @@
+.career-detail-view {
+  background-color: var(--color-white);
+  animation: viewFadeIn 0.5s ease-out forwards;
+}
+
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: 0.85rem;
+  color: var(--color-gray-medium);
+  margin-top: 80px; /* Below the fixed navbar */
+  position: relative;
+  z-index: 1;
+  will-change: opacity, transform;
+}
+
+.breadcrumbs a {
+  color: var(--color-gray-medium);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--color-primary);
+}
+
+/* Detail Hero */
+.detail-hero {
+  background-color: var(--color-gray-dark);
+  color: var(--color-black);
+  padding: var(--spacing-xl) 0;
+  overflow: hidden;
+}
+
+.detail-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .detail-hero-grid {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.detail-school-tag {
+  color: var(--color-primary);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  margin-bottom: var(--spacing-sm);
+  display: block;
+}
+
+.detail-title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1.1;
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+  letter-spacing: -2px;
+}
+
+.detail-tagline {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--color-black);
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.3;
+}
+
+.detail-description {
+  font-size: 1.1rem;
+  color: var(--color-gray-medium);
+  margin-bottom: var(--spacing-xl);
+  max-width: 600px;
+}
+
+.detail-hero-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.detail-hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.visual-circle {
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.05);
+}
+
+/* Stats Bar */
+.stats-bar {
+  background-color: var(--color-gray-light);
+  border-bottom: 1px solid #eee;
+  padding: var(--spacing-lg) 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-xl);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--color-gray-medium);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+/* Tab Navigation */
+.detail-tabs {
+  border-bottom: 1px solid #eee;
+  background-color: var(--color-white);
+  position: sticky;
+  top: 70px; /* Below navbar */
+  z-index: 90;
+}
+
+.tabs-container {
+  display: flex;
+  gap: var(--spacing-xl);
+  position: relative;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: var(--spacing-lg) 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-gray-medium);
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.tab-btn.active {
+  color: var(--color-black);
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-primary);
+  animation: tabSlide 0.3s ease;
+}
+
+@keyframes tabSlide {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Tab Content Visibility */
+.tab-content {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Curriculum Section */
+.section-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: var(--spacing-xl);
+}
+
+.curriculum-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-xl);
+}
+
+.semester-column {
+  border-top: 1px solid #eee;
+  padding-top: var(--spacing-md);
+}
+
+.semester-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: var(--spacing-md);
+}
+
+.sem-number {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.sem-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-gray-medium);
+}
+
+.subject-list {
+  list-style: none;
+  padding: 0;
+}
+
+.subject-list li {
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  color: var(--color-black);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+  border-radius: var(--border-radius);
+  position: relative;
+}
+
+.subject-list li:hover {
+  background-color: var(--color-gray-light);
+  color: var(--color-primary);
+  padding-left: 20px;
+  transform: translateX(5px);
+}
+
+.subject-list li:hover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background-color: var(--color-primary);
+  border-radius: 0 4px 4px 0;
+}
+
+/* Profile Cards */
+.profile-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.profile-card {
+  padding: var(--spacing-lg);
+  background-color: var(--color-gray-light);
+  border-radius: var(--border-radius);
+}
+
+.profile-card h4 {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+/* Sticky Footer */
+.sticky-footer {
+  position: sticky;
+  bottom: 0;
+  background-color: var(--color-white);
+  padding: var(--spacing-md) 0;
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+  /* z-index (100) intentionally stays well below --z-modal (2000) used by .whatsapp-btn —
+     this is a physical overlap fix (see .whatsapp-btn--raised in whatsapp.css), not a
+     stacking-order problem, so no z-index change is needed here. */
+  z-index: 100;
+  border-top: 1px solid #eee;
+}
+
+.footer-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --sticky-footer-h must be set on :root, not .sticky-footer — .whatsapp-btn lives
+   outside .career-detail-view (appended directly to <body>, see WhatsAppButton.js),
+   so a custom property scoped to .sticky-footer would never cascade to it. Approximates
+   this bar's rendered height so .whatsapp-btn--raised (whatsapp.css) can clear it. */
+:root {
+  --sticky-footer-h: 84px;
+}
+
+@media (max-width: 600px) {
+  :root {
+    /* Stacked text + button (see .footer-flex column layout below) is taller. */
+    --sticky-footer-h: 148px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-flex {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    text-align: center;
+  }
+}

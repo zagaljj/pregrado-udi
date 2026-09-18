@@ -1,0 +1,54 @@
+schema: spec-driven
+version: "3.0"
+project: PregradoSite
+
+context: |
+  Tech stack: Vite 8 + Vanilla JS + Vanilla CSS
+  Architecture: Multi-page site, component-based JS modules
+  Testing: None installed
+  Style: No linter configured (vanilla project)
+  Reference: UDI Posgrado site (Next.js) at /Users/jzagal/posgradoUDI/posgrado-site
+
+strict_tdd: false
+
+testing:
+  strict_tdd: false
+  test_runner: NOT FOUND
+  unit: NOT AVAILABLE
+  integration: NOT AVAILABLE
+  e2e: NOT AVAILABLE
+  coverage: NOT AVAILABLE
+  linter: NOT AVAILABLE
+  type_checker: NOT AVAILABLE
+  formatter: NOT AVAILABLE
+  note: "Strict TDD Mode unavailable — no test runner detected"
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+    - Identify affected modules and pages
+    - Reference UDI brand guidelines and posgrado site as visual reference
+  specs:
+    - Use Given/When/Then format for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+    - Include accessibility requirements (WCAG 2.1 AA)
+  design:
+    - Include component hierarchy diagrams
+    - Document color tokens and design system decisions
+    - Reference atomic design principles
+  tasks:
+    - Group tasks by phase (foundation, components, pages, polish)
+    - Use hierarchical numbering (1.1, 1.2, etc.)
+    - Keep tasks small enough to complete in one session
+  apply:
+    - Vanilla CSS only — no Tailwind
+    - Use CSS custom properties for design tokens
+    - Semantic HTML5 elements required
+    - Google Fonts for typography
+    - Smooth animations and micro-interactions mandatory
+  verify:
+    - Manual browser check (no test runner)
+    - Validate against each spec scenario manually
+    - Check responsive layout at 375px, 768px, 1280px, 1920px
+  archive:
+    - Warn before merging destructive deltas

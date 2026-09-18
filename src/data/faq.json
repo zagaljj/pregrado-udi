@@ -1,0 +1,27 @@
+[
+  {
+    "id": "faq-costo",
+    "question": "¿Cuánto cuesta estudiar en la UDI?",
+    "answer": "El costo varía según la carrera y modalidad elegida. [Contenido de referencia — el equipo de admisiones debe reemplazar este texto con los montos vigentes.] Escribinos por WhatsApp o completá el formulario de contacto para recibir información actualizada."
+  },
+  {
+    "id": "faq-duracion",
+    "question": "¿Cuánto dura una carrera?",
+    "answer": "La mayoría de nuestras carreras tienen una duración de 8 a 9 semestres, según el plan de estudios. Podés ver la duración exacta en la página de detalle de cada carrera."
+  },
+  {
+    "id": "faq-requisitos",
+    "question": "¿Qué requisitos necesito para inscribirme?",
+    "answer": "En general se solicita Título de Bachiller, Cédula de Identidad y completar el proceso de admisión (solicitud de información, entrevista y entrega de documentación). [Contenido de referencia — confirmar requisitos específicos vigentes por carrera.]"
+  },
+  {
+    "id": "faq-modalidad",
+    "question": "¿Las carreras son presenciales?",
+    "answer": "Sí, la mayor parte de nuestra oferta académica se dicta de forma presencial. Consultá la ficha de cada carrera para conocer su modalidad específica."
+  },
+  {
+    "id": "faq-becas",
+    "question": "¿Ofrecen becas o financiamiento?",
+    "answer": "Sí, contamos con distintas opciones de becas y crédito educativo. Podés ver un resumen en la sección de Becas y Financiamiento más arriba, o consultar con admisiones para conocer los requisitos vigentes."
+  }
+]
