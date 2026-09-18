@@ -70,13 +70,17 @@ export function initNewsSection() {
 
   mountInstagramWidget(embedHost, {
     onReady() {
+      // A late widget (after the timeout collapsed the stage) must win: restore
+      // the stage and hide the fallback so the two states never both hide.
+      stage.classList.remove('is-collapsed');
       stage.classList.add('is-ready');
       stage.removeAttribute('aria-busy');
       fallback.classList.add('is-hidden');
     },
     onFail() {
-      // Collapse the reserved space and leave the always-present fallback visible.
-      stage.classList.add('is-hidden');
+      // Collapse the stage without display:none (a late provider can still lay
+      // out inside it) and show the always-present fallback.
+      stage.classList.add('is-collapsed');
       stage.removeAttribute('aria-busy');
       fallback.classList.remove('is-hidden');
     },

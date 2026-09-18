@@ -11,7 +11,10 @@ const SCRIPT_ATTR = 'data-instagram-widget';
 
 export function isInstagramWidgetConfigured() {
   const { scriptUrl, embedClass, embedId } = INSTAGRAM_WIDGET;
-  return Boolean(scriptUrl && embedClass && embedId);
+  // The provider script is third-party code: only https URLs are accepted.
+  return Boolean(
+    scriptUrl && embedClass && embedId && /^https:\/\//i.test(scriptUrl),
+  );
 }
 
 function isRendered(el) {
@@ -42,6 +45,9 @@ function inject(hostEl, { onReady, onFail }) {
 
   // Positive signal: the provider populates the container. Kept alive after a
   // timeout failure so a slow widget can still replace the fallback.
+  // Known limitation: any child element counts as success, so a provider
+  // banner/spinner would count as content, and over-quota cannot be detected
+  // reliably without the provider's real markup.
   observer = new MutationObserver(() => {
     if (embed.childElementCount > 0) ready();
   });
@@ -61,6 +67,7 @@ function inject(hostEl, { onReady, onFail }) {
   script.setAttribute(SCRIPT_ATTR, '');
   script.onerror = () => {
     clearTimeout(timer);
+    observer?.disconnect();
     script.remove();
     fail();
   };
