@@ -1,0 +1,209 @@
+// Post-build prerender. Runs AFTER `vite build` (client) and
+// `vite build --ssr src/prerender/entry.js --outDir .prerender`.
+//
+//  1. reads dist/index.html (Vite's output) and extracts the hashed script and
+//     stylesheet tags,
+//  2. imports the SSR bundle and renders every route + the 404 page,
+//  3. writes dist/**, sitemap.xml and robots.txt,
+//  4. runs the build assertions (A1-A7, A9; A8 arrives with the events slice).
+//
+// Any assertion failure sets process.exitCode = 1 and names the route.
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = path.join(ROOT, 'dist');
+const SSR_DIR = path.join(ROOT, '.prerender');
+
+const failures = [];
+const warnings = [];
+const fail = (where, msg) => failures.push(`  [FAIL] ${where}: ${msg}`);
+
+// ---------------------------------------------------------------- assets
+const viteIndex = await readFile(path.join(DIST, 'index.html'), 'utf8');
+const scriptTags = viteIndex.match(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g) ?? [];
+const styleTags = viteIndex.match(/<link\b[^>]*rel="stylesheet"[^>]*>/g) ?? [];
+const modulePreloadTags = viteIndex.match(/<link\b[^>]*rel="modulepreload"[^>]*>/g) ?? [];
+
+if (scriptTags.length < 1) fail('dist/index.html', 'expected at least one hashed <script src>');
+if (styleTags.length < 1) fail('dist/index.html', 'expected at least one hashed stylesheet <link>');
+for (const tag of [...scriptTags, ...styleTags, ...modulePreloadTags]) {
+  const url = /(?:src|href)="([^"]+)"/.exec(tag)?.[1] ?? '';
+  // A relative path would break at /carreras/<id>.
+  if (!url.startsWith('/')) fail('dist/index.html', `asset URL is not root-absolute: ${url}`);
+}
+const assets = { styles: [...styleTags], scripts: [...modulePreloadTags, ...scriptTags] };
+
+// ---------------------------------------------------------------- SSR bundle
+const ssrFiles = existsSync(SSR_DIR) ? (await readdir(SSR_DIR)).filter((f) => f.endsWith('.js')) : [];
+if (ssrFiles.length !== 1) {
+  console.error(
+    `[prerender] expected exactly one .prerender/*.js, found ${ssrFiles.length}. ` +
+      `Directory contents: ${existsSync(SSR_DIR) ? (await readdir(SSR_DIR)).join(', ') || '(empty)' : '(missing)'}`
+  );
+  process.exit(1);
+}
+const entry = await import(pathToFileURL(path.join(SSR_DIR, ssrFiles[0])).href);
+const { routes, renderDocument } = entry;
+
+const siteCfg = await import(pathToFileURL(path.join(ROOT, 'src/config/site.js')).href);
+const { SITE_URL } = siteCfg;
+
+// ---------------------------------------------------------------- render + emit
+const notFoundRoute = { path: '/404', page: 'notfound' };
+const documents = new Map(); // emitted URL path -> { file, html }
+
+const fileFor = (routePath) =>
+  routePath === '/' ? path.join(DIST, 'index.html') : path.join(DIST, routePath, 'index.html');
+
+for (const route of routes) {
+  documents.set(route.path, { file: fileFor(route.path), html: renderDocument(route, { assets }) });
+}
+const notFoundHtml = renderDocument(notFoundRoute, { assets });
+
+for (const { file, html } of documents.values()) {
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, html); // dist/index.html is overwritten by the rendered home
+}
+await writeFile(path.join(DIST, '404.html'), notFoundHtml);
+
+const buildDate = new Date().toISOString().slice(0, 10);
+const sitemap =
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  routes
+    .map((r) => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${buildDate}</lastmod></url>`)
+    .join('\n') +
+  `\n</urlset>\n`;
+await writeFile(path.join(DIST, 'sitemap.xml'), sitemap);
+
+const robots = `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+await writeFile(path.join(DIST, 'robots.txt'), robots);
+
+// ---------------------------------------------------------------- assertions
+const idsOf = (html) => [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+const COLLISION_SET = new Set([
+  'contact-form', 'name', 'phone', 'parent-phone', 'grade', 'school', 'career', 'company',
+  'contact-submit', 'form-status', 'contacto', 'comparison-select-a', 'comparison-select-b',
+  'admission-desc-1', 'admission-desc-2', 'admission-desc-3', 'admission-desc-4',
+]);
+
+const allDocs = [
+  ...[...documents.entries()].map(([p, d]) => ({ path: p, html: d.html, isRoute: true })),
+  { path: '/404', html: notFoundHtml, isRoute: false },
+];
+const idsByPath = new Map(allDocs.map((d) => [d.path, new Set(idsOf(d.html))]));
+const emittedRoutePaths = new Set(routes.map((r) => r.path));
+const homeIds = idsByPath.get('/') ?? new Set();
+
+// Static files that legitimately exist under public/ and may be linked.
+const isPublicFile = (p) => existsSync(path.join(ROOT, 'public', p));
+
+const normalize = (p) => (p.length > 1 ? p.replace(/\/$/, '') : p);
+
+for (const doc of allDocs) {
+  const where = doc.path;
+  const body = doc.html;
+
+  // A1: exactly one <h1>.
+  const h1s = (body.match(/<h1[\s>]/g) ?? []).length;
+  if (h1s !== 1) fail(where, `A1 expected exactly 1 <h1>, found ${h1s}`);
+
+  // A2: #contact-form <= 1 everywhere, === 1 on / and /carreras/*.
+  const forms = (body.match(/\sid="contact-form"/g) ?? []).length;
+  if (forms > 1) fail(where, `A2 duplicate id="contact-form" (${forms})`);
+  if ((doc.path === '/' || doc.path.startsWith('/carreras/')) && forms !== 1) {
+    fail(where, `A2 expected exactly 1 #contact-form, found ${forms}`);
+  }
+
+  // A3: duplicate ids. Collision set = failure; any other duplicate = warning.
+  const seen = new Map();
+  for (const id of idsOf(body)) seen.set(id, (seen.get(id) ?? 0) + 1);
+  for (const [id, n] of seen) {
+    if (n < 2) continue;
+    if (COLLISION_SET.has(id)) fail(where, `A3 duplicate id="${id}" (${n})`);
+    else warnings.push(`${where}: duplicate id="${id}" (${n}) outside the collision set`);
+  }
+
+  // A4 + A5: internal <a href> resolution and fragments.
+  for (const m of body.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)) {
+    const href = m[1];
+    if (href.startsWith('#')) {
+      const frag = href.slice(1);
+      if (!frag) fail(where, `A5 dead link href="#"`);
+      else if (!idsByPath.get(doc.path).has(frag)) fail(where, `A5 href="${href}" has no matching id in this document`);
+      continue;
+    }
+    if (!href.startsWith('/') || href.startsWith('//')) continue; // external / mailto / etc.
+    const [rawPath, frag] = href.split('#');
+    const target = normalize(rawPath.split('?')[0] || '/');
+    if (!emittedRoutePaths.has(target) && !isPublicFile(target)) {
+      fail(where, `A4 href="${href}" does not resolve to an emitted route`);
+      continue;
+    }
+    if (frag) {
+      const targetIds = idsByPath.get(target);
+      if (!targetIds) fail(where, `A5 href="${href}" targets a non-document`);
+      else if (!targetIds.has(frag)) fail(where, `A5 href="${href}": #${frag} not found in ${target}`);
+    }
+  }
+}
+if (!homeIds.size) fail('/', 'A5 home document has no ids');
+
+// A6 is enforced while extracting the asset tags (see above).
+
+// A7: file count and sitemap coverage.
+async function countHtml(dir) {
+  let n = 0;
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) n += await countHtml(path.join(dir, e.name));
+    else if (e.name.endsWith('.html')) n += 1;
+  }
+  return n;
+}
+const htmlCount = await countHtml(DIST);
+if (htmlCount !== routes.length + 1) {
+  fail('dist', `A7 expected ${routes.length + 1} .html files (routes + 404), found ${htmlCount}`);
+}
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+if (sitemapUrls.length !== routes.length) {
+  fail('sitemap.xml', `A7 expected ${routes.length} URLs, found ${sitemapUrls.length}`);
+}
+for (const u of sitemapUrls) {
+  const p = u.slice(SITE_URL.length);
+  if (p !== '/' && p.endsWith('/')) fail('sitemap.xml', `A7 trailing slash: ${u}`);
+}
+
+// A9: no prerender-only code in the client bundle.
+const { PRERENDER_ONLY_SENTINEL } = entry;
+if (!PRERENDER_ONLY_SENTINEL) fail('entry', 'A9 sentinel export missing');
+const assetsDir = path.join(DIST, 'assets');
+for (const f of existsSync(assetsDir) ? await readdir(assetsDir) : []) {
+  if (!f.endsWith('.js')) continue;
+  if ((await readFile(path.join(assetsDir, f), 'utf8')).includes(PRERENDER_ONLY_SENTINEL)) {
+    fail(`dist/assets/${f}`, 'A9 contains the prerender-only sentinel (client bundle leak)');
+  }
+}
+
+// ---------------------------------------------------------------- report
+if (SITE_URL.includes('REPLACE-ME')) {
+  console.warn(
+    '\n⚠️  SITE_URL is still the placeholder (' + SITE_URL + ').\n' +
+      '    Canonical URLs, og:url, sitemap.xml and robots.txt point to it.\n' +
+      '    Set the real origin in src/config/site.js before going live.\n'
+  );
+}
+for (const w of entry.headWarnings ?? []) console.warn(`[prerender] warning: ${w}`);
+for (const w of warnings) console.warn(`[prerender] warning: ${w}`);
+
+console.log(
+  `[prerender] emitted ${routes.length} routes + 404.html, sitemap.xml, robots.txt ` +
+    `(${htmlCount} html files).`
+);
+if (failures.length) {
+  console.error(`\n[prerender] ${failures.length} assertion failure(s):\n${failures.join('\n')}\n`);
+  process.exitCode = 1;
+} else {
+  console.log('[prerender] assertions A1-A7, A9 passed.');
+}

@@ -1,13 +1,8 @@
 // Document shell + escaping helpers. Pure string functions: no DOM access, so
 // this module is safe in Node / Vite SSR.
+import { esc } from '../utils/escape.js';
 
-export const esc = (s) =>
-  String(s ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+export { esc };
 
 // JSON-LD is NOT esc()'d: it is JSON inside <script type="application/ld+json">.
 // Only the sequences that could break out of the script element (or the JS
@@ -15,8 +10,8 @@ export const esc = (s) =>
 export const jsonld = (obj) =>
   JSON.stringify(obj)
     .replace(/</g, '\\u003c')
-    .replace(/ /g, '\\u2028')
-    .replace(/ /g, '\\u2029');
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
 
 // Legacy hash redirect. First executable thing in <head>. It acts ONLY on the
 // home path so a fragment on another page can never bounce the visitor. Each

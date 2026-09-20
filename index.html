@@ -2,15 +2,14 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>UDI | Universidad para el Desarrollo y la Innovación</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
+    <title>UDI</title>
+    <!--
+      Vite entry stub. It is never served to a visitor: the dev server renders
+      pages through src/prerender/entry.js, and scripts/prerender.mjs overwrites
+      dist/index.html with the rendered home. It exists so `vite build` bundles
+      the stylesheets and main.js into hashed assets. Keep this <link> list in
+      sync with STYLE_SOURCES in src/prerender/assets.js.
+    -->
     <link rel="stylesheet" href="/src/styles/variables.css">
     <link rel="stylesheet" href="/src/styles/reset.css">
     <link rel="stylesheet" href="/src/styles/main.css">
@@ -26,11 +25,6 @@
     <link rel="stylesheet" href="/src/styles/content-sections.css">
   </head>
   <body>
-    <div id="navbar"></div>
-    <main id="app"></main>
-    <div id="news-section-container"></div>
-    <div id="contact-section-container"></div>
-    <div id="footer"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
