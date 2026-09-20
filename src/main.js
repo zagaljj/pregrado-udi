@@ -8,7 +8,6 @@ import { bindComparisonSection } from './components/ComparisonSection.js';
 import { bindAdmissionsSection } from './components/AdmissionsSection.js';
 import { bindFaqSection } from './components/FaqSection.js';
 import { bindNewsSection } from './components/NewsSection.js';
-import { bindContactSection } from './components/ContactSection.js';
 import { bindCareerDetail } from './components/CareerDetail.js';
 
 const binders = {
@@ -19,9 +18,6 @@ const binders = {
     bindAdmissionsSection(root);
     bindFaqSection(root);
     bindNewsSection();
-    // S1 only: the global contact form is still rendered on the home, outside
-    // <main>. Folded into bindAdmissionsSection in S2 (design gate 2, M1).
-    bindContactSection(document.querySelector('#contacto'));
   },
   career: (root) => {
     bindCareerDetail(root);

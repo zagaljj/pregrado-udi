@@ -9,11 +9,11 @@ import { renderFaqSection } from '../../components/FaqSection.js';
 import { renderEventsSection } from '../../components/EventsSection.js';
 import { renderInstitutionalSection } from '../../components/InstitutionalSection.js';
 import { renderNewsSection } from '../../components/NewsSection.js';
-import { renderContactSection } from '../../components/ContactSection.js';
 import { organizationJsonLd } from '../jsonld.js';
 
-// S1 composition (design 8b): every current section stays on the home, in the
-// current order. The featured showcase is rendered inside the careers section.
+// S2 composition (design 8b): as S1 minus the separate contact section; the
+// form now lives inside Proceso de Admisión. The featured showcase is rendered
+// inside the careers section.
 export function renderHomePage(ctx) {
   const main = [
     renderHero(ctx),
@@ -26,9 +26,8 @@ export function renderHomePage(ctx) {
     renderInstitutionalSection(),
   ].join('\n');
 
-  // News and the global contact form live outside <main>, as in site-v2.
-  const afterMain = `<div id="news-section-container">${renderNewsSection()}</div>
-<div id="contact-section-container">${renderContactSection()}</div>`;
+  // The news block lives outside <main>, as in site-v2.
+  const afterMain = `<div id="news-section-container">${renderNewsSection()}</div>`;
 
   return {
     main,
