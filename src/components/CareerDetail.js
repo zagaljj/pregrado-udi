@@ -1,10 +1,46 @@
 import { schoolFullName } from '../data/schools.js';
 import { renderContactForm, bindContactForm } from './contactForm.js';
 import { esc } from '../utils/escape.js';
+import { getExtras } from '../data/career-extras.js';
 
 // `career` is always a real career: unknown ids are not emitted routes, so they
 // get the branded 404 document instead of a "not found" view.
+function renderMenciones(items) {
+  if (!items.length) return '';
+  return `
+      <section class="career-extra career-menciones section-padding" aria-labelledby="menciones-title">
+        <div class="container">
+          <h2 id="menciones-title" class="career-extra-title">Menciones</h2>
+          <ul class="extra-grid">
+            ${items.map((m) => `
+              <li class="extra-card">
+                <h3>${esc(m.name)}</h3>
+                <p>${esc(m.description)}</p>
+              </li>`).join('')}
+          </ul>
+        </div>
+      </section>`;
+}
+
+function renderDiferenciales(items) {
+  if (!items.length) return '';
+  return `
+      <section class="career-extra career-diferenciales section-padding" aria-labelledby="diferenciales-title">
+        <div class="container">
+          <h2 id="diferenciales-title" class="career-extra-title">¿Qué hace diferente a esta carrera?</h2>
+          <ul class="extra-grid">
+            ${items.map((d) => `
+              <li class="extra-card">
+                <h3>${esc(d.title)}</h3>
+                <p>${esc(d.description)}</p>
+              </li>`).join('')}
+          </ul>
+        </div>
+      </section>`;
+}
+
 export function renderCareerDetail(career, ctx) {
+  const extras = getExtras(career.id);
   return `
     <div class="career-detail-view">
       <!-- Breadcrumbs -->
@@ -18,7 +54,7 @@ export function renderCareerDetail(career, ctx) {
           <div class="detail-hero-content">
             <span class="detail-school-tag">${esc(schoolFullName(career.school))}</span>
             <h1 class="detail-title">${esc(career.name)}</h1>
-            <h2 class="detail-tagline">${esc(career.tagline)}</h2>
+            <p class="detail-tagline">${esc(career.tagline)}</p>
             <p class="detail-description">${esc(career.description)}</p>
             <div class="detail-hero-actions">
               <a href="${ctx.contactHref}" class="btn-primary">Iniciar Admisión</a>
@@ -104,6 +140,10 @@ export function renderCareerDetail(career, ctx) {
           </div>
         </div>
       </section>
+
+      <!-- Menciones and differentiators (data: src/data/career-extras.js; omitted when empty) -->
+      ${renderMenciones(extras.menciones)}
+      ${renderDiferenciales(extras.diferenciales)}
 
       <!-- Embedded inquiry form: the only #contact-form on this route -->
       <section id="contacto" class="contact-section career-contact section-padding">
