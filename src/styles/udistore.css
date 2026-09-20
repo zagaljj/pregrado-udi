@@ -35,6 +35,7 @@
 
 .udistore-image {
   object-fit: cover;
+  background: #fff;
 }
 
 .udistore-placeholder {

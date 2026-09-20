@@ -109,8 +109,8 @@ export function aboutPageJsonLd(path) {
   };
 }
 
-// Products carry no `offers`: there are no real prices or availability (R10/R20).
-// Placeholder descriptions are left out on purpose; only name and image (when set).
+// Plain ListItems, not Product: Product rich results require offers/review/aggregateRating
+// and there is no real price data yet. Switch to Product + offers only once real data exists.
 export function udiStoreJsonLd(products, path) {
   return {
     '@context': 'https://schema.org',
@@ -122,11 +122,8 @@ export function udiStoreJsonLd(products, path) {
       itemListElement: products.map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        item: {
-          '@type': 'Product',
-          name: p.name,
-          ...(p.image ? { image: SITE_URL + p.image.src } : {}),
-        },
+        name: p.name,
+        url: `${SITE_URL}${path}#udistore-${p.id}`,
       })),
     },
   };
