@@ -35,7 +35,7 @@
 
 /* FAQ Accordion */
 .faq-section {
-  background-color: var(--color-gray-light);
+  background-color: var(--color-white);
 }
 
 .faq-accordion {
@@ -47,7 +47,7 @@
 }
 
 .faq-item {
-  background-color: var(--color-white);
+  background-color: var(--color-gray-light);
   border-radius: var(--border-radius);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
@@ -89,6 +89,10 @@
 
 /* Eventos */
 .events-section {
+  background-color: var(--color-gray-light);
+}
+
+.events-section .event-card {
   background-color: var(--color-white);
 }
 
