@@ -14,14 +14,22 @@ const modules = import.meta.glob('../content/events/*.json', {
 });
 
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-export const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}/;
+// Date-only, or date + time with a mandatory timezone (Z or +/-hh:mm).
+export const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/;
 
 const isFilled = (v) => typeof v === 'string' && v.trim().length > 0;
 
 // True only for a real ISO 8601 date that parses (used to gate Event JSON-LD
 // and to classify upcoming vs past). Placeholder dates return false.
 export function isIsoDate(value) {
-  return typeof value === 'string' && ISO_DATE_RE.test(value) && !Number.isNaN(Date.parse(value));
+  if (typeof value !== 'string') return false;
+  const m = ISO_DATE_RE.exec(value);
+  if (!m) return false;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  // Round-trip the calendar date: Date.parse("2026-02-30") rolls over instead of failing.
+  const rt = new Date(Date.UTC(y, mo - 1, d));
+  if (rt.getUTCFullYear() !== y || rt.getUTCMonth() !== mo - 1 || rt.getUTCDate() !== d) return false;
+  return !Number.isNaN(Date.parse(value));
 }
 
 // Text shown to visitors: the display string, else a safe fallback.
@@ -50,11 +58,16 @@ export function validateEvent(data, file) {
   if (data.startDate !== null && data.startDate !== undefined && typeof data.startDate !== 'string') {
     errors.push('"startDate" must be null or a string');
   }
+  if (typeof data.startDate === 'string' && !isIsoDate(data.startDate)) {
+    errors.push(`"startDate" "${data.startDate}" is not a valid ISO date (YYYY-MM-DD or YYYY-MM-DDThh:mm[:ss]Z|+hh:mm)`);
+  }
   if (!isIsoDate(data.startDate) && !isFilled(data.dateDisplay)) {
     errors.push('"dateDisplay" is required when "startDate" is not an ISO date');
   }
   if (data.registrationUrl != null && !isFilled(data.registrationUrl)) {
     errors.push('"registrationUrl" must be a non-empty string when present');
+  } else if (isFilled(data.registrationUrl) && !/^https?:\/\//i.test(data.registrationUrl)) {
+    errors.push('"registrationUrl" must start with http:// or https://');
   }
   return errors;
 }
@@ -69,7 +82,7 @@ export const eventFiles = Object.entries(modules).map(([key, raw]) => {
   }
 });
 
-// Undated events first, then dated ones soonest first, ties by title.
+// Undated events first (intentional: undated/pinned entries lead the home list), then dated ones soonest first, ties by title.
 export function sortEvents(list) {
   const dated = (e) => isIsoDate(e.startDate);
   return [...list].sort((a, b) => {
