@@ -6,6 +6,7 @@ import { INSTAGRAM_PROFILE_URL } from './social.js';
 // URLs, Open Graph URLs, the sitemap and robots.txt all derive from this value.
 // The build prints a loud warning while the placeholder is still set.
 export const SITE_URL = 'https://REPLACE-ME.example';
+export const SITE_URL_IS_PLACEHOLDER = SITE_URL.includes('REPLACE-ME');
 
 export const SITE_NAME = 'UDI';
 export const SITE_FULL_NAME = 'UDI | Universidad para el Desarrollo y la Innovación';

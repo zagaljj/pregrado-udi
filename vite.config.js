@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { defineConfig } from 'vite';
 
 // Dev-only middleware: renders every page through the SAME route table and
@@ -44,7 +46,27 @@ function prerenderDev() {
   };
 }
 
+// Preview-only convenience: mimic Vercel `cleanUrls` locally so /carreras/<id>
+// resolves to dist/carreras/<id>/index.html. Unknown paths still 404 (no SPA
+// fallback, thanks to appType 'mpa'). Vercel remains the authoritative check.
+function previewCleanUrls() {
+  return {
+    name: 'udi-preview-clean-urls',
+    apply: 'serve',
+    configurePreviewServer(server) {
+      const dist = path.resolve(server.config.root, server.config.build.outDir);
+      server.middlewares.use((req, _res, next) => {
+        const url = (req.url || '/').split('?')[0];
+        if (url !== '/' && !url.endsWith('/') && !path.extname(url) && existsSync(path.join(dist, url, 'index.html'))) {
+          req.url = url + '/index.html';
+        }
+        next();
+      });
+    },
+  };
+}
+
 export default defineConfig({
   appType: 'mpa',
-  plugins: [prerenderDev()],
+  plugins: [prerenderDev(), previewCleanUrls()],
 });

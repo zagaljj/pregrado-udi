@@ -49,7 +49,7 @@ const entry = await import(pathToFileURL(path.join(SSR_DIR, ssrFiles[0])).href);
 const { routes, renderDocument } = entry;
 
 const siteCfg = await import(pathToFileURL(path.join(ROOT, 'src/config/site.js')).href);
-const { SITE_URL } = siteCfg;
+const { SITE_URL, SITE_URL_IS_PLACEHOLDER } = siteCfg;
 
 // ---------------------------------------------------------------- render + emit
 const notFoundRoute = { path: '/404', page: 'notfound' };
@@ -187,7 +187,7 @@ for (const f of existsSync(assetsDir) ? await readdir(assetsDir) : []) {
 }
 
 // ---------------------------------------------------------------- report
-if (SITE_URL.includes('REPLACE-ME')) {
+if (SITE_URL_IS_PLACEHOLDER) {
   console.warn(
     '\n⚠️  SITE_URL is still the placeholder (' + SITE_URL + ').\n' +
       '    Canonical URLs, og:url, sitemap.xml and robots.txt point to it.\n' +
