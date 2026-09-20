@@ -91,17 +91,78 @@
   color: var(--color-primary);
 }
 
-/* Micro-animations: Reveal on Scroll */
-.reveal-on-scroll {
+/* Micro-animations: Reveal on Scroll.
+   Content is visible by default. It is only hidden once the inline <head> script
+   has marked the document `.js` (before first paint), so no-JS visitors and
+   crawlers always see everything. */
+.js .reveal-on-scroll {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
   will-change: opacity, transform;
+  /* FAILSAFE: if `.visible` never arrives (slow, failed or blocked bundle),
+     force visibility at 3s. Zero-duration animation, 3s delay, forwards. */
+  animation: reveal-failsafe 0s linear 3s forwards;
 }
 
-.reveal-on-scroll.visible {
+@keyframes reveal-failsafe {
+  to { opacity: 1; transform: none; }
+}
+
+.js .reveal-on-scroll.visible {
   opacity: 1;
   transform: translateY(0);
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Anchor targets must clear the fixed navbar. */
+:where(section[id], [id^="admission-"], #contacto, #app) {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+/* Skip link: off-screen until focused; first focusable element on every page. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: calc(var(--z-modal) + 1);
+  padding: 10px 16px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 700;
+  border-radius: var(--border-radius);
+}
+
+.skip-link:focus {
+  top: 8px;
+  outline: 3px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+#app:focus {
+  outline: none;
+}
+
+/* Branded 404 */
+.not-found {
+  min-height: 60vh;
+  padding-top: calc(var(--header-height) + var(--spacing-xl));
+}
+
+.not-found .section-subtitle {
+  margin-bottom: var(--spacing-lg);
 }
 
 @keyframes revealFade {
