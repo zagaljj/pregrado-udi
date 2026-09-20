@@ -4,6 +4,8 @@ import { cardItem } from '../prerender/eventItems.js';
 
 const TEASER_COUNT = 3;
 
+// Teaser is chosen at build time (accepted; R15 only requires the client re-split on /eventos).
+
 // Home teaser: the nearest upcoming events (undated first, then soonest) plus a
 // link to the full index. Prerender graph only (the loader inlines every event
 // body); it must not be imported from the client entry.

@@ -78,7 +78,9 @@ export function eventsCollectionJsonLd(events) {
 
 // Caller guarantees `event.startDate` is a valid ISO date (isIsoDate).
 export function eventJsonLd(event, path) {
-  const location = event.location
+  // Empty or bracketed ("[Lugar por confirmar]") locations are placeholders: use the org address.
+  const hasLocation = event.location && !event.location.trim().startsWith('[');
+  const location = hasLocation
     ? { '@type': 'Place', name: event.location, address: event.location }
     : { '@type': 'Place', name: ORG.name, address: ORG.streetAddress };
   return {
