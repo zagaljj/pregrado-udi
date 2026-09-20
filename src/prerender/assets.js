@@ -14,6 +14,7 @@ export const STYLE_SOURCES = [
   '/src/styles/whatsapp.css',
   '/src/styles/comparison.css',
   '/src/styles/content-sections.css',
+  '/src/styles/udistore.css',
 ];
 
 // Unbundled source paths, used by the dev server only. The production build

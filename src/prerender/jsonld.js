@@ -108,3 +108,23 @@ export function aboutPageJsonLd(path) {
     about: { '@type': 'CollegeOrUniversity', '@id': ORG_ID, name: ORG.name },
   };
 }
+
+// Plain ListItems, not Product: Product rich results require offers/review/aggregateRating
+// and there is no real price data yet. Switch to Product + offers only once real data exists.
+export function udiStoreJsonLd(products, path) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'UDIStore',
+    url: SITE_URL + path,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: products.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: p.name,
+        url: `${SITE_URL}${path}#udistore-${p.id}`,
+      })),
+    },
+  };
+}
