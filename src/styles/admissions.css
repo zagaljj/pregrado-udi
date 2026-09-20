@@ -95,10 +95,64 @@
   clip-path: inset(50%);
 }
 
+/* Reserve room for the CTA only on cards that have one. */
+.admission-card--cta .admission-desc {
+  padding-bottom: calc(var(--spacing-md) + 44px);
+}
+
 .admission-trigger[aria-expanded="true"] ~ .admission-desc,
-.admission-card:has(.admission-trigger:focus-visible) .admission-desc {
+.admission-card:has(.admission-trigger:focus-visible) .admission-desc,
+.admission-card:has(.admission-cta:focus-visible) .admission-desc {
   opacity: 1;
   clip-path: none;
+}
+
+/*
+ * Step CTA: a sibling of the trigger and the description (never inside the
+ * button). visibility:hidden keeps it out of the tab order and the a11y tree
+ * while collapsed; it is revealed by the same conditions as the description.
+ */
+.admission-cta {
+  position: absolute;
+  left: 50%;
+  bottom: var(--spacing-md);
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: auto;
+  visibility: hidden;
+  opacity: 0;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--spacing-sm));
+  text-align: center;
+  line-height: 1.25;
+  padding: 8px 16px;
+  border-radius: var(--border-radius);
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  /*
+   * Delay the visible -> hidden flip. On Tab from the trigger, Chrome blurs the
+   * trigger (dropping its :focus-visible reveal) BEFORE it checks that the CTA
+   * is focusable; without the delay the CTA is already hidden at that moment
+   * and focus falls to <body>. The delay keeps it focusable for that check,
+   * then :focus-visible on the CTA itself keeps it revealed.
+   */
+  transition: opacity var(--transition-smooth), visibility 0s linear 0.3s;
+}
+
+.admission-trigger[aria-expanded="true"] ~ .admission-cta,
+.admission-card:has(.admission-trigger:focus-visible) .admission-cta,
+.admission-cta:focus-visible {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--transition-smooth), visibility 0s;
+}
+
+.admission-cta:focus-visible {
+  outline: 3px solid var(--color-black);
+  outline-offset: 2px;
 }
 
 .admission-trigger[aria-expanded="true"] .admission-number {
@@ -114,6 +168,12 @@
   .admission-card:hover .admission-desc {
     opacity: 1;
     clip-path: none;
+  }
+
+  .admission-card:hover .admission-cta {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity var(--transition-smooth), visibility 0s;
   }
 }
 
@@ -134,5 +194,120 @@
   .admission-desc,
   .admission-number {
     transition: none;
+  }
+
+  /* Opacity fade off; keep only the visibility delay (see .admission-cta). */
+  .admission-cta {
+    transition: visibility 0s linear 0.3s;
+  }
+
+  .admission-trigger[aria-expanded="true"] ~ .admission-cta,
+  .admission-card:has(.admission-trigger:focus-visible) .admission-cta,
+  .admission-cta:focus-visible,
+  .admission-card:hover .admission-cta {
+    transition: visibility 0s;
+  }
+}
+
+/* Contact form block inside Proceso de Admisión (moved from the old global section) */
+.admissions-contact {
+  max-width: 1100px;
+  margin: var(--spacing-xl) auto 0;
+  padding: var(--spacing-xl) var(--spacing-md);
+  background-color: var(--color-white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  /* scroll-margin-top comes from the shared :where(#contacto) rule in main.css */
+}
+
+.admissions-contact:focus {
+  outline: none;
+}
+
+.admissions-contact:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .contact-grid {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.admissions-contact-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: var(--spacing-sm);
+}
+
+.contact-form-side .section-subtitle {
+  margin-bottom: var(--spacing-xl);
+}
+
+.contact-branding-side {
+  padding: var(--spacing-xl);
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border-radius: var(--border-radius);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 400px;
+}
+
+.branding-logo-placeholder {
+  margin-bottom: var(--spacing-xl);
+}
+
+.udi-logo-text {
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.branding-tagline {
+  font-size: 1rem;
+  color: var(--color-gray-medium);
+  margin-top: 8px;
+}
+
+.contact-quick-info {
+  margin-top: var(--spacing-xl);
+  font-size: 1rem;
+}
+
+.contact-quick-info p {
+  margin-bottom: 8px;
+}
+
+.contact-map {
+  margin-top: var(--spacing-xl);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  border: 1px solid #eee;
+}
+
+@media (max-width: 600px) {
+  .admissions-contact {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .admissions-contact .contact-form {
+    padding: var(--spacing-md);
+  }
+
+  .contact-branding-side {
+    padding: var(--spacing-md);
   }
 }

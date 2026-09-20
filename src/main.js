@@ -8,7 +8,6 @@ import { bindComparisonSection } from './components/ComparisonSection.js';
 import { bindAdmissionsSection } from './components/AdmissionsSection.js';
 import { bindFaqSection } from './components/FaqSection.js';
 import { bindNewsSection } from './components/NewsSection.js';
-import { bindContactSection } from './components/ContactSection.js';
 import { bindCareerDetail } from './components/CareerDetail.js';
 
 const binders = {
@@ -19,9 +18,6 @@ const binders = {
     bindAdmissionsSection(root);
     bindFaqSection(root);
     bindNewsSection();
-    // S1 only: the global contact form is still rendered on the home, outside
-    // <main>. Folded into bindAdmissionsSection in S2 (design gate 2, M1).
-    bindContactSection(document.querySelector('#contacto'));
   },
   career: (root) => {
     bindCareerDetail(root);
@@ -42,10 +38,20 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+    { threshold: 0, rootMargin: '0px 0px -50px 0px' }
   );
 
   document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+
+  // Direct landing on a hash target: reveal its section right away.
+  if (location.hash.length > 1) {
+    try {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      target?.closest('.reveal-on-scroll')?.classList.add('visible');
+    } catch {
+      /* malformed hash: the observer still handles it */
+    }
+  }
 }
 
 function start() {

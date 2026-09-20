@@ -2,27 +2,6 @@
   background-color: var(--color-white);
 }
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-xl);
-  align-items: start;
-}
-
-@media (min-width: 992px) {
-  .contact-grid {
-    grid-template-columns: 3fr 2fr;
-  }
-}
-
-.contact-form-side h2 {
-  margin-bottom: var(--spacing-sm);
-}
-
-.contact-form-side .section-subtitle {
-  margin-bottom: var(--spacing-xl);
-}
-
 .contact-form {
   background-color: #fcfcfc;
   padding: var(--spacing-xl);
@@ -72,54 +51,6 @@
   outline: none;
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(211, 16, 17, 0.1);
-}
-
-/* Branding Side */
-.contact-branding-side {
-  padding: var(--spacing-xl);
-  background-color: var(--color-black);
-  color: var(--color-white);
-  border-radius: var(--border-radius);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  min-height: 400px;
-}
-
-.branding-logo-placeholder {
-  margin-bottom: var(--spacing-xl);
-}
-
-.udi-logo-text {
-  font-size: 5rem;
-  font-weight: 800;
-  color: var(--color-primary);
-  line-height: 1;
-}
-
-.branding-tagline {
-  font-size: 1rem;
-  color: var(--color-gray-medium);
-  margin-top: 8px;
-}
-
-.contact-quick-info {
-  margin-top: var(--spacing-xl);
-  font-size: 1rem;
-}
-
-.contact-quick-info p {
-  margin-bottom: 8px;
-}
-
-/* Map */
-.contact-map {
-  margin-top: var(--spacing-xl);
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  border: 1px solid #eee;
 }
 
 .form-group--honeypot {
