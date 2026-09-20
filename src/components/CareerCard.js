@@ -8,7 +8,7 @@ export function renderCareerCard(career) {
   return `
     <article class="career-card ${isFeatured}" data-school="${esc(career.school)}">
       <div class="career-image-container">
-        <img class="career-photo" src="/careers/${career.id}.jpg" alt="" width="400" height="200" loading="lazy" onerror="this.hidden=true">
+        <img class="career-photo" src="/careers/${esc(career.id)}.jpg" alt="" width="400" height="200" loading="lazy" onerror="this.hidden=true">
         <div class="career-overlay"></div>
         <div class="career-badge">${esc(schoolFullName(career.school))}</div>
       </div>
@@ -16,7 +16,7 @@ export function renderCareerCard(career) {
         <h3 class="career-name">${esc(career.name)}</h3>
         <p class="career-highlight">${esc(career.highlight)}</p>
         <p class="career-description">${esc(career.description)}</p>
-        <a href="/carreras/${career.id}" class="career-link">Ver plan de estudios <span class="arrow">→</span></a>
+        <a href="/carreras/${esc(career.id)}" class="career-link">Ver plan de estudios <span class="arrow">→</span></a>
       </div>
     </article>
   `;

@@ -1,10 +1,11 @@
+import { esc } from '../utils/escape.js';
 import { getCareerOptions, getCareerById, getComparableFields } from '../utils/comparison.js';
 
 function buildOptions(selectedId) {
   return getCareerOptions()
     .map(
       (career) =>
-        `<option value="${career.id}" ${career.id === selectedId ? 'selected' : ''}>${career.name}</option>`
+        `<option value="${esc(career.id)}" ${career.id === selectedId ? 'selected' : ''}>${esc(career.name)}</option>`
     )
     .join('');
 }
@@ -24,9 +25,9 @@ function renderTable(careerAId, careerBId) {
     .map(
       (field, index) => `
         <tr>
-          <th scope="row">${field.label}</th>
-          <td>${field.value}</td>
-          <td>${fieldsB[index].value}</td>
+          <th scope="row">${esc(field.label)}</th>
+          <td>${esc(field.value)}</td>
+          <td>${esc(fieldsB[index].value)}</td>
         </tr>
       `
     )
@@ -37,8 +38,8 @@ function renderTable(careerAId, careerBId) {
       <thead>
         <tr>
           <th scope="col">Atributo</th>
-          <th scope="col">${careerA.name}</th>
-          <th scope="col">${careerB.name}</th>
+          <th scope="col">${esc(careerA.name)}</th>
+          <th scope="col">${esc(careerB.name)}</th>
         </tr>
       </thead>
       <tbody>

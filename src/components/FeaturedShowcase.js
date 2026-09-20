@@ -11,7 +11,7 @@ function renderShowcaseCard(career) {
           <p class="showcase-description">${esc(career.description)}</p>
           <div class="showcase-footer">
             <span class="showcase-school">${esc(schoolFullName(career.school))}</span>
-            <a href="/carreras/${career.id}" class="btn-primary">Ver Carrera</a>
+            <a href="/carreras/${esc(career.id)}" class="btn-primary">Ver Carrera</a>
           </div>
         </div>
         <div class="showcase-visual">
@@ -45,11 +45,23 @@ export function bindFeaturedShowcase(root) {
     }, 500); // Match CSS transition
   };
 
-  const intervalId = setInterval(next, 8000); // Rotate every 8 seconds
-
-  // No interval leak when the page is left (or enters the bfcache).
-  window.addEventListener('pagehide', () => {
+  let intervalId = null;
+  const start = () => {
+    stop();
+    intervalId = setInterval(next, 8000); // Rotate every 8 seconds
+  };
+  const stop = () => {
     clearInterval(intervalId);
     clearTimeout(fadeTimer);
+    intervalId = null;
+  };
+
+  start();
+
+  // No interval leak when the page is left (or enters the bfcache); restart on
+  // a bfcache restore, where the page is shown again without re-running scripts.
+  window.addEventListener('pagehide', stop);
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) start();
   });
 }

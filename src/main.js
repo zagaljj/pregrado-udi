@@ -31,7 +31,7 @@ const binders = {
 
 // Reveal-on-scroll: `.reveal-on-scroll` is emitted by the templates; this only
 // observes and adds `.visible`. The CSS failsafe reveals everything after 3s if
-// this never runs.
+// the bundle never starts (`.js-ready` is never set).
 function initScrollReveal() {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -49,6 +49,8 @@ function initScrollReveal() {
 }
 
 function start() {
+  // Tells the CSS failsafe (`.js:not(.js-ready)`) that the bundle is alive.
+  document.documentElement.classList.add('js-ready');
   bindNavbar(document.querySelector('#navbar'));
   const root = document.querySelector('#app');
   (binders[document.body.dataset.page] ?? (() => {}))(root);

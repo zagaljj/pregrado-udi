@@ -20,11 +20,11 @@ export function renderFaqSection() {
                     aria-expanded="false"
                     aria-controls="faq-answer-${index}"
                   >
-                    <span>${item.question}</span>
+                    <span>${esc(item.question)}</span>
                     <span class="faq-icon" aria-hidden="true">+</span>
                   </button>
                   <div class="faq-answer" id="faq-answer-${index}" hidden>
-                    <p>${item.answer}</p>
+                    <p>${esc(item.answer)}</p>
                   </div>
                 </div>
               `

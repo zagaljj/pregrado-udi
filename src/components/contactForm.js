@@ -1,4 +1,5 @@
 import { postJSON } from '../utils/http.js';
+import { esc } from '../utils/escape.js';
 import { careers } from '../data/careers.js';
 
 const WHATSAPP_URL = 'https://wa.me/59173821000';
@@ -7,7 +8,7 @@ const WHATSAPP_URL = 'https://wa.me/59173821000';
 // router guarantees exactly one live `#contact-form` in the document.
 export function renderContactForm({ preselectedCareer = null } = {}) {
   const careerOptions = careers
-    .map((c) => `<option value="${c.id}"${c.id === preselectedCareer ? ' selected' : ''}>${c.name}</option>`)
+    .map((c) => `<option value="${esc(c.id)}"${c.id === preselectedCareer ? ' selected' : ''}>${esc(c.name)}</option>`)
     .join('');
 
   return `

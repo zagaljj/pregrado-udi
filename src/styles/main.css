@@ -100,8 +100,10 @@
   transform: translateY(20px);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
   will-change: opacity, transform;
-  /* FAILSAFE: if `.visible` never arrives (slow, failed or blocked bundle),
-     force visibility at 3s. Zero-duration animation, 3s delay, forwards. */
+}
+
+/* Failsafe only while the client bundle has not started (it adds `.js-ready`). */
+.js:not(.js-ready) .reveal-on-scroll {
   animation: reveal-failsafe 0s linear 3s forwards;
 }
 

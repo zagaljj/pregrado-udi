@@ -1,6 +1,6 @@
 import { SITE_URL, ORG, LOGO_PATH } from '../config/site.js';
 
-const ORG_ID = `${SITE_URL}#org`;
+const ORG_ID = `${SITE_URL}/#org`;
 
 export function breadcrumbList(items) {
   return {

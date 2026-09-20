@@ -2,6 +2,9 @@
   "version": 2,
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/carreras", "destination": "/#carreras", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -10,6 +13,10 @@
     {
       "source": "/((?!assets/|api/).*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/((?!assets/|api/).*)\\.(png|jpg|jpeg|webp|svg|ico)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
     }
   ]
 }

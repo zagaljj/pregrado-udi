@@ -170,6 +170,7 @@
   list-style: none;
 }
 
+.nav-item.has-dropdown.is-open .dropdown-menu,
 .nav-item.has-dropdown:hover .dropdown-menu,
 .nav-item.has-dropdown:has(.dropdown-toggle:focus-visible) .dropdown-menu,
 .nav-item.has-dropdown:has(.dropdown-menu a:focus-visible) .dropdown-menu {
@@ -178,6 +179,7 @@
   transform: translateY(0);
 }
 
+.nav-item.has-dropdown.is-open .arrow-down,
 .nav-item.has-dropdown:hover .arrow-down,
 .nav-item.has-dropdown:has(.dropdown-toggle:focus-visible) .arrow-down {
   transform: rotate(180deg);
@@ -210,7 +212,9 @@
     background-color: var(--color-white);
     flex-direction: column;
     padding: var(--spacing-xl);
-    transition: var(--transition-smooth);
+    /* Closed off-canvas menu must not be focusable. */
+    visibility: hidden;
+    transition: var(--transition-smooth), visibility 0s linear 0.3s;
     display: flex;
     overflow-y: auto;
     overflow-x: hidden;
@@ -229,6 +233,8 @@
 
   .nav-menu.active {
     left: 0;
+    visibility: visible;
+    transition: var(--transition-smooth), visibility 0s;
   }
 
   .nav-list {

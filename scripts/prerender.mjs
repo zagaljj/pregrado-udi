@@ -51,6 +51,15 @@ const { routes, renderDocument } = entry;
 const siteCfg = await import(pathToFileURL(path.join(ROOT, 'src/config/site.js')).href);
 const { SITE_URL, SITE_URL_IS_PLACEHOLDER } = siteCfg;
 
+// A production deploy must never ship canonical/sitemap URLs on the placeholder.
+if (SITE_URL_IS_PLACEHOLDER && process.env.VERCEL_ENV === 'production') {
+  console.error(
+    `[prerender] SITE_URL is still the placeholder (${SITE_URL}) in a production build. ` +
+      'Set the real origin in src/config/site.js before deploying to production.'
+  );
+  process.exit(1);
+}
+
 // ---------------------------------------------------------------- render + emit
 const notFoundRoute = { path: '/404', page: 'notfound' };
 const documents = new Map(); // emitted URL path -> { file, html }
@@ -69,11 +78,10 @@ for (const { file, html } of documents.values()) {
 }
 await writeFile(path.join(DIST, '404.html'), notFoundHtml);
 
-const buildDate = new Date().toISOString().slice(0, 10);
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   routes
-    .map((r) => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${buildDate}</lastmod></url>`)
+    .map((r) => `  <url><loc>${SITE_URL}${r.path}</loc></url>`)
     .join('\n') +
   `\n</urlset>\n`;
 await writeFile(path.join(DIST, 'sitemap.xml'), sitemap);
@@ -127,8 +135,8 @@ for (const doc of allDocs) {
   }
 
   // A4 + A5: internal <a href> resolution and fragments.
-  for (const m of body.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)) {
-    const href = m[1];
+  for (const m of body.matchAll(/<a\b[^>]*?\shref=(?:"([^"]*)"|'([^']*)')/g)) {
+    const href = m[1] ?? m[2];
     if (href.startsWith('#')) {
       const frag = href.slice(1);
       if (!frag) fail(where, `A5 dead link href="#"`);
@@ -178,11 +186,17 @@ for (const u of sitemapUrls) {
 // A9: no prerender-only code in the client bundle.
 const { PRERENDER_ONLY_SENTINEL } = entry;
 if (!PRERENDER_ONLY_SENTINEL) fail('entry', 'A9 sentinel export missing');
+// Markers that only exist in prerender/html.js and prerender/jsonld.js.
+const PRERENDER_MARKERS = ['location.replace(\'/carreras/\'', 'EducationalOccupationalProgram', 'BreadcrumbList'];
 const assetsDir = path.join(DIST, 'assets');
 for (const f of existsSync(assetsDir) ? await readdir(assetsDir) : []) {
   if (!f.endsWith('.js')) continue;
-  if ((await readFile(path.join(assetsDir, f), 'utf8')).includes(PRERENDER_ONLY_SENTINEL)) {
+  const code = await readFile(path.join(assetsDir, f), 'utf8');
+  if (PRERENDER_ONLY_SENTINEL && code.includes(PRERENDER_ONLY_SENTINEL)) {
     fail(`dist/assets/${f}`, 'A9 contains the prerender-only sentinel (client bundle leak)');
+  }
+  for (const marker of PRERENDER_MARKERS) {
+    if (code.includes(marker)) fail(`dist/assets/${f}`, `A9 contains prerender-only marker ${marker}`);
   }
 }
 

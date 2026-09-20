@@ -7,7 +7,7 @@ export function renderNavbar(ctx) {
         <a href="/" class="nav-logo">
           <img src="/logo.png" alt="UDI Logo" style="height: 75px; width: auto; display: block; margin: 5px 0;">
         </a>
-        <div class="nav-menu">
+        <div class="nav-menu" id="nav-menu">
           <ul class="nav-list">
             <li><a href="/#carreras" class="nav-link">Carreras</a></li>
             <li><a href="/#actualidad" class="nav-link">Actualidad</a></li>
@@ -42,7 +42,7 @@ export function renderNavbar(ctx) {
           </ul>
           <a href="${ctx.contactHref}" class="btn-primary nav-btn">Conviértete Prácticamente Indispensable Aquí</a>
         </div>
-        <button type="button" class="nav-toggle" aria-label="Abrir menú">
+        <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-controls="nav-menu" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -67,43 +67,78 @@ export function bindNavbar(navbar) {
 
   const toggle = navbar.querySelector('.nav-toggle');
   const menu = navbar.querySelector('.nav-menu');
+  const dropdowns = [...navbar.querySelectorAll('.has-dropdown')];
 
-  toggle.addEventListener('click', () => {
-    menu.classList.toggle('active');
-    toggle.classList.toggle('active');
-  });
+  const setMenuOpen = (open) => {
+    menu.classList.toggle('active', open);
+    toggle.classList.toggle('active', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  };
+
+  // `.is-open` (click / keyboard) works alongside the CSS hover / focus rules;
+  // `.active` is what the mobile stylesheet keys on. They are kept in sync.
+  const setDropdownOpen = (dropdown, open) => {
+    dropdown.classList.toggle('is-open', open);
+    dropdown.classList.toggle('active', open);
+    dropdown.querySelector('.dropdown-toggle').setAttribute('aria-expanded', String(open));
+  };
+  const closeDropdowns = (except = null) => {
+    dropdowns.forEach((d) => {
+      if (d !== except) setDropdownOpen(d, false);
+    });
+  };
+
+  toggle.addEventListener('click', () => setMenuOpen(!menu.classList.contains('active')));
 
   // Same-page anchors and page links inside the open mobile menu close it.
   menu.addEventListener('click', (e) => {
     if (e.target.closest('a')) {
-      menu.classList.remove('active');
-      toggle.classList.remove('active');
+      setMenuOpen(false);
+      closeDropdowns();
     }
   });
 
-  navbar.querySelectorAll('.has-dropdown').forEach((dropdown) => {
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openDropdown = dropdowns.find((d) => d.classList.contains('is-open'));
+    const menuOpen = menu.classList.contains('active');
+    if (!openDropdown && !menuOpen) return;
+    const focusTarget = openDropdown
+      ? openDropdown.querySelector('.dropdown-toggle')
+      : toggle;
+    closeDropdowns();
+    setMenuOpen(false);
+    focusTarget.focus();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!navbar.contains(e.target)) closeDropdowns();
+  });
+
+  dropdowns.forEach((dropdown) => {
     const button = dropdown.querySelector('.dropdown-toggle');
     const setExpanded = (open) => button.setAttribute('aria-expanded', String(open));
+    const isDesktop = () => window.innerWidth > MOBILE_BREAKPOINT;
 
-    // Tap-toggle on small screens. On desktop the button never navigates or
-    // scrolls; the menu opens on hover / keyboard focus (CSS) and aria-expanded
-    // mirrors that state.
+    // Native <button>: click also fires for Enter / Space. Toggles at every width.
     button.addEventListener('click', () => {
-      if (window.innerWidth <= MOBILE_BREAKPOINT) {
-        setExpanded(dropdown.classList.toggle('active'));
-      }
+      const open = !dropdown.classList.contains('is-open');
+      closeDropdowns(dropdown);
+      setDropdownOpen(dropdown, open);
     });
+    // Desktop hover / focus keep aria-expanded in sync with the CSS-driven state.
     dropdown.addEventListener('mouseenter', () => {
-      if (window.innerWidth > MOBILE_BREAKPOINT) setExpanded(true);
+      if (isDesktop()) setExpanded(true);
     });
     dropdown.addEventListener('mouseleave', () => {
-      if (window.innerWidth > MOBILE_BREAKPOINT) setExpanded(false);
+      if (isDesktop()) setDropdownOpen(dropdown, false);
     });
     dropdown.addEventListener('focusin', () => {
-      if (window.innerWidth > MOBILE_BREAKPOINT) setExpanded(true);
+      if (isDesktop()) setExpanded(true);
     });
     dropdown.addEventListener('focusout', (e) => {
-      if (window.innerWidth > MOBILE_BREAKPOINT && !dropdown.contains(e.relatedTarget)) setExpanded(false);
+      if (isDesktop() && !dropdown.contains(e.relatedTarget) && !dropdown.classList.contains('is-open')) setExpanded(false);
     });
   });
 }

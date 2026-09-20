@@ -12,7 +12,6 @@ export function renderCareerPage(career, ctx) {
       jsonLd: [
         breadcrumbList([
           { name: 'Inicio', url: SITE_URL + '/' },
-          { name: 'Carreras', url: SITE_URL + '/#carreras' },
           { name: career.name, url: SITE_URL + ctx.path },
         ]),
         careerJsonLd(career, ctx.path),

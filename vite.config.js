@@ -13,7 +13,7 @@ function prerenderDev() {
       // Registered PRE (not in a returned post-hook) so it runs BEFORE Vite's
       // html / spa-fallback middlewares. Hence the explicit skip guards below.
       server.middlewares.use(async (req, res, next) => {
-        const url = (req.url || '/').split('?')[0].replace(/(.)\/$/, '$1');
+        const url = (req.url || '/').split('?')[0].replace(/(.)\/$/, '$1').replace(/^\/index\.html$/, '/');
         if (
           url.startsWith('/@') ||
           url.startsWith('/src/') ||
