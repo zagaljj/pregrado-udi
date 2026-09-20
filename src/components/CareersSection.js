@@ -1,41 +1,40 @@
 import { careers } from '../data/careers.js';
-import { createCareerCard } from './CareerCard.js';
+import { renderCareerCard } from './CareerCard.js';
 import { SCHOOLS, schoolShieldPath } from '../data/schools.js';
-import { initFeaturedShowcase } from './FeaturedShowcase.js';
+import { renderFeaturedShowcase } from './FeaturedShowcase.js';
+import { esc } from '../utils/escape.js';
 
-export function initCareersSection() {
-  const app = document.querySelector('#app');
-  
-  const section = document.createElement('section');
-  section.id = 'carreras';
-  section.className = 'careers-section section-padding';
-  
-  section.innerHTML = `
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Nuestras <span class="text-primary">Carreras</span></h2>
-        <p class="section-subtitle">Elegí el camino que transformará tu futuro profesional con excelencia académica e innovación.</p>
+// Prerenders the unfiltered state: "Todas" pressed, all careers, status text.
+export function renderCareersSection() {
+  return `
+    <section id="carreras" class="careers-section section-padding reveal-on-scroll">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Nuestras <span class="text-primary">Carreras</span></h2>
+          <p class="section-subtitle">Elegí el camino que transformará tu futuro profesional con excelencia académica e innovación.</p>
+        </div>
+        ${renderFeaturedShowcase()}
+        <div class="school-filter" role="group" aria-label="Filtrar carreras por escuela">
+          <button type="button" class="school-chip is-active" data-filter="all" aria-pressed="true">Todas</button>
+          ${SCHOOLS.map(s => `<button type="button" class="school-chip school-chip--shield" data-filter="${esc(s.name)}" aria-pressed="false" title="${esc(s.fullName)}"><img class="school-chip-img" src="${schoolShieldPath(s.name)}" alt="" width="76" height="76" onerror="this.hidden=true"><span class="school-chip-name">${esc(s.name)}</span></button>`).join('')}
+        </div>
+        <p class="school-filter-status" role="status" aria-live="polite">Mostrando ${careers.length} carreras</p>
+        <div class="careers-grid">
+          ${careers.map(career => renderCareerCard(career)).join('')}
+        </div>
+        <div class="careers-compare-cta">
+          <a href="#comparador" class="btn-outline">Comparar carreras</a>
+        </div>
       </div>
-      <div id="featured-showcase-container"></div>
-      <div class="school-filter" role="group" aria-label="Filtrar carreras por escuela">
-        <button type="button" class="school-chip is-active" data-filter="all" aria-pressed="true">Todas</button>
-        ${SCHOOLS.map(s => `<button type="button" class="school-chip school-chip--shield" data-filter="${s.name}" aria-pressed="false" title="${s.fullName}"><img class="school-chip-img" src="${schoolShieldPath(s.name)}" alt="" width="76" height="76" onerror="this.hidden=true"><span class="school-chip-name">${s.name}</span></button>`).join('')}
-      </div>
-      <p class="school-filter-status" role="status" aria-live="polite"></p>
-      <div class="careers-grid">
-        ${careers.map(career => createCareerCard(career)).join('')}
-      </div>
-      <div class="careers-compare-cta">
-        <a href="#comparador" class="btn-outline">Comparar carreras</a>
-      </div>
-    </div>
+    </section>
   `;
-  
-  app.appendChild(section);
+}
 
-  // School filter. All listeners live on elements inside this section, so they
-  // are discarded with it when initHome() re-creates the DOM. The showcase above
-  // is intentionally independent of the filter.
+// School filter. The showcase above is intentionally independent of the filter.
+export function bindCareersSection(root) {
+  const section = root.querySelector('#carreras');
+  if (!section) return;
+
   const cards = section.querySelectorAll('.careers-grid .career-card');
   const chips = section.querySelectorAll('.school-chip');
   const status = section.querySelector('.school-filter-status');
@@ -56,7 +55,4 @@ export function initCareersSection() {
   };
 
   chips.forEach((chip) => chip.addEventListener('click', () => applyFilter(chip.dataset.filter)));
-  
-  // Initialize the rotating showcase
-  initFeaturedShowcase('#featured-showcase-container');
 }

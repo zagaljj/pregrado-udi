@@ -32,9 +32,12 @@ function renderStage() {
     </div>`;
 }
 
-function renderSection(configured) {
+// Prerendered on the home only. `.ig-stage` / `.ig-embed` exist ONLY when the
+// widget is configured at build time; the crawlable fallback link always exists.
+export function renderNewsSection() {
+  const configured = isInstagramWidgetConfigured();
   return `
-    <section id="actualidad" class="news-section section-padding">
+    <section id="actualidad" class="news-section section-padding reveal-on-scroll">
       <div class="container">
         <div class="section-header">
           <span class="section-label">Actualidad UDI</span>
@@ -51,22 +54,16 @@ function renderSection(configured) {
   `;
 }
 
-export function initNewsSection() {
-  const container = document.querySelector('#news-section-container');
-  if (!container) return;
+// Binds against the prerendered markup. Never assigns innerHTML (that would wipe
+// the prerendered content) and is idempotent through `dataset.igMounted`.
+export function bindNewsSection() {
+  const embedHost = document.querySelector('.ig-embed');
+  if (!embedHost) return; // widget not configured: fallback card only, no third-party script
+  if (embedHost.dataset.igMounted) return;
+  embedHost.dataset.igMounted = 'true';
 
-  // Idempotent: never re-render (and re-embed) an already mounted section.
-  if (container.querySelector('#actualidad')) return;
-
-  const configured = isInstagramWidgetConfigured();
-  container.innerHTML = renderSection(configured);
-
-  // Unconfigured: fallback card only, no skeleton, no third-party script.
-  if (!configured) return;
-
-  const stage = container.querySelector('.ig-stage');
-  const embedHost = container.querySelector('.ig-embed');
-  const fallback = container.querySelector('.ig-fallback');
+  const stage = embedHost.closest('.ig-stage');
+  const fallback = document.querySelector('#actualidad .ig-fallback');
 
   mountInstagramWidget(embedHost, {
     onReady() {

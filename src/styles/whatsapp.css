@@ -37,7 +37,7 @@
 }
 
 /* Raised on career-detail pages so it doesn't sit under the sticky CTA footer.
-   Toggled by CareerDetail.js on mount / by initHome() on unmount (see design decision #6). */
+   Emitted by the prerender shell on career pages only (baked into the static HTML). */
 .whatsapp-btn--raised {
   bottom: calc(20px + var(--sticky-footer-h, 88px));
 }

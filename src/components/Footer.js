@@ -1,7 +1,5 @@
-export function initFooter() {
-  const footer = document.querySelector('#footer');
-  
-  footer.innerHTML = `
+export function renderFooter(ctx) {
+  return `
     <footer class="footer">
       <div class="container footer-container">
         <div class="footer-info">
@@ -10,9 +8,9 @@ export function initFooter() {
         </div>
         <div class="footer-links">
           <ul>
-            <li><a href="#contacto">Privacidad</a></li>
-            <li><a href="#contacto">Términos</a></li>
-            <li><a href="#contacto">Soporte</a></li>
+            <li><a href="${ctx.contactHref}">Privacidad</a></li>
+            <li><a href="${ctx.contactHref}">Términos</a></li>
+            <li><a href="${ctx.contactHref}">Soporte</a></li>
           </ul>
         </div>
       </div>
