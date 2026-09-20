@@ -6,7 +6,7 @@ import { renderComparisonSection } from '../../components/ComparisonSection.js';
 import { renderAdmissionsSection } from '../../components/AdmissionsSection.js';
 import { renderBecasSection } from '../../components/BecasSection.js';
 import { renderFaqSection } from '../../components/FaqSection.js';
-import { renderEventsSection } from '../../components/EventsSection.js';
+import { renderEventsTeaser } from '../../components/EventsTeaser.js';
 import { renderInstitutionalSection } from '../../components/InstitutionalSection.js';
 import { renderNewsSection } from '../../components/NewsSection.js';
 import { organizationJsonLd } from '../jsonld.js';
@@ -22,7 +22,7 @@ export function renderHomePage(ctx) {
     renderAdmissionsSection(ctx),
     renderBecasSection(),
     renderFaqSection(),
-    renderEventsSection(),
+    renderEventsTeaser(),
     renderInstitutionalSection(),
   ].join('\n');
 

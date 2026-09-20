@@ -9,6 +9,7 @@ import { bindAdmissionsSection } from './components/AdmissionsSection.js';
 import { bindFaqSection } from './components/FaqSection.js';
 import { bindNewsSection } from './components/NewsSection.js';
 import { bindCareerDetail } from './components/CareerDetail.js';
+import { bindEventsIndex } from './components/EventsIndex.js';
 
 const binders = {
   home: (root) => {
@@ -22,6 +23,10 @@ const binders = {
   career: (root) => {
     bindCareerDetail(root);
   },
+  eventos: (root) => {
+    bindEventsIndex(root);
+  },
+  evento: () => {},
   notfound: () => {},
 };
 

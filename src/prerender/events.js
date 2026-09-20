@@ -97,3 +97,8 @@ export function sortEvents(list) {
 export const eventList = sortEvents(
   eventFiles.filter(({ data, file, parseError }) => !parseError && validateEvent(data, file).length === 0).map(({ data }) => data)
 );
+
+// Placeholder-dated events are always "upcoming": they must never fall to past.
+export function isUpcoming(event, now = Date.now()) {
+  return !isIsoDate(event.startDate) || Date.parse(event.startDate) >= now;
+}
