@@ -11,6 +11,7 @@ import { renderCareerPage } from './pages/career.js';
 import { renderNotFoundPage } from './pages/notfound.js';
 import { renderEventsIndexPage } from './pages/eventos.js';
 import { renderEventPage } from './pages/evento.js';
+import { renderInstitucionalPage } from './pages/institucional.js';
 import { eventFiles, validateEvent } from './events.js';
 
 // Pages that own a contact form scroll to it in-document; everywhere else the
@@ -23,6 +24,8 @@ function renderPage(route, ctx) {
       return renderHomePage(ctx);
     case 'career':
       return renderCareerPage(route.data, ctx);
+    case 'institucional':
+      return renderInstitucionalPage(ctx);
     case 'eventos':
       return renderEventsIndexPage(ctx);
     case 'evento':

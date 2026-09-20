@@ -27,6 +27,7 @@ const binders = {
     bindEventsIndex(root);
   },
   evento: () => {},
+  institucional: () => {},
   notfound: () => {},
 };
 

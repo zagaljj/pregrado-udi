@@ -15,11 +15,13 @@ export const jsonld = (obj) =>
 
 // Legacy hash redirect. First executable thing in <head>. It acts ONLY on the
 // home path so a fragment on another page can never bounce the visitor. Each
-// branch goes live in the slice that creates its target route (careers, eventos).
+// branch goes live in the slice that creates its target route (careers, eventos, institucional).
 const LEGACY_REDIRECT = `<script>(function(p,h,l){if(p!=='/'&&p!=='/index.html')return;
 var m=/^#carrera\\/([A-Za-z0-9_-]+)$/.exec(h);
 if(m){location.replace('/carreras/'+m[1]+l);return;}
 if(h==='#eventos'){location.replace('/eventos'+l);return;}
+if(h==='#institucional'){location.replace('/institucional'+l);return;}
+if(h==='#becas'){location.replace('/institucional'+l+'#becas');return;}
 })(location.pathname,location.hash,location.search);</script>`;
 
 const JS_GATE = `<script>document.documentElement.className=document.documentElement.className.replace(/\\bno-js\\b/,'js')</script>`;

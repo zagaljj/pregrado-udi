@@ -35,7 +35,7 @@
 
 /* FAQ Accordion */
 .faq-section {
-  background-color: var(--color-gray-light);
+  background-color: var(--color-white);
 }
 
 .faq-accordion {
@@ -47,7 +47,7 @@
 }
 
 .faq-item {
-  background-color: var(--color-white);
+  background-color: var(--color-gray-light);
   border-radius: var(--border-radius);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
@@ -89,6 +89,10 @@
 
 /* Eventos */
 .events-section {
+  background-color: var(--color-gray-light);
+}
+
+.events-section .event-card {
   background-color: var(--color-white);
 }
 
@@ -168,6 +172,72 @@
 .institutional-text {
   color: var(--color-gray-medium);
   line-height: 1.6;
+}
+
+/* /institucional page */
+.institucional-header {
+  padding-top: calc(var(--header-height, 80px) + var(--spacing-xl));
+  text-align: center;
+}
+
+.campus-section {
+  background-color: var(--color-gray-light);
+}
+
+.campus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.campus-card {
+  margin: 0;
+  background-color: var(--color-white);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.campus-image,
+.campus-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.campus-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-gray-light);
+  border-bottom: 2px dashed var(--color-gray-medium);
+  color: var(--color-gray-medium);
+  font-size: 0.9rem;
+}
+
+.campus-card figcaption {
+  padding: var(--spacing-lg);
+}
+
+.campus-title {
+  color: var(--color-black);
+  font-size: 1.2rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.campus-text {
+  color: var(--color-gray-medium);
+  line-height: 1.5;
+}
+
+.institucional-cta {
+  text-align: center;
+}
+
+.institucional-cta-text {
+  margin-bottom: var(--spacing-md);
+  font-weight: 600;
 }
 
 /* Eventos: index + landing pages */

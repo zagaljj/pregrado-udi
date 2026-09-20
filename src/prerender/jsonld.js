@@ -97,3 +97,14 @@ export function eventJsonLd(event, path) {
     organizer: { '@type': 'CollegeOrUniversity', '@id': ORG_ID, name: ORG.name },
   };
 }
+
+// Only confirmed facts: no descriptive text beyond the page name (the page copy is placeholder).
+export function aboutPageJsonLd(path) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'Información Institucional',
+    url: SITE_URL + path,
+    about: { '@type': 'CollegeOrUniversity', '@id': ORG_ID, name: ORG.name },
+  };
+}

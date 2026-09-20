@@ -1,4 +1,5 @@
 import becas from '../data/becas.json';
+import { esc } from '../utils/escape.js';
 
 export function renderBecasSection() {
   return `
@@ -12,9 +13,9 @@ export function renderBecasSection() {
           ${becas
             .map(
               (beca) => `
-                <article class="beca-card">
-                  <h3 class="beca-title">${beca.title}</h3>
-                  <p class="beca-description">${beca.description}</p>
+                <article class="beca-card" id="${esc(beca.id)}">
+                  <h3 class="beca-title">${esc(beca.title)}</h3>
+                  <p class="beca-description">${esc(beca.description)}</p>
                 </article>
               `
             )
