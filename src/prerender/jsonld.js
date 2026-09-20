@@ -108,3 +108,26 @@ export function aboutPageJsonLd(path) {
     about: { '@type': 'CollegeOrUniversity', '@id': ORG_ID, name: ORG.name },
   };
 }
+
+// Products carry no `offers`: there are no real prices or availability (R10/R20).
+// Placeholder descriptions are left out on purpose; only name and image (when set).
+export function udiStoreJsonLd(products, path) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'UDIStore',
+    url: SITE_URL + path,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: products.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'Product',
+          name: p.name,
+          ...(p.image ? { image: SITE_URL + p.image.src } : {}),
+        },
+      })),
+    },
+  };
+}

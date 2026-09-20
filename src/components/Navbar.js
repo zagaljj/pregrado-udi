@@ -35,6 +35,7 @@ export function renderNavbar(ctx) {
               <ul class="dropdown-menu">
                 <li><a href="/institucional">Información Institucional</a></li>
                 <li><a href="/eventos">Eventos</a></li>
+                <li><a href="/udistore">UDIStore</a></li>
                 <li><a href="https://posgrado-site.vercel.app" target="_blank" rel="noopener noreferrer">Posgrado</a></li>
               </ul>
             </li>
