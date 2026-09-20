@@ -9,6 +9,7 @@ import { renderWhatsAppButton } from '../components/WhatsAppButton.js';
 import { renderHomePage } from './pages/home.js';
 import { renderCareerPage } from './pages/career.js';
 import { renderNotFoundPage } from './pages/notfound.js';
+import { eventFiles, validateEvent } from './events.js';
 
 // Pages that own a contact form scroll to it in-document; everywhere else the
 // contact anchor points at the home form.
@@ -46,4 +47,4 @@ export function renderDocument(route, { assets }) {
   });
 }
 
-export { routes, PRERENDER_ONLY_SENTINEL, headWarnings };
+export { routes, PRERENDER_ONLY_SENTINEL, headWarnings, eventFiles, validateEvent };

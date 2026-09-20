@@ -1,22 +1,25 @@
-import events from '../data/events.json';
+import { esc } from '../utils/escape.js';
+import { eventList, eventDateLabel } from '../prerender/events.js';
 
 // S1: the existing placeholder section, unchanged (id="eventos" keeps the nav
-// item `/#eventos` valid). Replaced by the events teaser in S4.
+// item `/#eventos` valid). Fed by the one-file-per-event loader (S4a). Replaced
+// by the events teaser in S4b. Prerender graph only (the loader inlines every
+// event body); it must not be imported from the client entry.
 export function renderEventsSection() {
-  const list = Array.isArray(events) ? events : [];
+  const list = eventList;
 
   const body = list.length
     ? `<div class="events-grid">
         ${list
           .map(
-            (event, index) => `
-              <article class="event-card" id="evento-${event.id ?? index}-${index}">
+            (event) => `
+              <article class="event-card" id="evento-${esc(event.slug)}">
                 <p class="event-meta">
-                  <span class="event-date">${event.date}</span>
-                  <span class="event-location">${event.location}</span>
+                  <span class="event-date">${esc(eventDateLabel(event))}</span>
+                  <span class="event-location">${esc(event.location ?? '')}</span>
                 </p>
-                <h3 class="event-title">${event.title}</h3>
-                <p class="event-description">${event.description}</p>
+                <h3 class="event-title">${esc(event.title)}</h3>
+                <p class="event-description">${esc(event.summary)}</p>
               </article>
             `
           )

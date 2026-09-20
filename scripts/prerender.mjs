@@ -5,7 +5,7 @@
 //     stylesheet tags,
 //  2. imports the SSR bundle and renders every route + the 404 page,
 //  3. writes dist/**, sitemap.xml and robots.txt,
-//  4. runs the build assertions (A1-A7, A9; A8 arrives with the events slice).
+//  4. runs the build assertions (A1-A9).
 //
 // Any assertion failure sets process.exitCode = 1 and names the route.
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
@@ -46,7 +46,7 @@ if (ssrFiles.length !== 1) {
   process.exit(1);
 }
 const entry = await import(pathToFileURL(path.join(SSR_DIR, ssrFiles[0])).href);
-const { routes, renderDocument } = entry;
+const { routes, renderDocument, eventFiles, validateEvent } = entry;
 
 const siteCfg = await import(pathToFileURL(path.join(ROOT, 'src/config/site.js')).href);
 const { SITE_URL, SITE_URL_IS_PLACEHOLDER } = siteCfg;
@@ -200,6 +200,26 @@ for (const f of existsSync(assetsDir) ? await readdir(assetsDir) : []) {
   }
 }
 
+// A8: event files. Every file in src/content/events/ must be valid; the
+// failure names the file. Slugs must be unique across files.
+const slugOwners = new Map();
+for (const { file, data, parseError } of eventFiles ?? []) {
+  const where = `src/content/events/${file}`;
+  if (parseError) {
+    fail(where, `A8 invalid JSON: ${parseError}`);
+    continue;
+  }
+  for (const problem of validateEvent(data, file)) fail(where, `A8 ${problem}`);
+  if (data && typeof data.slug === 'string') {
+    if (slugOwners.has(data.slug)) fail(where, `A8 duplicate slug "${data.slug}" (also in ${slugOwners.get(data.slug)})`);
+    else slugOwners.set(data.slug, file);
+  }
+  const src = data?.image?.src;
+  if (typeof src === 'string' && src.startsWith('/') && !isPublicFile(src)) {
+    warnings.push(`${where}: image "${src}" not found under public/ (placeholder; add the file)`);
+  }
+}
+
 // ---------------------------------------------------------------- report
 if (SITE_URL_IS_PLACEHOLDER) {
   console.warn(
@@ -219,5 +239,5 @@ if (failures.length) {
   console.error(`\n[prerender] ${failures.length} assertion failure(s):\n${failures.join('\n')}\n`);
   process.exitCode = 1;
 } else {
-  console.log('[prerender] assertions A1-A7, A9 passed.');
+  console.log('[prerender] assertions A1-A9 passed.');
 }
