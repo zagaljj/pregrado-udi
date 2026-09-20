@@ -57,3 +57,43 @@ export function careerJsonLd(career, path) {
   if (timeToComplete) program.timeToComplete = timeToComplete;
   return program;
 }
+
+export function eventsCollectionJsonLd(events) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Eventos UDI',
+    url: SITE_URL + '/eventos',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: events.map((e, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${SITE_URL}/eventos/${e.slug}`,
+        name: e.title,
+      })),
+    },
+  };
+}
+
+// Caller guarantees `event.startDate` is a valid ISO date (isIsoDate).
+export function eventJsonLd(event, path) {
+  // Empty or bracketed ("[Lugar por confirmar]") locations are placeholders: use the org address.
+  const hasLocation = event.location && !event.location.trim().startsWith('[');
+  const location = hasLocation
+    ? { '@type': 'Place', name: event.location, address: event.location }
+    : { '@type': 'Place', name: ORG.name, address: ORG.streetAddress };
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: event.title,
+    description: event.summary,
+    startDate: event.startDate,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location,
+    image: [SITE_URL + event.image.src],
+    url: SITE_URL + path,
+    organizer: { '@type': 'CollegeOrUniversity', '@id': ORG_ID, name: ORG.name },
+  };
+}
