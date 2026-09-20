@@ -9,11 +9,12 @@ export const PRERENDER_ONLY_SENTINEL = 'UDI_PRERENDER_ONLY_7f3a';
 globalThis.__UDI_PRERENDER_ONLY__ = PRERENDER_ONLY_SENTINEL;
 
 // Route table (see design 8b): home, careers, events index + one page per
-// event. /institucional and /udistore arrive in later slices. 404 is emitted
+// event, /institucional. /udistore arrives in a later slice. 404 is emitted
 // separately: it is not a route and not in the sitemap.
 export const routes = [
   { path: '/', page: 'home' },
   ...careers.map((c) => ({ path: `/carreras/${c.id}`, page: 'career', data: c })),
+  { path: '/institucional', page: 'institucional' },
   { path: '/eventos', page: 'eventos' },
   ...eventList.map((e) => ({ path: `/eventos/${e.slug}`, page: 'evento', data: e })),
 ];

@@ -4,13 +4,12 @@ import { renderHero } from '../../components/Hero.js';
 import { renderCareersSection } from '../../components/CareersSection.js';
 import { renderComparisonSection } from '../../components/ComparisonSection.js';
 import { renderAdmissionsSection } from '../../components/AdmissionsSection.js';
-import { renderBecasSection } from '../../components/BecasSection.js';
 import { renderFaqSection } from '../../components/FaqSection.js';
 import { renderEventsTeaser } from '../../components/EventsTeaser.js';
-import { renderInstitutionalSection } from '../../components/InstitutionalSection.js';
 import { renderNewsSection } from '../../components/NewsSection.js';
 import { organizationJsonLd } from '../jsonld.js';
 
+// S5 composition: no Becas / Misión-Visión-Historia (moved to /institucional).
 // S2 composition (design 8b): as S1 minus the separate contact section; the
 // form now lives inside Proceso de Admisión. The featured showcase is rendered
 // inside the careers section.
@@ -20,10 +19,8 @@ export function renderHomePage(ctx) {
     renderCareersSection(),
     renderComparisonSection(),
     renderAdmissionsSection(ctx),
-    renderBecasSection(),
     renderFaqSection(),
     renderEventsTeaser(),
-    renderInstitutionalSection(),
   ].join('\n');
 
   // The news block lives outside <main>, as in site-v2.

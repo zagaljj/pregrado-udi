@@ -33,7 +33,7 @@ export function renderNavbar(ctx) {
                 La UDI <span class="arrow-down" aria-hidden="true">▼</span>
               </button>
               <ul class="dropdown-menu">
-                <li><a href="/#institucional">Información Institucional</a></li>
+                <li><a href="/institucional">Información Institucional</a></li>
                 <li><a href="/eventos">Eventos</a></li>
                 <li><a href="https://posgrado-site.vercel.app" target="_blank" rel="noopener noreferrer">Posgrado</a></li>
               </ul>

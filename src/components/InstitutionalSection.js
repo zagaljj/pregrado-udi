@@ -1,36 +1,21 @@
-// Placeholder copy: the institution must replace these texts with the official ones.
-const BLOCKS = [
-  {
-    id: 'institucional-mision',
-    title: 'Misión',
-    text: '[Contenido de referencia — pendiente de redacción oficial.] Acá va la misión de la UDI: quiénes somos y qué hacemos por nuestros estudiantes.'
-  },
-  {
-    id: 'institucional-vision',
-    title: 'Visión',
-    text: '[Contenido de referencia — pendiente de redacción oficial.] Acá va la visión de la UDI: hacia dónde queremos llegar como institución.'
-  },
-  {
-    id: 'institucional-historia',
-    title: 'Historia',
-    text: '[Contenido de referencia — pendiente de redacción oficial.] Acá va la historia de la UDI: cómo nació y cómo evolucionó hasta hoy.'
-  }
-];
+import { INSTITUCIONAL_BLOCKS } from '../data/institucional.js';
+import { esc } from '../utils/escape.js';
 
+// Misión / Visión / Historia. Lives on /institucional only (not on the home).
 export function renderInstitutionalSection() {
   return `
-    <section id="institucional" class="institutional-section section-padding reveal-on-scroll">
+    <section id="identidad" class="institutional-section section-padding">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Información <span class="text-primary">Institucional</span></h2>
+          <h2 class="section-title">Misión, Visión e <span class="text-primary">Historia</span></h2>
           <p class="section-subtitle">Conocé quiénes somos, hacia dónde vamos y de dónde venimos.</p>
         </div>
         <div class="institutional-grid">
-          ${BLOCKS.map(
+          ${INSTITUCIONAL_BLOCKS.map(
             (block) => `
-              <article class="institutional-card" id="${block.id}">
-                <h3 class="institutional-title">${block.title}</h3>
-                <p class="institutional-text">${block.text}</p>
+              <article class="institutional-card" id="${esc(block.id)}">
+                <h3 class="institutional-title">${esc(block.title)}</h3>
+                <p class="institutional-text">${esc(block.text)}</p>
               </article>
             `
           ).join('')}
