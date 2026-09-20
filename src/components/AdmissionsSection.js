@@ -2,10 +2,10 @@ import { renderContactForm, bindContactForm } from './contactForm.js';
 
 // `cta: true` steps expose a link to the contact form (steps 1 and 4).
 const STEPS = [
-  { title: 'Solicitá Info', desc: 'Completá el formulario o escribinos por WhatsApp para recibir asesoramiento personalizado.', cta: true },
+  { title: 'Solicitá Info', desc: 'Completá el formulario o escribinos por WhatsApp para recibir asesoramiento personalizado.', cta: true, ctaLabel: 'Pedí información' },
   { title: 'Entrevista', desc: 'Tendrás una charla con nuestros orientadores para conocer tu perfil y vocación.' },
   { title: 'Documentación', desc: 'Presentá los requisitos básicos (Título de Bachiller, CI, etc.) en nuestras oficinas.' },
-  { title: 'Inscripción', desc: '¡Listo! Ya sos parte de la comunidad universitaria más innovadora de la región.', cta: true }
+  { title: 'Inscripción', desc: '¡Listo! Ya sos parte de la comunidad universitaria más innovadora de la región.', cta: true, ctaLabel: 'Iniciá tu inscripción' }
 ];
 
 // The contact form lives here (single #contact-form per document). `ctx`
@@ -20,22 +20,22 @@ export function renderAdmissionsSection(ctx) {
         </div>
         <ul class="admission-steps">
           ${STEPS.map((step, index) => `
-            <li class="admission-card">
+            <li class="admission-card${step.cta ? ' admission-card--cta' : ''}">
               <button type="button" class="admission-trigger" aria-expanded="false" aria-controls="admission-desc-${index + 1}">
                 <span class="admission-number" aria-hidden="true">${index + 1}</span>
                 <span class="admission-title">${step.title}</span>
                 <span class="admission-hint" aria-hidden="true">Ver detalle</span>
               </button>
               <p class="admission-desc" id="admission-desc-${index + 1}">${step.desc}</p>
-              ${step.cta ? `<a class="admission-cta" href="${ctx.contactHref}">Completá el formulario</a>` : ''}
+              ${step.cta ? `<a class="admission-cta" href="${ctx.contactHref}">${step.ctaLabel}</a>` : ''}
             </li>
           `).join('')}
         </ul>
 
-        <div id="contacto" class="admissions-contact" tabindex="-1">
+        <div id="contacto" class="admissions-contact" tabindex="-1" role="group" aria-labelledby="admissions-contact-title">
           <div class="contact-grid">
             <div class="contact-form-side">
-              <h3 class="admissions-contact-title">Iniciá tu <span class="text-primary">inscripción</span></h3>
+              <h3 id="admissions-contact-title" class="admissions-contact-title">Iniciá tu <span class="text-primary">inscripción</span></h3>
               <p class="section-subtitle">Completá el formulario y un asesor se pondrá en contacto con vos para guiarte en el proceso.</p>
 
               ${renderContactForm()}

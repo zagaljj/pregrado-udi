@@ -83,7 +83,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-md) var(--spacing-md) calc(var(--spacing-md) + 44px);
+  padding: var(--spacing-md);
   background-color: var(--color-primary);
   color: var(--color-white);
   font-size: 1rem;
@@ -93,6 +93,11 @@
   opacity: 0;
   transition: opacity var(--transition-smooth);
   clip-path: inset(50%);
+}
+
+/* Reserve room for the CTA only on cards that have one. */
+.admission-card--cta .admission-desc {
+  padding-bottom: calc(var(--spacing-md) + 44px);
 }
 
 .admission-trigger[aria-expanded="true"] ~ .admission-desc,
@@ -116,7 +121,10 @@
   pointer-events: auto;
   visibility: hidden;
   opacity: 0;
-  white-space: nowrap;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--spacing-sm));
+  text-align: center;
+  line-height: 1.25;
   padding: 8px 16px;
   border-radius: var(--border-radius);
   background-color: var(--color-white);
@@ -216,6 +224,11 @@
   outline: none;
 }
 
+.admissions-contact:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -283,4 +296,18 @@
   border-radius: var(--border-radius);
   overflow: hidden;
   border: 1px solid #eee;
+}
+
+@media (max-width: 600px) {
+  .admissions-contact {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .admissions-contact .contact-form {
+    padding: var(--spacing-md);
+  }
+
+  .contact-branding-side {
+    padding: var(--spacing-md);
+  }
 }
