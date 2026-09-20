@@ -101,7 +101,11 @@ export function bindNavbar(navbar) {
 
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    const openDropdown = dropdowns.find((d) => d.classList.contains('is-open'));
+    const openDropdown = dropdowns.find(
+      (d) =>
+        d.classList.contains('is-open') ||
+        d.querySelector('.dropdown-toggle').getAttribute('aria-expanded') === 'true'
+    );
     const menuOpen = menu.classList.contains('active');
     if (!openDropdown && !menuOpen) return;
     const focusTarget = openDropdown
@@ -138,7 +142,7 @@ export function bindNavbar(navbar) {
       if (isDesktop()) setExpanded(true);
     });
     dropdown.addEventListener('focusout', (e) => {
-      if (isDesktop() && !dropdown.contains(e.relatedTarget) && !dropdown.classList.contains('is-open')) setExpanded(false);
+      if (isDesktop() && !dropdown.contains(e.relatedTarget)) setDropdownOpen(dropdown, false);
     });
   });
 }

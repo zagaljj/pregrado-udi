@@ -49,12 +49,19 @@ function initScrollReveal() {
 }
 
 function start() {
-  // Tells the CSS failsafe (`.js:not(.js-ready)`) that the bundle is alive.
-  document.documentElement.classList.add('js-ready');
-  bindNavbar(document.querySelector('#navbar'));
-  const root = document.querySelector('#app');
-  (binders[document.body.dataset.page] ?? (() => {}))(root);
-  initScrollReveal();
+  try {
+    bindNavbar(document.querySelector('#navbar'));
+    const root = document.querySelector('#app');
+    (binders[document.body.dataset.page] ?? (() => {}))(root);
+  } finally {
+    // Set up reveal first, then tell the CSS failsafe (`.js:not(.js-ready)`) the
+    // bundle is alive; content must never stay hidden if a binder throws.
+    try {
+      initScrollReveal();
+    } finally {
+      document.documentElement.classList.add('js-ready');
+    }
+  }
 }
 
 // Module scripts are deferred, so DOMContentLoaded may already have fired.
