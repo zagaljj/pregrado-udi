@@ -1,0 +1,16 @@
+{
+  "slug": "feria-de-carreras",
+  "summary": "Un espacio para explorar todas las escuelas y resolver tus dudas de admisión.",
+  "startDate": null,
+  "dateDisplay": "[Fecha por confirmar]",
+  "location": "[Lugar por confirmar]",
+  "body": [
+    "Un espacio para explorar todas las escuelas y resolver tus dudas de admisión.",
+    "[Contenido de referencia — pendiente de confirmación.]"
+  ],
+  "image": {
+    "src": "/images/events/feria-de-carreras.jpg",
+    "alt": "[Imagen de referencia] Feria de Carreras"
+  },
+  "title": "Feria de Carreras"
+}

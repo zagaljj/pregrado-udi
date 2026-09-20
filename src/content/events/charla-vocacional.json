@@ -1,0 +1,16 @@
+{
+  "slug": "charla-vocacional",
+  "title": "Charla de Orientación Vocacional",
+  "summary": "Sesión abierta para bachilleres que todavía están decidiendo su futuro profesional.",
+  "startDate": null,
+  "dateDisplay": "[Fecha por confirmar]",
+  "location": "[Lugar por confirmar]",
+  "body": [
+    "Sesión abierta para bachilleres que todavía están decidiendo su futuro profesional.",
+    "[Contenido de referencia — pendiente de confirmación.]"
+  ],
+  "image": {
+    "src": "/images/events/charla-vocacional.jpg",
+    "alt": "[Imagen de referencia] Charla de Orientación Vocacional"
+  }
+}
