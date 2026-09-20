@@ -1,0 +1,29 @@
+// Site-wide constants. This is the ONE file to edit when the production domain
+// or the organization contact data are confirmed.
+import { INSTAGRAM_PROFILE_URL } from './social.js';
+
+// TO CONFIRM with the owner: production origin (no trailing slash). Canonical
+// URLs, Open Graph URLs, the sitemap and robots.txt all derive from this value.
+// The build prints a loud warning while the placeholder is still set.
+export const SITE_URL = 'https://REPLACE-ME.example';
+export const SITE_URL_IS_PLACEHOLDER = SITE_URL.includes('REPLACE-ME');
+
+export const SITE_NAME = 'UDI';
+export const SITE_FULL_NAME = 'UDI | Universidad para el Desarrollo y la Innovación';
+export const SITE_LOCALE = 'es_BO';
+
+// Social preview image, served from /public.
+export const OG_IMAGE_PATH = '/hero-bg.png';
+export const LOGO_PATH = '/logo.png';
+
+// TO CONFIRM with the owner: organization contact data (taken from the data
+// already shown on the site).
+export const ORG = {
+  name: 'UDI - Universidad para el Desarrollo y la Innovación',
+  streetAddress: 'Av. Banzer 4to. Anillo',
+  addressLocality: 'Santa Cruz de la Sierra', // TO CONFIRM with the owner
+  addressCountry: 'BO',
+  telephone: '+59173821000',
+  email: 'info@udi.edu.bo',
+  sameAs: [INSTAGRAM_PROFILE_URL],
+};

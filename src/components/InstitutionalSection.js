@@ -17,32 +17,25 @@ const BLOCKS = [
   }
 ];
 
-export function initInstitutionalSection() {
-  const app = document.querySelector('#app');
-  if (!app) return;
-
-  const section = document.createElement('section');
-  section.id = 'institucional';
-  section.className = 'institutional-section section-padding';
-
-  section.innerHTML = `
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Información <span class="text-primary">Institucional</span></h2>
-        <p class="section-subtitle">Conocé quiénes somos, hacia dónde vamos y de dónde venimos.</p>
+export function renderInstitutionalSection() {
+  return `
+    <section id="institucional" class="institutional-section section-padding reveal-on-scroll">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Información <span class="text-primary">Institucional</span></h2>
+          <p class="section-subtitle">Conocé quiénes somos, hacia dónde vamos y de dónde venimos.</p>
+        </div>
+        <div class="institutional-grid">
+          ${BLOCKS.map(
+            (block) => `
+              <article class="institutional-card" id="${block.id}">
+                <h3 class="institutional-title">${block.title}</h3>
+                <p class="institutional-text">${block.text}</p>
+              </article>
+            `
+          ).join('')}
+        </div>
       </div>
-      <div class="institutional-grid">
-        ${BLOCKS.map(
-          (block) => `
-            <article class="institutional-card" id="${block.id}">
-              <h3 class="institutional-title">${block.title}</h3>
-              <p class="institutional-text">${block.text}</p>
-            </article>
-          `
-        ).join('')}
-      </div>
-    </div>
+    </section>
   `;
-
-  app.appendChild(section);
 }

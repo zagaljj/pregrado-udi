@@ -1,33 +1,27 @@
-import { careers } from '../data/careers.js';
 import { schoolFullName } from '../data/schools.js';
 import { renderContactForm, bindContactForm } from './contactForm.js';
+import { esc } from '../utils/escape.js';
 
-export function renderCareerDetail(id) {
-  const career = careers.find(c => c.id === id);
-  const app = document.querySelector('#app');
-  
-  if (!career) {
-    app.innerHTML = '<div class="career-not-found container section-padding"><h2>Carrera no encontrada</h2><a href="#">Volver al inicio</a></div>';
-    return;
-  }
-
-  app.innerHTML = `
+// `career` is always a real career: unknown ids are not emitted routes, so they
+// get the branded 404 document instead of a "not found" view.
+export function renderCareerDetail(career, ctx) {
+  return `
     <div class="career-detail-view">
       <!-- Breadcrumbs -->
       <nav class="breadcrumbs container">
-        <a href="#">Inicio</a> / <a href="#carreras">Carreras</a> / <span>${career.name}</span>
+        <a href="/">Inicio</a> / <a href="/#carreras">Carreras</a> / <span>${esc(career.name)}</span>
       </nav>
 
       <!-- Detail Hero -->
       <header class="detail-hero">
         <div class="container detail-hero-grid">
           <div class="detail-hero-content">
-            <span class="detail-school-tag">${schoolFullName(career.school)}</span>
-            <h1 class="detail-title">${career.name}</h1>
-            <h2 class="detail-tagline">${career.tagline}</h2>
-            <p class="detail-description">${career.description}</p>
+            <span class="detail-school-tag">${esc(schoolFullName(career.school))}</span>
+            <h1 class="detail-title">${esc(career.name)}</h1>
+            <h2 class="detail-tagline">${esc(career.tagline)}</h2>
+            <p class="detail-description">${esc(career.description)}</p>
             <div class="detail-hero-actions">
-              <a href="#contacto" class="btn-primary">Iniciar Admisión</a>
+              <a href="${ctx.contactHref}" class="btn-primary">Iniciar Admisión</a>
               <a href="https://wa.me/59173821000" class="btn-outline">Contactar Asesor</a>
             </div>
           </div>
@@ -42,15 +36,15 @@ export function renderCareerDetail(id) {
         <div class="container stats-grid">
           <div class="stat-item">
             <span class="stat-label">Duración</span>
-            <span class="stat-value">${career.duration}</span>
+            <span class="stat-value">${esc(career.duration)}</span>
           </div>
           <div class="stat-item">
             <span class="stat-label">Título Otorgado</span>
-            <span class="stat-value">${career.degree}</span>
+            <span class="stat-value">${esc(career.degree)}</span>
           </div>
           <div class="stat-item">
             <span class="stat-label">Modalidad</span>
-            <span class="stat-value">${career.modality}</span>
+            <span class="stat-value">${esc(career.modality)}</span>
           </div>
         </div>
       </div>
@@ -76,8 +70,8 @@ export function renderCareerDetail(id) {
                   ${career.profile ? career.profile.map(p => `
                     <div class="profile-card">
                       <div class="p-card-icon">🎯</div>
-                      <h4>${p.title}</h4>
-                      <p>${p.desc}</p>
+                      <h4>${esc(p.title)}</h4>
+                      <p>${esc(p.desc)}</p>
                     </div>
                   `).join('') : '<p>Información en proceso...</p>'}
                 </div>
@@ -97,11 +91,11 @@ export function renderCareerDetail(id) {
                 ${career.curriculum ? career.curriculum.map(sem => `
                   <div class="semester-column">
                     <div class="semester-header">
-                      <span class="sem-number">${sem.semester}</span>
+                      <span class="sem-number">${esc(sem.semester)}</span>
                       <span class="sem-label">SEMESTRE</span>
                     </div>
                     <ul class="subject-list">
-                      ${sem.subjects.map(sub => `<li>${sub}</li>`).join('')}
+                      ${sem.subjects.map(sub => `<li>${esc(sub)}</li>`).join('')}
                     </ul>
                   </div>
                 `).join('') : '<p>Consultá el plan de estudios con un asesor.</p>'}
@@ -115,7 +109,7 @@ export function renderCareerDetail(id) {
       <section id="contacto" class="contact-section career-contact section-padding">
         <div class="container">
           <div class="career-contact-inner">
-            <h2 class="section-title">Pedí información sobre <span class="text-primary">${career.name}</span></h2>
+            <h2 class="section-title">Pedí información sobre <span class="text-primary">${esc(career.name)}</span></h2>
             <p class="section-subtitle">Completá el formulario y un asesor se pondrá en contacto con vos para guiarte en el proceso.</p>
             ${renderContactForm({ preselectedCareer: career.id })}
           </div>
@@ -126,27 +120,29 @@ export function renderCareerDetail(id) {
       <div class="sticky-footer">
         <div class="container footer-flex">
           <p>¿Listo para transformar tu futuro?</p>
-          <a href="#contacto" class="btn-primary">Postulá Ahora</a>
+          <a href="${ctx.contactHref}" class="btn-primary">Postulá Ahora</a>
         </div>
       </div>
     </div>
   `;
+}
 
-  bindContactForm(app.querySelector('#contacto'));
+export function bindCareerDetail(root) {
+  bindContactForm(root.querySelector('#contacto'));
 
-  // Add Tab Logic
-  const tabs = document.querySelectorAll('.tab-btn');
-  const contents = document.querySelectorAll('.tab-content');
-  
-  tabs.forEach(tab => {
+  // Tabs, scoped to this root.
+  const tabs = root.querySelectorAll('.tab-btn');
+  const contents = root.querySelectorAll('.tab-content');
+
+  tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.tab;
-      
-      tabs.forEach(t => t.classList.remove('active'));
-      contents.forEach(c => c.classList.remove('active'));
-      
+
+      tabs.forEach((t) => t.classList.remove('active'));
+      contents.forEach((c) => c.classList.remove('active'));
+
       tab.classList.add('active');
-      document.getElementById(`tab-${target}`).classList.add('active');
+      root.querySelector(`#tab-${target}`).classList.add('active');
     });
   });
 }

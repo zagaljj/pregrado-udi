@@ -167,8 +167,8 @@
 .career-contact {
   background-color: #fafafa;
   border-top: 1px solid #eee;
-  /* Keep the heading clear of the sticky CTA footer when scrolled into view. */
-  scroll-margin-top: var(--spacing-md);
+  /* scroll-margin-top comes from the shared :where(#contacto) rule in main.css
+     so the heading clears the fixed navbar when scrolled into view. */
 }
 
 .career-contact-inner {

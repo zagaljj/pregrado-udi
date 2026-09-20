@@ -1,14 +1,9 @@
 import { renderContactForm, bindContactForm } from './contactForm.js';
 
-function buildContactSection() {
-  const container = document.querySelector('#contact-section-container');
-  if (!container) return;
-
-  const section = document.createElement('section');
-  section.id = 'contacto';
-  section.className = 'contact-section section-padding';
-
-  section.innerHTML = `
+// Global admission form (home only in S1). Moves into AdmissionsSection in S2.
+export function renderContactSection() {
+  return `
+    <section id="contacto" class="contact-section section-padding reveal-on-scroll">
     <div class="container">
       <div class="contact-grid">
         <div class="contact-form-side">
@@ -44,20 +39,11 @@ function buildContactSection() {
         </iframe>
       </div>
     </div>
+    </section>
   `;
-
-  container.appendChild(section);
-
-  bindContactForm(section);
 }
 
-// Clear-then-mount: idempotent, the only way the global form is created.
-export function mountContactSection() {
-  unmountContactSection();
-  buildContactSection();
-}
-
-export function unmountContactSection() {
-  const container = document.querySelector('#contact-section-container');
-  if (container) container.innerHTML = '';
+// `section` is the #contacto element (M1: the home binder must bind it).
+export function bindContactSection(section) {
+  if (section) bindContactForm(section);
 }

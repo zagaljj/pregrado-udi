@@ -127,10 +127,25 @@
   position: relative;
 }
 
+/* The toggle is a real <button> (keyboard-native, never scrolls to top): reset
+   the button chrome so it looks identical to the former link. */
 .dropdown-toggle {
   display: flex;
   align-items: center;
   gap: 6px;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dropdown-toggle:focus-visible,
+.nav-toggle:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
 }
 
 .arrow-down {
@@ -155,13 +170,18 @@
   list-style: none;
 }
 
-.nav-item.has-dropdown:hover .dropdown-menu {
+.nav-item.has-dropdown.is-open .dropdown-menu,
+.nav-item.has-dropdown:hover .dropdown-menu,
+.nav-item.has-dropdown:has(.dropdown-toggle:focus-visible) .dropdown-menu,
+.nav-item.has-dropdown:has(.dropdown-menu a:focus-visible) .dropdown-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
-.nav-item.has-dropdown:hover .arrow-down {
+.nav-item.has-dropdown.is-open .arrow-down,
+.nav-item.has-dropdown:hover .arrow-down,
+.nav-item.has-dropdown:has(.dropdown-toggle:focus-visible) .arrow-down {
   transform: rotate(180deg);
 }
 
@@ -192,7 +212,9 @@
     background-color: var(--color-white);
     flex-direction: column;
     padding: var(--spacing-xl);
-    transition: var(--transition-smooth);
+    /* Closed off-canvas menu must not be focusable. */
+    visibility: hidden;
+    transition: var(--transition-smooth), visibility 0s linear 0.3s;
     display: flex;
     overflow-y: auto;
     overflow-x: hidden;
@@ -211,6 +233,8 @@
 
   .nav-menu.active {
     left: 0;
+    visibility: visible;
+    transition: var(--transition-smooth), visibility 0s;
   }
 
   .nav-list {
