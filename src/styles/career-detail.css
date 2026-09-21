@@ -291,7 +291,7 @@
   border-radius: var(--border-radius);
 }
 
-.profile-card h4 {
+.profile-card h3 {
   margin-bottom: 8px;
   font-size: 1.1rem;
 }

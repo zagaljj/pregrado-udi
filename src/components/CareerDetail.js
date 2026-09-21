@@ -101,19 +101,19 @@ export function renderCareerDetail(career, ctx) {
           <div id="tab-info" class="tab-content active">
             <div class="content-grid">
               <div class="profile-section">
-                <h3 class="section-label">Perfil del Egresado</h3>
+                <h2 class="section-label">Perfil del Egresado</h2>
                 <div class="profile-cards">
                   ${career.profile ? career.profile.map(p => `
                     <div class="profile-card">
                       <div class="p-card-icon">🎯</div>
-                      <h4>${esc(p.title)}</h4>
+                      <h3>${esc(p.title)}</h3>
                       <p>${esc(p.desc)}</p>
                     </div>
                   `).join('') : '<p>Información en proceso...</p>'}
                 </div>
               </div>
               <div class="extra-info-section">
-                <h3 class="section-label">¿Por qué la UDI?</h3>
+                <h2 class="section-label">¿Por qué la UDI?</h2>
                 <p>En la UDI formamos líderes con visión global. Nuestra metodología práctica y convenios internacionales te aseguran una formación de clase mundial.</p>
               </div>
             </div>
@@ -122,7 +122,7 @@ export function renderCareerDetail(career, ctx) {
           <!-- Tab: Plan -->
           <div id="tab-plan" class="tab-content">
             <div class="curriculum-section">
-              <h3 class="section-label">Plan de Estudios</h3>
+              <h2 class="section-label">Plan de Estudios</h2>
               <div class="curriculum-grid">
                 ${career.curriculum ? career.curriculum.map(sem => `
                   <div class="semester-column">
