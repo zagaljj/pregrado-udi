@@ -1,5 +1,5 @@
 import { careers } from '../../data/careers.js';
-import { SITE_FULL_NAME } from '../../config/site.js';
+import { SITE_FULL_NAME, HERO_IMAGE_PATH } from '../../config/site.js';
 import { renderHero } from '../../components/Hero.js';
 import { renderCareersSection } from '../../components/CareersSection.js';
 import { renderComparisonSection } from '../../components/ComparisonSection.js';
@@ -32,6 +32,7 @@ export function renderHomePage(ctx) {
     meta: {
       title: SITE_FULL_NAME,
       description: `Conocé las ${careers.length} carreras de la Universidad para el Desarrollo y la Innovación, el proceso de admisión y pedí información a un asesor.`,
+      preload: [{ href: HERO_IMAGE_PATH, as: 'image', type: 'image/jpeg' }],
       jsonLd: [organizationJsonLd()],
     },
   };
