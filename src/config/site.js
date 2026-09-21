@@ -21,11 +21,11 @@ export const OG_IMAGE_ALT = 'Campus de la Universidad para el Desarrollo y la In
 export const HERO_IMAGE_PATH = '/hero-bg.jpg';
 export const LOGO_PATH = '/logo.png';
 
-// TO CONFIRM with the owner: organization contact data (taken from the data
-// already shown on the site).
+// Street address confirmed by the owner. TO CONFIRM with the owner: locality,
+// phone and email (taken from the data already shown on the site).
 export const ORG = {
   name: 'UDI - Universidad para el Desarrollo y la Innovación',
-  streetAddress: 'Av. Banzer 4to. Anillo',
+  streetAddress: 'Av. Cristo Redentor entre 5to y 6to anillo',
   addressLocality: 'Santa Cruz de la Sierra', // TO CONFIRM with the owner
   addressCountry: 'BO',
   telephone: '+59173821000',
