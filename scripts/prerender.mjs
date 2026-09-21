@@ -5,7 +5,7 @@
 //     stylesheet tags,
 //  2. imports the SSR bundle and renders every route + the 404 page,
 //  3. writes dist/**, sitemap.xml and robots.txt,
-//  4. runs the build assertions (A1-A9).
+//  4. runs the build assertions (A1-A11).
 //
 // Any assertion failure sets process.exitCode = 1 and names the route.
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
@@ -118,6 +118,24 @@ for (const doc of allDocs) {
   const h1s = (body.match(/<h1[\s>]/g) ?? []).length;
   if (h1s !== 1) fail(where, `A1 expected exactly 1 <h1>, found ${h1s}`);
 
+  // A10: heading outline never skips a level (h1 -> h3 is a failure).
+  let prevLevel = 0;
+  for (const m of body.matchAll(/<h([1-6])[\s>]/g)) {
+    const level = Number(m[1]);
+    if (prevLevel && level > prevLevel + 1) {
+      fail(where, `A10 heading level skipped (h${prevLevel} -> h${level})`);
+      break;
+    }
+    prevLevel = level;
+  }
+
+  // A11: every <img> declares alt and none renders "undefined".
+  for (const m of body.matchAll(/<img\b[^>]*>/g)) {
+    if (!/\salt=/.test(m[0])) fail(where, `A11 <img> without alt: ${m[0].slice(0, 80)}`);
+    else if (/\salt="(undefined|null)"/.test(m[0])) fail(where, `A11 <img> alt renders "undefined": ${m[0].slice(0, 80)}`);
+    // alt="" is allowed: decorative images sit next to a text label (shield chips, career photos).
+  }
+
   // A2: #contact-form <= 1 everywhere, === 1 on / and /carreras/*.
   const forms = (body.match(/\sid="contact-form"/g) ?? []).length;
   if (forms > 1) fail(where, `A2 duplicate id="contact-form" (${forms})`);
@@ -228,6 +246,40 @@ if (SITE_URL_IS_PLACEHOLDER) {
       '    Set the real origin in src/config/site.js before going live.\n'
   );
 }
+
+// Pre-launch checklist (warnings only, never fails the build).
+const PLACEHOLDER_MARKERS = [
+  '[Contenido de referencia]', '[Producto de referencia]', '[Fecha de referencia]',
+  '[Lugar por confirmar]', '[Fecha por confirmar]',
+];
+const markerCounts = new Map(PLACEHOLDER_MARKERS.map((m) => [m, { total: 0, pages: new Set() }]));
+for (const doc of allDocs) {
+  for (const marker of PLACEHOLDER_MARKERS) {
+    const n = doc.html.split(marker).length - 1;
+    if (n) {
+      const entryCount = markerCounts.get(marker);
+      entryCount.total += n;
+      entryCount.pages.add(doc.path);
+    }
+  }
+}
+const placeholderTotal = [...markerCounts.values()].reduce((a, c) => a + c.total, 0);
+if (placeholderTotal) {
+  console.warn('\n⚠️  Pre-launch checklist: placeholder content still present in emitted HTML');
+  for (const [marker, { total, pages }] of markerCounts) {
+    if (total) console.warn(`    ${marker}: ${total} occurrence(s) on ${pages.size} page(s)`);
+  }
+  console.warn(`    Total: ${placeholderTotal}. Replace the reference content before going live.`);
+}
+const { ORG } = siteCfg;
+const orgToConfirm = [
+  ['streetAddress', ORG.streetAddress], ['addressLocality', ORG.addressLocality],
+  ['telephone', ORG.telephone], ['email', ORG.email],
+];
+console.warn('\n⚠️  Pre-launch checklist: organization data in JSON-LD to confirm with the owner (src/config/site.js)');
+for (const [k, v] of orgToConfirm) console.warn(`    ORG.${k} = ${JSON.stringify(v)}`);
+console.warn('');
+
 for (const w of entry.headWarnings ?? []) console.warn(`[prerender] warning: ${w}`);
 for (const w of warnings) console.warn(`[prerender] warning: ${w}`);
 
@@ -239,5 +291,5 @@ if (failures.length) {
   console.error(`\n[prerender] ${failures.length} assertion failure(s):\n${failures.join('\n')}\n`);
   process.exitCode = 1;
 } else {
-  console.log('[prerender] assertions A1-A9 passed.');
+  console.log('[prerender] assertions A1-A11 passed.');
 }
