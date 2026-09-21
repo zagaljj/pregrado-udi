@@ -7,7 +7,7 @@ function renderShowcaseCard(career) {
       <div class="showcase-card">
         <div class="showcase-content">
           <div class="showcase-tag">Carrera Destacada</div>
-          <h2 class="showcase-title">${esc(career.name)}</h2>
+          <h3 class="showcase-title">${esc(career.name)}</h3>
           <p class="showcase-description">${esc(career.description)}</p>
           <div class="showcase-footer">
             <span class="showcase-school">${esc(schoolFullName(career.school))}</span>

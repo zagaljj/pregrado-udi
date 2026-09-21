@@ -13,7 +13,12 @@ export const SITE_FULL_NAME = 'UDI | Universidad para el Desarrollo y la Innovac
 export const SITE_LOCALE = 'es_BO';
 
 // Social preview image, served from /public.
-export const OG_IMAGE_PATH = '/hero-bg.png';
+export const OG_IMAGE_PATH = '/og-default.jpg';
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
+export const OG_IMAGE_ALT = 'Campus de la Universidad para el Desarrollo y la Innovación (UDI)';
+// Home hero background (LCP element): preloaded from the home <head>.
+export const HERO_IMAGE_PATH = '/hero-bg.jpg';
 export const LOGO_PATH = '/logo.png';
 
 // TO CONFIRM with the owner: organization contact data (taken from the data

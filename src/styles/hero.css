@@ -4,7 +4,7 @@
   min-height: 600px;
   display: flex;
   align-items: center;
-  background-image: url('/hero-bg.png');
+  background-image: url('/hero-bg.jpg'); /* 1024px source, ~190KB; the PNG original stays in public/ */
   background-size: cover;
   background-position: center;
   color: var(--color-white);

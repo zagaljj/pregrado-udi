@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME, SITE_LOCALE, OG_IMAGE_PATH } from '../config/site.js';
+import { SITE_URL, SITE_NAME, SITE_LOCALE, OG_IMAGE_PATH, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT, OG_IMAGE_ALT } from '../config/site.js';
 import { esc, jsonld } from './html.js';
 
 const TITLE_MAX = 60;
@@ -16,9 +16,10 @@ export const canonicalFor = (path) => SITE_URL + path; // '/' for home, no trail
  * @param {string} p.description
  * @param {'website'|'article'} [p.ogType]
  * @param {boolean} [p.noindex]
+ * @param {{href:string,as:string,type?:string}[]} [p.preload]  resource hints for the LCP asset
  * @param {object[]} [p.jsonLd]   objects serialized as separate JSON-LD blocks
  */
-export function renderHead({ path, title, description, ogType = 'website', noindex = false, jsonLd = [] }) {
+export function renderHead({ path, title, description, ogType = 'website', noindex = false, preload = [], jsonLd = [] }) {
   if (title.length > TITLE_MAX) headWarnings.push(`${path}: title is ${title.length} chars (> ${TITLE_MAX})`);
   if (description.length > DESC_MAX) headWarnings.push(`${path}: description is ${description.length} chars (> ${DESC_MAX})`);
 
@@ -37,12 +38,16 @@ export function renderHead({ path, title, description, ogType = 'website', noind
     ...(noindex ? [] : [`<meta property="og:url" content="${esc(url)}">`]),
     `<meta property="og:type" content="${ogType}">`,
     `<meta property="og:image" content="${esc(image)}">`,
+    `<meta property="og:image:width" content="${OG_IMAGE_WIDTH}">`,
+    `<meta property="og:image:height" content="${OG_IMAGE_HEIGHT}">`,
+    `<meta property="og:image:alt" content="${esc(OG_IMAGE_ALT)}">`,
     `<meta property="og:locale" content="${SITE_LOCALE}">`,
     `<meta property="og:site_name" content="${esc(SITE_NAME)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(description)}">`,
     `<meta name="twitter:image" content="${esc(image)}">`,
+    ...preload.map((r) => `<link rel="preload" href="${esc(r.href)}" as="${r.as}"${r.type ? ` type="${r.type}"` : ''} fetchpriority="high">`),
     ...jsonLd.map((o) => `<script type="application/ld+json">${jsonld(o)}</script>`),
   ].join('\n');
 }
