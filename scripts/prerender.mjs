@@ -273,7 +273,7 @@ if (placeholderTotal) {
 }
 const { ORG } = siteCfg;
 const orgToConfirm = [
-  ['streetAddress', ORG.streetAddress], ['addressLocality', ORG.addressLocality],
+  ['addressLocality', ORG.addressLocality],
   ['telephone', ORG.telephone], ['email', ORG.email],
 ];
 console.warn('\n⚠️  Pre-launch checklist: organization data in JSON-LD to confirm with the owner (src/config/site.js)');

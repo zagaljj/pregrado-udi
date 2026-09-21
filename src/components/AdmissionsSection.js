@@ -1,3 +1,4 @@
+import { ORG } from '../config/site.js';
 import { renderContactForm, bindContactForm } from './contactForm.js';
 
 // `cta: true` steps expose a link to the contact form (steps 1 and 4).
@@ -47,7 +48,7 @@ export function renderAdmissionsSection(ctx) {
                 <p class="branding-tagline">Universidad para el Desarrollo y la Innovación</p>
               </div>
               <div class="contact-quick-info">
-                <p>📍 Av. Banzer 4to. Anillo</p>
+                <p>📍 ${ORG.streetAddress}</p>
                 <p>📞 +591 73821000</p>
                 <p>✉️ info@udi.edu.bo</p>
               </div>
