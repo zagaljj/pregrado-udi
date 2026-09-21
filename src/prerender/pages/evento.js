@@ -7,16 +7,8 @@ import { breadcrumbList, eventJsonLd } from '../jsonld.js';
 
 const RELATED_COUNT = 3;
 
-// Defensive: A8 already rejects non-http(s) registration URLs, but an href must
-// never be built from a value that was not scheme-checked.
-const safeHttpUrl = (url) => (typeof url === 'string' && /^https?:\/\//i.test(url) ? url : null);
-
 export function renderEventPage(event, ctx, now = Date.now()) {
   const item = cardItem(event);
-  const registration = safeHttpUrl(event.registrationUrl);
-  const cta = registration
-    ? `<a href="${esc(registration)}" class="btn-primary" target="_blank" rel="noopener noreferrer">Inscribirme</a>`
-    : `<a href="${ctx.contactHref}" class="btn-primary">Consultar por este evento</a>`;
 
   // Related: other events, upcoming first (eventList is already ordered).
   const others = eventList.filter((e) => e.slug !== event.slug);
@@ -37,10 +29,6 @@ export function renderEventPage(event, ctx, now = Date.now()) {
           </p>
           <h1 class="event-detail-title">${esc(event.title)}</h1>
           <p class="event-detail-summary">${esc(event.summary)}</p>
-          <div class="event-detail-actions">
-            ${cta}
-            <a href="/eventos" class="btn-outline">Volver a eventos</a>
-          </div>
         </header>
         <figure class="event-detail-figure">
           <img src="${esc(event.image.src)}" alt="${esc(event.image.alt)}" loading="lazy" onerror="this.parentNode.hidden=true">
@@ -48,6 +36,10 @@ export function renderEventPage(event, ctx, now = Date.now()) {
         <div class="event-detail-body">
           ${event.body.map((p) => `<p>${esc(p)}</p>`).join('')}
         </div>
+        <p class="event-detail-footer">
+          <a href="/eventos" class="event-detail-back">Volver a eventos</a>
+          <a href="${ctx.contactHref}" class="event-detail-more">¿Querés saber más sobre la UDI?</a>
+        </p>
       </article>
       ${
         related.length

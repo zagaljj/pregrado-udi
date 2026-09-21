@@ -93,6 +93,7 @@ export function eventJsonLd(event, path) {
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location,
     image: [SITE_URL + event.image.src],
+    // No offers/ticket/registration url: events are informational, not bookable.
     url: SITE_URL + path,
     organizer: { '@type': 'CollegeOrUniversity', '@id': ORG_ID, name: ORG.name },
   };
