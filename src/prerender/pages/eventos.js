@@ -13,7 +13,7 @@ export function renderEventsIndexPage(ctx, now = Date.now()) {
     main: renderEventsIndex({ upcoming, past }),
     meta: {
       title: 'Eventos | UDI',
-      description: 'Jornadas, ferias y charlas de la UDI: enterate de los próximos eventos y de cómo participar.',
+      description: 'Jornadas, ferias y charlas de la UDI: enterate de las actividades que organiza la universidad.',
       jsonLd: [
         breadcrumbList([
           { name: 'Inicio', url: SITE_URL + '/' },

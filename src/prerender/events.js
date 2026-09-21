@@ -64,11 +64,6 @@ export function validateEvent(data, file) {
   if (!isIsoDate(data.startDate) && !isFilled(data.dateDisplay)) {
     errors.push('"dateDisplay" is required when "startDate" is not an ISO date');
   }
-  if (data.registrationUrl != null && !isFilled(data.registrationUrl)) {
-    errors.push('"registrationUrl" must be a non-empty string when present');
-  } else if (isFilled(data.registrationUrl) && !/^https?:\/\//i.test(data.registrationUrl)) {
-    errors.push('"registrationUrl" must start with http:// or https://');
-  }
   return errors;
 }
 

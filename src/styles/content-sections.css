@@ -285,10 +285,18 @@
   margin-bottom: var(--spacing-lg);
 }
 
-.event-detail-actions {
+.event-detail-footer {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-md);
+  gap: var(--spacing-md) var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+  font-size: 0.95rem;
+}
+
+.event-detail-back,
+.event-detail-more {
+  color: var(--color-primary);
+  text-decoration: underline;
 }
 
 .event-detail-figure {
