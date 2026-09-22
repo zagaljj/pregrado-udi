@@ -2,32 +2,28 @@
   position: fixed;
   bottom: 20px;
   right: 20px;
-  /* White pill (not the WhatsApp green) so the owner's red/black artwork
-     reads correctly instead of clashing with a colored background. */
-  background-color: var(--color-white);
-  padding: 8px 14px;
-  border-radius: 50px;
+  /* No background/pill: the artwork is transparent and already carries its
+     own outline, so it floats directly over the page. */
   display: flex;
   align-items: center;
   z-index: var(--z-modal);
-  box-shadow: var(--shadow-md);
   transition: var(--transition-smooth);
 }
 
 .whatsapp-btn:hover {
   transform: scale(1.05);
-  box-shadow: var(--shadow-lg, var(--shadow-md));
 }
 
 .wa-cta-img {
   display: block;
   width: auto;
-  height: 38px;
+  height: 64px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
 }
 
 @media (max-width: 768px) {
   .wa-cta-img {
-    height: 30px;
+    height: 50px;
   }
 }
 
