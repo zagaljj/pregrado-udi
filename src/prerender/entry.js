@@ -15,6 +15,7 @@ import { renderInstitucionalPage } from './pages/institucional.js';
 import { renderUdiStorePage } from './pages/udistore.js';
 import { eventFiles, validateEvent } from './events.js';
 import { careerFiles, validateCareer } from '../data/careers-loader.js';
+import { productFiles, validateProduct, udiStoreSettingsFile, validateUdiStoreSettings } from './products.js';
 
 // Pages that own a contact form scroll to it in-document; everywhere else the
 // contact anchor points at the home form.
@@ -60,4 +61,16 @@ export function renderDocument(route, { assets }) {
   });
 }
 
-export { routes, PRERENDER_ONLY_SENTINEL, headWarnings, eventFiles, validateEvent, careerFiles, validateCareer };
+export {
+  routes,
+  PRERENDER_ONLY_SENTINEL,
+  headWarnings,
+  eventFiles,
+  validateEvent,
+  careerFiles,
+  validateCareer,
+  productFiles,
+  validateProduct,
+  udiStoreSettingsFile,
+  validateUdiStoreSettings,
+};

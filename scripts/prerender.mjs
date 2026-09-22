@@ -46,7 +46,18 @@ if (ssrFiles.length !== 1) {
   process.exit(1);
 }
 const entry = await import(pathToFileURL(path.join(SSR_DIR, ssrFiles[0])).href);
-const { routes, renderDocument, eventFiles, validateEvent, careerFiles, validateCareer } = entry;
+const {
+  routes,
+  renderDocument,
+  eventFiles,
+  validateEvent,
+  careerFiles,
+  validateCareer,
+  productFiles,
+  validateProduct,
+  udiStoreSettingsFile,
+  validateUdiStoreSettings,
+} = entry;
 
 const siteCfg = await import(pathToFileURL(path.join(ROOT, 'src/config/site.js')).href);
 const { SITE_URL, SITE_URL_IS_PLACEHOLDER } = siteCfg;
@@ -253,6 +264,33 @@ function warnIfImageMissingOrOversize(where, src) {
   if (kb > MAX_CONTENT_IMAGE_KB) {
     warnings.push(`${where}: image "${src}" is ${Math.round(kb)} KB, over the ${MAX_CONTENT_IMAGE_KB} KB soft limit`);
   }
+}
+
+// A12: product files + udistore settings. Every file in src/content/products/
+// must be valid; the failure names the file. Ids must be unique across files.
+const productIdOwners = new Map();
+for (const { file, data, parseError } of productFiles ?? []) {
+  const where = `src/content/products/${file}`;
+  if (parseError) {
+    fail(where, `A12 invalid JSON: ${parseError}`);
+    continue;
+  }
+  for (const problem of validateProduct(data, file)) fail(where, `A12 ${problem}`);
+  if (data && typeof data.id === 'string') {
+    if (productIdOwners.has(data.id)) fail(where, `A12 duplicate id "${data.id}" (also in ${productIdOwners.get(data.id)})`);
+    else productIdOwners.set(data.id, file);
+  }
+  if (data?.image?.src) warnIfImageMissingOrOversize(where, data.image.src);
+}
+if (udiStoreSettingsFile) {
+  const where = `src/content/settings/${udiStoreSettingsFile.file}`;
+  if (udiStoreSettingsFile.parseError) {
+    fail(where, `A12 invalid JSON: ${udiStoreSettingsFile.parseError}`);
+  } else {
+    for (const problem of validateUdiStoreSettings(udiStoreSettingsFile.data)) fail(where, `A12 ${problem}`);
+  }
+} else {
+  fail('src/content/settings/udistore.json', 'A12 missing settings file');
 }
 
 // A13: career files. Every file in src/content/careers/ must be valid; the
