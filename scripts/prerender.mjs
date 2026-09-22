@@ -9,9 +9,10 @@
 //
 // Any assertion failure sets process.exitCode = 1 and names the route.
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
-import { existsSync, statSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { checkContentImage } from '../src/prerender/content-images.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -244,25 +245,10 @@ for (const { file, data, parseError } of eventFiles ?? []) {
     else slugOwners.set(data.slug, file);
   }
   const src = data?.image?.src;
-  if (typeof src === 'string' && src.startsWith('/') && !isPublicFile(src)) {
-    warnings.push(`${where}: image "${src}" not found under public/ (placeholder; add the file)`);
-  }
-}
-
-// Shared 300 KB soft limit for content-referenced images (never fails the
-// build). Full extraction to src/prerender/content-images.js is S3 scope;
-// this inline check covers career images for A13 in the meantime.
-const MAX_CONTENT_IMAGE_KB = 300;
-function warnIfImageMissingOrOversize(where, src) {
-  if (typeof src !== 'string' || !src.startsWith('/')) return;
-  const abs = path.join(ROOT, 'public', src);
-  if (!existsSync(abs)) {
-    warnings.push(`${where}: image "${src}" not found under public/ (placeholder; add the file)`);
-    return;
-  }
-  const kb = statSync(abs).size / 1024;
-  if (kb > MAX_CONTENT_IMAGE_KB) {
-    warnings.push(`${where}: image "${src}" is ${Math.round(kb)} KB, over the ${MAX_CONTENT_IMAGE_KB} KB soft limit`);
+  if (typeof src === 'string') {
+    const { error, warnings: imgWarnings } = checkContentImage({ where, src, root: ROOT });
+    if (error) fail(where, `A8 ${error}`);
+    warnings.push(...imgWarnings);
   }
 }
 
@@ -280,7 +266,11 @@ for (const { file, data, parseError } of productFiles ?? []) {
     if (productIdOwners.has(data.id)) fail(where, `A12 duplicate id "${data.id}" (also in ${productIdOwners.get(data.id)})`);
     else productIdOwners.set(data.id, file);
   }
-  if (data?.image?.src) warnIfImageMissingOrOversize(where, data.image.src);
+  if (data?.image?.src) {
+    const { error, warnings: imgWarnings } = checkContentImage({ where, src: data.image.src, root: ROOT });
+    if (error) fail(where, `A12 ${error}`);
+    warnings.push(...imgWarnings);
+  }
 }
 if (udiStoreSettingsFile) {
   const where = `src/content/settings/${udiStoreSettingsFile.file}`;
@@ -320,14 +310,15 @@ for (const { file, data, parseError } of careerFiles ?? []) {
     }
   }
   // Explicit image field, when present, already validated by validateCareer;
-  // check existence/size for it.
-  if (data?.image?.src) warnIfImageMissingOrOversize(where, data.image.src);
-  // Convention fallback path: /careers/<id>.jpg, used whenever no explicit
-  // image is set. The client already hides a broken photo via onerror, but
-  // the build still WARNs so an editor/developer knows the file is missing
-  // or oversize (R3.1/R3.2).
-  if (!data?.image && typeof data?.id === 'string') {
-    warnIfImageMissingOrOversize(where, `/careers/${data.id}.jpg`);
+  // check existence/size for it. Convention fallback path (/careers/<id>.jpg)
+  // is checked the same way whenever no explicit image is set — the client
+  // already hides a broken photo via onerror, but the build still WARNs so
+  // an editor/developer knows the file is missing or oversize (R3.1/R3.2).
+  const careerImageSrc = data?.image?.src ?? (typeof data?.id === 'string' ? `/careers/${data.id}.jpg` : undefined);
+  if (careerImageSrc) {
+    const { error, warnings: imgWarnings } = checkContentImage({ where, src: careerImageSrc, root: ROOT });
+    if (error) fail(where, `A13 ${error}`);
+    warnings.push(...imgWarnings);
   }
 }
 
