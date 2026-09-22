@@ -2,37 +2,32 @@
   position: fixed;
   bottom: 20px;
   right: 20px;
-  background-color: #25d366;
-  color: white;
-  padding: 12px 20px;
+  /* White pill (not the WhatsApp green) so the owner's red/black artwork
+     reads correctly instead of clashing with a colored background. */
+  background-color: var(--color-white);
+  padding: 8px 14px;
   border-radius: 50px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-main);
-  font-weight: 700;
-  text-decoration: none;
   z-index: var(--z-modal);
   box-shadow: var(--shadow-md);
   transition: var(--transition-smooth);
 }
 
 .whatsapp-btn:hover {
-  transform: scale(1.1);
-  background-color: #128c7e;
+  transform: scale(1.05);
+  box-shadow: var(--shadow-lg, var(--shadow-md));
 }
 
-.wa-icon {
-  font-size: 1.5rem;
+.wa-cta-img {
+  display: block;
+  width: auto;
+  height: 38px;
 }
 
 @media (max-width: 768px) {
-  .wa-text {
-    display: none;
-  }
-  .whatsapp-btn {
-    padding: 15px;
-    border-radius: 50%;
+  .wa-cta-img {
+    height: 30px;
   }
 }
 
