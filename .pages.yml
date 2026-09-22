@@ -1,0 +1,252 @@
+media:
+  - name: events
+    label: Imágenes de eventos
+    input: public/images/events
+    output: /images/events
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+  - name: products
+    label: Imágenes de productos UDIStore
+    input: public/udistore
+    output: /udistore
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+  - name: careers
+    label: Fotos de carreras
+    input: public/careers
+    output: /careers
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+settings:
+  # Merge mode (R6.9 spike item 4 mitigation): only the fields submitted by
+  # the editor are updated; any key not declared in this schema — including
+  # the developer-owned career fields below (duration, degree, modality,
+  # profile, curriculum) — is preserved on write instead of being dropped.
+  # Default behavior (false) rewrites the whole file from the schema only,
+  # which would silently wipe those fields. See docs/cms-spike.md item 4.
+  content: true
+  commit:
+    identity: user
+
+content:
+  - name: eventos
+    label: Eventos
+    type: collection
+    path: src/content/events
+    format: json
+    filename: '{fields.slug}.json'
+    view:
+      fields: [title, startDate, dateDisplay]
+    fields:
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+        hint: "Minúsculas y guiones (sin espacios ni acentos). No lo cambies después de crear el evento."
+
+      - name: title
+        label: Título
+        type: string
+        required: true
+
+      - name: summary
+        label: Resumen
+        type: string
+        required: true
+
+      - name: body
+        label: Cuerpo (párrafos)
+        type: text
+        list:
+          min: 1
+        required: true
+        hint: "Al menos un párrafo de texto. Cada elemento de la lista es un párrafo."
+
+      - name: image
+        label: Imagen
+        type: object
+        fields:
+          - name: src
+            label: Foto
+            type: image
+            options:
+              media: events
+          - name: alt
+            label: Texto alternativo
+            type: string
+            hint: "Obligatorio si subís una foto."
+
+      - name: startDate
+        label: Fecha
+        type: string
+        hint: "Formato AAAA-MM-DD (opcional si todavía no hay fecha exacta)."
+
+      - name: dateDisplay
+        label: Fecha para mostrar
+        type: string
+        hint: "Obligatorio si no hay una fecha exacta en \"Fecha\" (ej: \"Próximamente\")."
+
+      - name: location
+        label: Lugar
+        type: string
+
+  - name: productos
+    label: Productos UDIStore
+    type: collection
+    path: src/content/products
+    format: json
+    filename: '{fields.id}.json'
+    view:
+      fields: [name, order]
+    fields:
+      - name: id
+        label: Identificador
+        type: string
+        required: true
+        pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+        hint: "Minúsculas y guiones. No lo cambies después de crear el producto."
+
+      - name: order
+        label: Orden
+        type: number
+        hint: "Número menor aparece primero en la tienda."
+
+      - name: name
+        label: Nombre
+        type: string
+        required: true
+
+      - name: description
+        label: Descripción
+        type: text
+        required: true
+
+      - name: image
+        label: Imagen
+        type: object
+        fields:
+          - name: src
+            label: Foto
+            type: image
+            options:
+              media: products
+          - name: alt
+            label: Texto alternativo
+            type: string
+            hint: "Obligatorio si subís una foto."
+
+  - name: carreras
+    label: Carreras
+    type: collection
+    path: src/content/careers
+    format: json
+    filename: '{fields.id}.json'
+    # R6.9 item 6 / R6.4: no delete action for careers (indexed, SEO-relevant
+    # URLs — see design D9). Create and rename stay enabled (defaults).
+    operations:
+      delete: false
+    view:
+      fields: [id, name, school, visible]
+    fields:
+      - name: id
+        label: Identificador
+        type: string
+        required: true
+        pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+        hint: "Minúsculas y guiones. No lo cambies después de crear la carrera."
+
+      - name: name
+        label: Nombre
+        type: string
+        required: true
+
+      - name: school
+        label: Escuela
+        type: select
+        required: true
+        options:
+          values:
+            - Ingeniería
+            - Informática y Telecomunicaciones
+            - Gastronomía y Turismo
+            - Administración y Negocios
+
+      - name: visible
+        label: Visible en el sitio
+        type: boolean
+        default: false
+        hint: "Una carrera nueva queda oculta hasta que alguien la marque como visible. Un desarrollador debe completar antes el plan de estudios, la duración, el título y la modalidad."
+
+      - name: tagline
+        label: Frase destacada
+        type: string
+
+      - name: highlight
+        label: Destacado
+        type: string
+
+      - name: description
+        label: Descripción
+        type: text
+
+      - name: image
+        label: Imagen
+        type: object
+        fields:
+          - name: src
+            label: Foto
+            type: image
+            options:
+              media: careers
+          - name: alt
+            label: Texto alternativo
+            type: string
+            hint: "Obligatorio si subís una foto."
+
+      - name: menciones
+        label: Menciones
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nombre
+            type: string
+            required: true
+          - name: description
+            label: Descripción
+            type: string
+            required: true
+
+      - name: diferenciales
+        label: Diferenciales
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Título
+            type: string
+            required: true
+          - name: description
+            label: Descripción
+            type: string
+            required: true
+
+      # duration, degree, modality, profile y curriculum son responsabilidad
+      # de desarrollo y NO se exponen en este CMS (amendment-1, design
+      # D9/R6.4). settings.content: true (arriba) preserva estos campos
+      # cuando un editor guarda cambios en los campos de arriba.
+
+  - name: udistore-intro
+    label: Texto de introducción de UDIStore
+    type: file
+    path: src/content/settings/udistore.json
+    format: json
+    fields:
+      - name: intro
+        label: Introducción
+        type: text
+        required: true
