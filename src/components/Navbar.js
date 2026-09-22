@@ -41,9 +41,7 @@ export function renderNavbar(ctx) {
             </li>
             <li><a href="${ctx.contactHref}" class="nav-link">Contacto</a></li>
           </ul>
-          <a href="${ctx.contactHref}" class="btn-primary nav-btn nav-btn--cta-image">
-            <img src="/cta-indispensable.png" alt="Conviértete Prácticamente Indispensable Aquí" class="nav-btn-cta-img" width="900" height="386" loading="lazy">
-          </a>
+          <a href="${ctx.contactHref}" class="btn-primary nav-btn">Conviértete Prácticamente Indispensable Aquí</a>
         </div>
         <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-controls="nav-menu" aria-expanded="false">
           <span></span>

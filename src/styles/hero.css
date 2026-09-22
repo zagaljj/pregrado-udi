@@ -71,28 +71,6 @@
   }
 }
 
-/* Hero CTA as a logo image: the outline button keeps its border/shape, the
-   artwork sits inside with its own padding. */
-.btn-outline--cta-image {
-  padding: 8px 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-btn-cta-img {
-  display: block;
-  width: 260px;
-  max-width: 100%;
-  height: auto;
-}
-
-@media (min-width: 768px) {
-  .hero-btn-cta-img {
-    width: 340px;
-  }
-}
-
 .btn-lg {
   padding: 16px 32px;
   font-size: 1rem;

@@ -84,46 +84,6 @@
   flex-shrink: 0;
 }
 
-/* Nav CTA as a logo image instead of text: the button loses its own padding
-   and background so the artwork (which already carries its own red fill) is
-   what's visible. Constrained by HEIGHT (not width) so it never grows taller
-   than the header bar — the source art is much wider than tall (~2.3:1). */
-.nav-btn--cta-image {
-  padding: 4px 10px;
-  background-color: transparent;
-  min-width: 0;
-  max-width: none;
-  display: inline-flex;
-  align-items: center;
-}
-
-.nav-btn--cta-image:hover {
-  animation: none;
-  box-shadow: none;
-  background-color: transparent;
-}
-
-.nav-btn-cta-img {
-  display: block;
-  width: auto;
-  height: 40px;
-}
-
-@media (max-width: 960px) {
-  /* Off-canvas mobile menu: the button goes full-width, so the image can
-     follow the width instead of being pinned to the collapsed header height. */
-  .nav-btn--cta-image {
-    justify-content: center;
-    padding: 8px 10px;
-  }
-
-  .nav-btn-cta-img {
-    width: 100%;
-    max-width: 260px;
-    height: auto;
-  }
-}
-
 /* Tighten the row on narrow desktops so 5 items + CTA still fit */
 @media (min-width: 961px) and (max-width: 1200px) {
   .nav-menu,
