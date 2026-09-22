@@ -1,0 +1,128 @@
+{
+  "id": "marketing-digital",
+  "order": 5,
+  "name": "Marketing y Negocios Digitales",
+  "school": "Administración y Negocios",
+  "visible": true,
+  "tagline": "Dominio digital para el marketing estratégico.",
+  "highlight": "Estrategia Digital",
+  "description": "Innová y generá valor con herramientas tecnológicas avanzadas en roles estratégicos.",
+  "menciones": [
+    {
+      "name": "Comercio Electrónico",
+      "description": "[Contenido de referencia] Descripción de la mención Comercio Electrónico de Marketing y Negocios Digitales."
+    },
+    {
+      "name": "Analítica y Publicidad Digital",
+      "description": "[Contenido de referencia] Descripción de la mención Analítica y Publicidad Digital de Marketing y Negocios Digitales."
+    }
+  ],
+  "diferenciales": [
+    {
+      "title": "Práctica desde el primer semestre",
+      "description": "[Contenido de referencia] Qué distingue a Marketing y Negocios Digitales por su enfoque práctico."
+    },
+    {
+      "title": "Vinculación con la industria",
+      "description": "[Contenido de referencia] Convenios y experiencias profesionales propias de Marketing y Negocios Digitales."
+    }
+  ],
+  "duration": "9 Semestres",
+  "degree": "Licenciado en Marketing y Negocios Digitales",
+  "modality": "Presencial",
+  "profile": [
+    {
+      "title": "Innovación",
+      "desc": "Satisface necesidades mediante estrategias tradicionales y digitales."
+    },
+    {
+      "title": "Contenido",
+      "desc": "Generación de valor con contenido de alta calidad y tecnología."
+    },
+    {
+      "title": "Estrategia",
+      "desc": "Liderazgo en la toma de decisiones comerciales."
+    }
+  ],
+  "curriculum": [
+    {
+      "semester": "1",
+      "subjects": [
+        "Fundamentos de marketing",
+        "Administración",
+        "TIC para la empresa",
+        "Álgebra lineal"
+      ]
+    },
+    {
+      "semester": "2",
+      "subjects": [
+        "Marketing de producto",
+        "Redes sociales I",
+        "Contabilidad básica",
+        "Microeconomía"
+      ]
+    },
+    {
+      "semester": "3",
+      "subjects": [
+        "Marketing de precio",
+        "Matemática financiera",
+        "Macroeconomía",
+        "Edición vectorial"
+      ]
+    },
+    {
+      "semester": "4",
+      "subjects": [
+        "Marketing de distribución",
+        "Presupuestos",
+        "Redes sociales II",
+        "Estadística I"
+      ]
+    },
+    {
+      "semester": "5",
+      "subjects": [
+        "Negociación",
+        "Marketing & Com.",
+        "Análisis Financiero",
+        "Diseño Web"
+      ]
+    },
+    {
+      "semester": "6",
+      "subjects": [
+        "Marketing Digital I",
+        "Investigación Mercados",
+        "Práctica Laboral",
+        "Emprendimiento I"
+      ]
+    },
+    {
+      "semester": "7",
+      "subjects": [
+        "Admin. Estratégica",
+        "Marketing Digital II",
+        "Mensaje Visual",
+        "Inglés Avanzado I"
+      ]
+    },
+    {
+      "semester": "8",
+      "subjects": [
+        "Proyectos Publicitarios",
+        "Comportamiento Consumidor",
+        "UX Design",
+        "Taller de Grado I"
+      ]
+    },
+    {
+      "semester": "9",
+      "subjects": [
+        "Práctica Profesional",
+        "Taller de Grado II"
+      ]
+    }
+  ]
+}
