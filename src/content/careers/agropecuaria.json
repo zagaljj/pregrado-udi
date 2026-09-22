@@ -1,0 +1,118 @@
+{
+  "id": "agropecuaria",
+  "order": 9,
+  "name": "Administración de Empresas Agropecuarias y Gestión de Agronegocios",
+  "school": "Administración y Negocios",
+  "visible": true,
+  "tagline": "Liderazgo y gestión para el futuro del campo boliviano.",
+  "highlight": "Liderazgo en el Agro",
+  "description": "Liderá el sector agroindustrial gestionando eficientemente la cadena de operaciones.",
+  "menciones": [
+    {
+      "name": "Gestión de Agronegocios",
+      "description": "[Contenido de referencia] Descripción de la mención Gestión de Agronegocios de Administración de Empresas Agropecuarias y Gestión de Agronegocios."
+    },
+    {
+      "name": "Producción Agropecuaria",
+      "description": "[Contenido de referencia] Descripción de la mención Producción Agropecuaria de Administración de Empresas Agropecuarias y Gestión de Agronegocios."
+    }
+  ],
+  "diferenciales": [
+    {
+      "title": "Práctica desde el primer semestre",
+      "description": "[Contenido de referencia] Qué distingue a Administración de Empresas Agropecuarias y Gestión de Agronegocios por su enfoque práctico."
+    },
+    {
+      "title": "Vinculación con la industria",
+      "description": "[Contenido de referencia] Convenios y experiencias profesionales propias de Administración de Empresas Agropecuarias y Gestión de Agronegocios."
+    }
+  ],
+  "duration": "8 Semestres",
+  "degree": "Licenciado en Administración Agropecuaria",
+  "modality": "Presencial",
+  "profile": [
+    {
+      "title": "Emprendimiento",
+      "desc": "Creación y desarrollo de empresas agrícolas competitivas."
+    },
+    {
+      "title": "Operaciones",
+      "desc": "Gestión eficiente de la cadena de producción."
+    },
+    {
+      "title": "Estrategia",
+      "desc": "Nexo estratégico entre el productor y el mercado."
+    }
+  ],
+  "curriculum": [
+    {
+      "semester": "1",
+      "subjects": [
+        "Introducción agropecuaria",
+        "Manejo de forrajes",
+        "Administración",
+        "Álgebra lineal"
+      ]
+    },
+    {
+      "semester": "2",
+      "subjects": [
+        "Contabilidad básica",
+        "Edafología",
+        "Higiene pecuaria",
+        "Cálculo I"
+      ]
+    },
+    {
+      "semester": "3",
+      "subjects": [
+        "Costos",
+        "Microeconomía",
+        "Nutrición animal",
+        "Matemática financiera"
+      ]
+    },
+    {
+      "semester": "4",
+      "subjects": [
+        "Presupuestos",
+        "Macroeconomía",
+        "Producción de bovinos",
+        "Estadística I"
+      ]
+    },
+    {
+      "semester": "5",
+      "subjects": [
+        "Gestión de Agronegocios",
+        "Producción de Cerdos",
+        "Comercialización Agro."
+      ]
+    },
+    {
+      "semester": "6",
+      "subjects": [
+        "Sanidad Animal",
+        "Maquinaria Agrícola",
+        "Práctica Laboral",
+        "Ética"
+      ]
+    },
+    {
+      "semester": "7",
+      "subjects": [
+        "Proyectos Agroind.",
+        "Dirección Estratégica",
+        "Derecho Agrario"
+      ]
+    },
+    {
+      "semester": "8",
+      "subjects": [
+        "Taller de Grado",
+        "Práctica Profesional",
+        "Graduación"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "contaduria",
+  "order": 11,
+  "name": "Contaduría Pública y Finanzas",
+  "school": "Administración y Negocios",
+  "visible": true,
+  "tagline": "Transparencia y visión estratégica para el mundo financiero.",
+  "highlight": "Gestión Financiera",
+  "description": "Especialista en contabilidad financiera y administrativa con sólida visión empresarial.",
+  "menciones": [
+    {
+      "name": "Auditoría y Tributación",
+      "description": "[Contenido de referencia] Descripción de la mención Auditoría y Tributación de Contaduría Pública y Finanzas."
+    },
+    {
+      "name": "Finanzas Corporativas",
+      "description": "[Contenido de referencia] Descripción de la mención Finanzas Corporativas de Contaduría Pública y Finanzas."
+    }
+  ],
+  "diferenciales": [
+    {
+      "title": "Práctica desde el primer semestre",
+      "description": "[Contenido de referencia] Qué distingue a Contaduría Pública y Finanzas por su enfoque práctico."
+    },
+    {
+      "title": "Vinculación con la industria",
+      "description": "[Contenido de referencia] Convenios y experiencias profesionales propias de Contaduría Pública y Finanzas."
+    }
+  ],
+  "duration": "8 Semestres",
+  "degree": "Licenciado en Contaduría Pública",
+  "modality": "Presencial",
+  "profile": [
+    {
+      "title": "Estrategia",
+      "desc": "Elaboración de planes estratégicos financieros corporativos."
+    },
+    {
+      "title": "Técnica",
+      "desc": "Manejo experto de información fiscal, contable y de costos."
+    },
+    {
+      "title": "Auditoría",
+      "desc": "Visión empresarial para el control y transparencia financiera."
+    }
+  ],
+  "curriculum": [
+    {
+      "semester": "1",
+      "subjects": [
+        "Fundamentos contables",
+        "Administración negocios",
+        "Álgebra lineal",
+        "Inglés I"
+      ]
+    },
+    {
+      "semester": "2",
+      "subjects": [
+        "Contabilidad intermedia",
+        "Matemática financiera",
+        "Microeconomía",
+        "Cálculo I"
+      ]
+    },
+    {
+      "semester": "3",
+      "subjects": [
+        "Contabilidad de costos",
+        "Finanzas de corto plazo",
+        "Macroeconomía",
+        "Derecho comercial"
+      ]
+    },
+    {
+      "semester": "4",
+      "subjects": [
+        "Derecho tributario",
+        "Finanzas de largo plazo",
+        "Costos decisiones",
+        "Estadística I"
+      ]
+    },
+    {
+      "semester": "5",
+      "subjects": [
+        "Auditoría Financiera I",
+        "Contabilidad Sociedades",
+        "Presupuestos"
+      ]
+    },
+    {
+      "semester": "6",
+      "subjects": [
+        "Auditoría Financiera II",
+        "Contabilidad Gubernamental",
+        "Práctica Laboral"
+      ]
+    },
+    {
+      "semester": "7",
+      "subjects": [
+        "Auditoría de Sistemas",
+        "Análisis de Estados Fin.",
+        "Ética Prof."
+      ]
+    },
+    {
+      "semester": "8",
+      "subjects": [
+        "Taller de Grado",
+        "Práctica Profesional",
+        "Graduación"
+      ]
+    }
+  ]
+}

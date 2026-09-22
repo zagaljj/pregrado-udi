@@ -1,0 +1,119 @@
+{
+  "id": "turismo-hoteleria",
+  "order": 10,
+  "name": "Administración de Empresas Turísticas, Hoteleras y Gastronómicas",
+  "school": "Gastronomía y Turismo",
+  "visible": true,
+  "tagline": "Liderá la industria de la hospitalidad y creá experiencias inolvidables.",
+  "highlight": "Hospitalidad Premium",
+  "description": "Formate para gestionar los destinos y hoteles más exclusivos.",
+  "menciones": [
+    {
+      "name": "Gestión Hotelera",
+      "description": "[Contenido de referencia] Descripción de la mención Gestión Hotelera de Administración de Empresas Turísticas, Hoteleras y Gastronómicas."
+    },
+    {
+      "name": "Turismo y Eventos",
+      "description": "[Contenido de referencia] Descripción de la mención Turismo y Eventos de Administración de Empresas Turísticas, Hoteleras y Gastronómicas."
+    }
+  ],
+  "diferenciales": [
+    {
+      "title": "Práctica desde el primer semestre",
+      "description": "[Contenido de referencia] Qué distingue a Administración de Empresas Turísticas, Hoteleras y Gastronómicas por su enfoque práctico."
+    },
+    {
+      "title": "Vinculación con la industria",
+      "description": "[Contenido de referencia] Convenios y experiencias profesionales propias de Administración de Empresas Turísticas, Hoteleras y Gastronómicas."
+    }
+  ],
+  "duration": "8 Semestres",
+  "degree": "Licenciado en Administración Turística y Hotelera",
+  "modality": "Presencial",
+  "profile": [
+    {
+      "title": "Visión Global",
+      "desc": "Comprensión del mercado turístico internacional."
+    },
+    {
+      "title": "Servicio",
+      "desc": "Excelencia en la atención y gestión de la hospitalidad."
+    },
+    {
+      "title": "Estrategia",
+      "desc": "Desarrollo de proyectos turísticos sostenibles."
+    }
+  ],
+  "curriculum": [
+    {
+      "semester": "1",
+      "subjects": [
+        "Introducción al Turismo",
+        "Administración I",
+        "Inglés I",
+        "Geografía Turística"
+      ]
+    },
+    {
+      "semester": "2",
+      "subjects": [
+        "Gestión Hotelera I",
+        "Marketing Turístico",
+        "Inglés II",
+        "Contabilidad"
+      ]
+    },
+    {
+      "semester": "3",
+      "subjects": [
+        "Agencias de Viaje",
+        "Recursos Humanos",
+        "Patrimonio Cultural",
+        "Inglés III"
+      ]
+    },
+    {
+      "semester": "4",
+      "subjects": [
+        "Ecoturismo",
+        "Finanzas",
+        "Planificación Turística",
+        "Relaciones Públicas"
+      ]
+    },
+    {
+      "semester": "5",
+      "subjects": [
+        "Gestión Hotelera II",
+        "Eventos y Banquetes",
+        "Costos en Turismo",
+        "Inglés IV"
+      ]
+    },
+    {
+      "semester": "6",
+      "subjects": [
+        "Desarrollo de Destinos",
+        "Sostenibilidad",
+        "Práctica Laboral",
+        "Ética"
+      ]
+    },
+    {
+      "semester": "7",
+      "subjects": [
+        "Dirección Estratégica",
+        "Legislación Turística",
+        "Proyectos Turísticos"
+      ]
+    },
+    {
+      "semester": "8",
+      "subjects": [
+        "Taller de Grado",
+        "Práctica Profesional",
+        "Graduación"
+      ]
+    }
+  ]
+}

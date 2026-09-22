@@ -1,0 +1,124 @@
+{
+  "id": "diseno-grafico",
+  "order": 3,
+  "name": "Diseño Gráfico",
+  "school": "Informática y Telecomunicaciones",
+  "visible": true,
+  "tagline": "Creatividad y tecnología para la comunicación visual impactante.",
+  "highlight": "Impacto Visual",
+  "description": "Dominá la producción en medios digitales y proyectá diseños innovadores.",
+  "menciones": [
+    {
+      "name": "Diseño de Marca",
+      "description": "[Contenido de referencia] Descripción de la mención Diseño de Marca de Diseño Gráfico."
+    },
+    {
+      "name": "Diseño Digital y Multimedia",
+      "description": "[Contenido de referencia] Descripción de la mención Diseño Digital y Multimedia de Diseño Gráfico."
+    }
+  ],
+  "diferenciales": [
+    {
+      "title": "Práctica desde el primer semestre",
+      "description": "[Contenido de referencia] Qué distingue a Diseño Gráfico por su enfoque práctico."
+    },
+    {
+      "title": "Vinculación con la industria",
+      "description": "[Contenido de referencia] Convenios y experiencias profesionales propias de Diseño Gráfico."
+    }
+  ],
+  "duration": "9 Semestres",
+  "degree": "Licenciado en Diseño Gráfico",
+  "modality": "Presencial",
+  "profile": [
+    {
+      "title": "Estrategia",
+      "desc": "Capacidad analítica para proponer estrategias de comunicación visual."
+    },
+    {
+      "title": "Digital",
+      "desc": "Dominio de herramientas de vanguardia para medios digitales."
+    },
+    {
+      "title": "Producción",
+      "desc": "Supervisión de procesos de diseño en diversos soportes."
+    }
+  ],
+  "curriculum": [
+    {
+      "semester": "1",
+      "subjects": [
+        "Técnicas de representación",
+        "Taller de elementos gráficos",
+        "Diagramación",
+        "Edición vectorial"
+      ]
+    },
+    {
+      "semester": "2",
+      "subjects": [
+        "Sintesis gráfica",
+        "Tipografía digital",
+        "Fotografía digital",
+        "Edición de imágenes"
+      ]
+    },
+    {
+      "semester": "3",
+      "subjects": [
+        "Procesos de impresión",
+        "Taller producción de impresos",
+        "Maquetación",
+        "Edición publicaciones"
+      ]
+    },
+    {
+      "semester": "4",
+      "subjects": [
+        "Taller producción digital",
+        "Prototipado web",
+        "Arquitectura de la información",
+        "Inglés I"
+      ]
+    },
+    {
+      "semester": "5",
+      "subjects": [
+        "Identidad Visual",
+        "Animación Multimedia",
+        "Mensaje Visual",
+        "Referentes Culturales"
+      ]
+    },
+    {
+      "semester": "6",
+      "subjects": [
+        "UX Design",
+        "Motion Graphics",
+        "Diseño Sustentable",
+        "Ética Profesional"
+      ]
+    },
+    {
+      "semester": "7",
+      "subjects": [
+        "Proyecto Profesional I",
+        "Vinculación Laboral"
+      ]
+    },
+    {
+      "semester": "8",
+      "subjects": [
+        "Proyecto Profesional II",
+        "Taller de Grado I"
+      ]
+    },
+    {
+      "semester": "9",
+      "subjects": [
+        "Práctica Profesional",
+        "Taller de Grado II"
+      ]
+    }
+  ]
+}

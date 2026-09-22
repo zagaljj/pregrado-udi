@@ -1,0 +1,128 @@
+{
+  "id": "sistemas",
+  "order": 1,
+  "name": "Ingeniería de Sistemas",
+  "school": "Informática y Telecomunicaciones",
+  "visible": true,
+  "tagline": "Liderá la era digital y transformá el mundo con código.",
+  "highlight": "Liderá la era digital",
+  "description": "Especializate en desarrollo de software, arquitectura de sistemas y soluciones tecnológicas de vanguardia.",
+  "menciones": [
+    {
+      "name": "Desarrollo de Software",
+      "description": "[Contenido de referencia] Descripción de la mención Desarrollo de Software de Ingeniería de Sistemas."
+    },
+    {
+      "name": "Redes e Infraestructura",
+      "description": "[Contenido de referencia] Descripción de la mención Redes e Infraestructura de Ingeniería de Sistemas."
+    }
+  ],
+  "diferenciales": [
+    {
+      "title": "Práctica desde el primer semestre",
+      "description": "[Contenido de referencia] Qué distingue a Ingeniería de Sistemas por su enfoque práctico."
+    },
+    {
+      "title": "Vinculación con la industria",
+      "description": "[Contenido de referencia] Convenios y experiencias profesionales propias de Ingeniería de Sistemas."
+    }
+  ],
+  "duration": "9 Semestres",
+  "degree": "Licenciado en Ingeniería de Sistemas",
+  "modality": "Presencial",
+  "profile": [
+    {
+      "title": "Innovación",
+      "desc": "Capacidad para crear soluciones tecnológicas disruptivas."
+    },
+    {
+      "title": "Análisis",
+      "desc": "Pensamiento crítico para resolver problemas complejos."
+    },
+    {
+      "title": "Liderazgo",
+      "desc": "Gestión de proyectos y equipos de alto rendimiento."
+    }
+  ],
+  "curriculum": [
+    {
+      "semester": "1",
+      "subjects": [
+        "Cálculo I",
+        "Introducción a la Programación",
+        "Álgebra Lineal",
+        "Física I"
+      ]
+    },
+    {
+      "semester": "2",
+      "subjects": [
+        "Cálculo II",
+        "Programación I",
+        "Estructuras Discretas",
+        "Física II"
+      ]
+    },
+    {
+      "semester": "3",
+      "subjects": [
+        "Programación II",
+        "Estructuras de Datos",
+        "Arquitectura de Computadoras",
+        "Estadística"
+      ]
+    },
+    {
+      "semester": "4",
+      "subjects": [
+        "Bases de Datos I",
+        "Sistemas Operativos",
+        "Ingeniería de Software I",
+        "Redes I"
+      ]
+    },
+    {
+      "semester": "5",
+      "subjects": [
+        "Desarrollo Móvil",
+        "Seguridad de Información",
+        "Sistemas de Información II",
+        "Admin. Bases de Datos"
+      ]
+    },
+    {
+      "semester": "6",
+      "subjects": [
+        "Arquitectura de Software",
+        "Desarrollo Web II",
+        "Práctica Laboral",
+        "Inglés Avanzado"
+      ]
+    },
+    {
+      "semester": "7",
+      "subjects": [
+        "Inteligencia de Negocios",
+        "Gestión de Proyectos",
+        "Ética Profesional",
+        "Emprendimiento"
+      ]
+    },
+    {
+      "semester": "8",
+      "subjects": [
+        "Gerencia de Data Center",
+        "Auditoría de Sistemas",
+        "Taller de Grado I",
+        "Admin. Estratégica"
+      ]
+    },
+    {
+      "semester": "9",
+      "subjects": [
+        "Práctica Profesional",
+        "Taller de Grado II"
+      ]
+    }
+  ]
+}
