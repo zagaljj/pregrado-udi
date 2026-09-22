@@ -59,8 +59,9 @@ export function renderNewsSection() {
 export function bindNewsSection() {
   const embedHost = document.querySelector('.ig-embed');
   if (!embedHost) return; // widget not configured: fallback card only, no third-party script
+  // Idempotency is mountInstagramWidget's job (it sets dataset.igMounted itself);
+  // pre-setting it here would make its own guard trip immediately and no-op.
   if (embedHost.dataset.igMounted) return;
-  embedHost.dataset.igMounted = 'true';
 
   const stage = embedHost.closest('.ig-stage');
   const fallback = document.querySelector('#actualidad .ig-fallback');

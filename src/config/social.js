@@ -25,7 +25,7 @@ export const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/udibolivia/';
 // and the fallback card is shown automatically.
 export const INSTAGRAM_WIDGET = {
   provider: 'elfsight', // 'elfsight' | 'behold' (informational)
-  scriptUrl: '',
-  embedClass: '',
-  embedId: '',
+  scriptUrl: 'https://static.elfsight.com/platform/platform.js',
+  embedClass: 'elfsight-app-df238567-e9cc-4fc7-8164-fd278b5da134',
+  embedId: 'df238567-e9cc-4fc7-8164-fd278b5da134',
 };
