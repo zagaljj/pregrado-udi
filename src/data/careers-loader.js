@@ -1,12 +1,31 @@
 // Career content loader + pure validator. Client + prerender graph (careers
 // data is already in the client bundle today, unlike events/products).
 //
-// One JSON file per career in src/content/careers/<id>.json. Loaded as raw
-// text and parsed here so a syntax error names the file (Vite's own JSON
-// plugin error does not) — same pattern as src/prerender/events.js.
+// One JSON file per career in src/content/careers/<id>.json (CMS-editable
+// fields) merged with a sibling src/content/careers-dev/<id>.json
+// (developer-owned fields: duration, degree, modality, profile, curriculum).
+// The split exists because Pages CMS overwrites a whole file with only the
+// fields declared in .pages.yml on save — the careers-dev file is never
+// referenced by .pages.yml, so it can never be touched by a CMS save, no
+// matter what merge/rewrite behaviour the CMS tool actually has in
+// practice. See docs/cms-spike.md for the live-test failure that made this
+// necessary (settings.content: true did not prevent the overwrite).
+//
+// Both files are loaded as raw text and parsed here so a syntax error names
+// the file (Vite's own JSON plugin error does not) — same pattern as
+// src/prerender/events.js. A new career created via the CMS has no
+// careers-dev file yet; that is expected (R2.5) and the loader treats a
+// missing careers-dev file as "no developer-owned fields yet", falling back
+// to career-fallbacks.js's safe rendering.
 import { withCareerDefaults } from './career-fallbacks.js';
 
 const modules = import.meta.glob('../content/careers/*.json', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+
+const devModules = import.meta.glob('../content/careers-dev/*.json', {
   eager: true,
   query: '?raw',
   import: 'default',
@@ -83,6 +102,36 @@ export function validateCareer(data, file) {
   return errors;
 }
 
+// Developer-owned field shape check (light — this file is never touched by
+// the CMS, so it doesn't need the same rigor as validateCareer). Returns a
+// list of problems (empty = valid).
+export function validateCareerDev(data, file) {
+  const errors = [];
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return ['file must contain a JSON object'];
+  const expectedId = file.replace(/\.json$/, '');
+  if (data.id !== undefined && data.id !== expectedId) {
+    errors.push(`id "${data.id}" does not match filename "${file}"`);
+  }
+  for (const key of ['duration', 'degree', 'modality']) {
+    if (data[key] !== undefined && data[key] !== null && typeof data[key] !== 'string') {
+      errors.push(`"${key}" must be a string`);
+    }
+  }
+  if (data.profile !== undefined) {
+    if (!isNonEmptyStringArrayOf(data.profile, (p) => p && isFilled(p.title) && isFilled(p.desc))) {
+      errors.push('"profile" must be an array of {title, desc} with non-empty strings');
+    }
+  }
+  if (data.curriculum !== undefined) {
+    const ok = isNonEmptyStringArrayOf(
+      data.curriculum,
+      (s) => s && isFilled(String(s.semester ?? '')) && isNonEmptyStringArrayOf(s.subjects, isFilled)
+    );
+    if (!ok) errors.push('"curriculum" must be an array of {semester, subjects[]} with non-empty string subjects');
+  }
+  return errors;
+}
+
 // [{ file, data, parseError? }] straight from disk, not yet validated.
 // Unfiltered (includes hidden and invalid files) — intended for the build's
 // A13 assertion and src/prerender/entry.js once that wiring lands (S1b), not
@@ -97,6 +146,24 @@ export const careerFiles = Object.entries(modules).map(([key, raw]) => {
   }
 });
 
+// Same shape as careerFiles, but for the developer-owned sibling directory.
+// Not every career has one (a brand-new CMS-created career won't, until a
+// developer fills it in) — that's expected, not an error.
+export const careerDevFiles = Object.entries(devModules).map(([key, raw]) => {
+  const file = key.split('/').pop();
+  try {
+    return { file, data: JSON.parse(raw) };
+  } catch (err) {
+    return { file, data: null, parseError: err.message };
+  }
+});
+
+const careerDevById = new Map(
+  careerDevFiles
+    .filter(({ data, parseError }) => !parseError && data)
+    .map(({ file, data }) => [file.replace(/\.json$/, ''), data])
+);
+
 function compareOrder(a, b) {
   const orderA = typeof a.order === 'number' ? a.order : 9999;
   const orderB = typeof b.order === 'number' ? b.order : 9999;
@@ -104,11 +171,15 @@ function compareOrder(a, b) {
   return a.name.localeCompare(b.name, 'es');
 }
 
-// Valid, visible, sorted careers with developer-owned fallbacks applied. The
-// sole export every client-facing consumer imports (via careers.js/
-// career-extras.js re-export shims). Invalid or hidden files never reach
-// this list; the build (assertion A13) is what fails on invalid files.
+// Valid, visible, sorted careers with the sibling developer-owned file
+// merged in (if any) and developer-owned fallbacks applied. The sole export
+// every client-facing consumer imports (via careers.js/career-extras.js
+// re-export shims). Invalid or hidden files never reach this list; the
+// build (assertion A13) is what fails on invalid files.
 export const careerList = careerFiles
   .filter(({ data, file, parseError }) => !parseError && data?.visible === true && validateCareer(data, file).length === 0)
-  .map(({ data }) => withCareerDefaults(data))
+  .map(({ data, file }) => {
+    const devData = careerDevById.get(file.replace(/\.json$/, ''));
+    return withCareerDefaults(devData ? { ...data, ...devData, id: data.id } : data);
+  })
   .sort(compareOrder);

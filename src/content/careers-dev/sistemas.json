@@ -1,0 +1,101 @@
+{
+  "id": "sistemas",
+  "duration": "9 Semestres",
+  "degree": "Licenciado en Ingeniería de Sistemas",
+  "modality": "Presencial",
+  "profile": [
+    {
+      "title": "Innovación",
+      "desc": "Capacidad para crear soluciones tecnológicas disruptivas."
+    },
+    {
+      "title": "Análisis",
+      "desc": "Pensamiento crítico para resolver problemas complejos."
+    },
+    {
+      "title": "Liderazgo",
+      "desc": "Gestión de proyectos y equipos de alto rendimiento."
+    }
+  ],
+  "curriculum": [
+    {
+      "semester": "1",
+      "subjects": [
+        "Cálculo I",
+        "Introducción a la Programación",
+        "Álgebra Lineal",
+        "Física I"
+      ]
+    },
+    {
+      "semester": "2",
+      "subjects": [
+        "Cálculo II",
+        "Programación I",
+        "Estructuras Discretas",
+        "Física II"
+      ]
+    },
+    {
+      "semester": "3",
+      "subjects": [
+        "Programación II",
+        "Estructuras de Datos",
+        "Arquitectura de Computadoras",
+        "Estadística"
+      ]
+    },
+    {
+      "semester": "4",
+      "subjects": [
+        "Bases de Datos I",
+        "Sistemas Operativos",
+        "Ingeniería de Software I",
+        "Redes I"
+      ]
+    },
+    {
+      "semester": "5",
+      "subjects": [
+        "Desarrollo Móvil",
+        "Seguridad de Información",
+        "Sistemas de Información II",
+        "Admin. Bases de Datos"
+      ]
+    },
+    {
+      "semester": "6",
+      "subjects": [
+        "Arquitectura de Software",
+        "Desarrollo Web II",
+        "Práctica Laboral",
+        "Inglés Avanzado"
+      ]
+    },
+    {
+      "semester": "7",
+      "subjects": [
+        "Inteligencia de Negocios",
+        "Gestión de Proyectos",
+        "Ética Profesional",
+        "Emprendimiento"
+      ]
+    },
+    {
+      "semester": "8",
+      "subjects": [
+        "Gerencia de Data Center",
+        "Auditoría de Sistemas",
+        "Taller de Grado I",
+        "Admin. Estratégica"
+      ]
+    },
+    {
+      "semester": "9",
+      "subjects": [
+        "Práctica Profesional",
+        "Taller de Grado II"
+      ]
+    }
+  ]
+}

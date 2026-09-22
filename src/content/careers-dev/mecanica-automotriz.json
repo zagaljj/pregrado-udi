@@ -1,0 +1,100 @@
+{
+  "id": "mecanica-automotriz",
+  "duration": "9 Semestres",
+  "degree": "Licenciado en Ingeniería Mecánica Automotriz",
+  "modality": "Presencial",
+  "profile": [
+    {
+      "title": "Tecnología",
+      "desc": "Dominio de sistemas electrónicos y autotrónicos."
+    },
+    {
+      "title": "Diseño",
+      "desc": "Capacidad para optimizar sistemas mecánicos complejos."
+    },
+    {
+      "title": "Sostenibilidad",
+      "desc": "Especialización en energías limpias y movilidad eléctrica."
+    }
+  ],
+  "curriculum": [
+    {
+      "semester": "1",
+      "subjects": [
+        "Física Mecánica",
+        "Dibujo Técnico",
+        "Química General",
+        "Matemática I"
+      ]
+    },
+    {
+      "semester": "2",
+      "subjects": [
+        "Termodinámica",
+        "Electrónica Básica",
+        "Mecánica I",
+        "Matemática II"
+      ]
+    },
+    {
+      "semester": "3",
+      "subjects": [
+        "Sistemas de Inyección",
+        "Autotrónica I",
+        "Metrología",
+        "Cálculo I"
+      ]
+    },
+    {
+      "semester": "4",
+      "subjects": [
+        "Motores Diesel",
+        "Dinámica de Vehículos",
+        "Sistemas Hidráulicos",
+        "Estadística"
+      ]
+    },
+    {
+      "semester": "5",
+      "subjects": [
+        "Sistemas de Frenos",
+        "Transmisiones",
+        "Electricidad Automotriz",
+        "Cálculo II"
+      ]
+    },
+    {
+      "semester": "6",
+      "subjects": [
+        "Inyección Electrónica",
+        "Mantenimiento Prev.",
+        "Práctica Laboral",
+        "Inglés Técnico"
+      ]
+    },
+    {
+      "semester": "7",
+      "subjects": [
+        "Vehículos Híbridos",
+        "Gestión de Talleres",
+        "Ética Profesional",
+        "Emprendimiento"
+      ]
+    },
+    {
+      "semester": "8",
+      "subjects": [
+        "Diagnóstico Avanzado",
+        "Sistemas de Confort",
+        "Taller de Grado I"
+      ]
+    },
+    {
+      "semester": "9",
+      "subjects": [
+        "Práctica Profesional",
+        "Taller de Grado II"
+      ]
+    }
+  ]
+}

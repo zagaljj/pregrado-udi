@@ -1,0 +1,93 @@
+{
+  "id": "gastronomia",
+  "duration": "8 Semestres",
+  "degree": "Licenciado en Gastronomía y Gestión Culinaria",
+  "modality": "Presencial",
+  "profile": [
+    {
+      "title": "Creatividad",
+      "desc": "Diseño de experiencias sensoriales y platos innovadores."
+    },
+    {
+      "title": "Gestión",
+      "desc": "Administración eficiente de restaurantes y hoteles."
+    },
+    {
+      "title": "Técnica",
+      "desc": "Dominio de las artes culinarias internacionales."
+    }
+  ],
+  "curriculum": [
+    {
+      "semester": "1",
+      "subjects": [
+        "Técnicas de Corte",
+        "Higiene Alimentaria",
+        "Panadería I",
+        "Nutrición"
+      ]
+    },
+    {
+      "semester": "2",
+      "subjects": [
+        "Cocina Básica",
+        "Pastelería I",
+        "Costos Gastronómicos",
+        "Química Culinaria"
+      ]
+    },
+    {
+      "semester": "3",
+      "subjects": [
+        "Cocina Nacional",
+        "Bebidas I",
+        "Administración",
+        "Francés Técnico"
+      ]
+    },
+    {
+      "semester": "4",
+      "subjects": [
+        "Cocina Internacional",
+        "Enología",
+        "Marketing",
+        "Gestión de Eventos"
+      ]
+    },
+    {
+      "semester": "5",
+      "subjects": [
+        "Admin. de Empresas Gast.",
+        "Cocina de Vanguardia",
+        "Taller de Chocolatería",
+        "Práctica Laboral II"
+      ]
+    },
+    {
+      "semester": "6",
+      "subjects": [
+        "Gestión Comercial",
+        "Patrimonio Culinario",
+        "Taller Cocina Regional",
+        "Francés II"
+      ]
+    },
+    {
+      "semester": "7",
+      "subjects": [
+        "Dirección Estratégica",
+        "Producción de Eventos",
+        "Layout de Cocina",
+        "Ética Profesional"
+      ]
+    },
+    {
+      "semester": "8",
+      "subjects": [
+        "Práctica Profesional",
+        "Taller de Grado",
+        "Modalidad de Graduación"
+      ]
+    }
+  ]
+}

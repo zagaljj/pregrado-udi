@@ -41,6 +41,55 @@ were exercised against a live Pages CMS session — that requires the owner
 (or an invited editor) to log in via GitHub OAuth at `app.pagescms.org`,
 which this agent did not and will not do on the owner's behalf.
 
+### CORRECTION — item 4 live test FAILED (`settings.content: true` does not work as documented)
+
+**Live-test result (post-S4, owner-performed)**: the owner edited only the
+`tagline` field on the `sistemas` career through the live Pages CMS editor.
+The resulting commit (`8cf594b`, "Update src/content/careers/sistemas.json
+(via Pages CMS)") **rewrote the whole file down to only the fields declared
+in `.pages.yml`'s `carreras` schema**, silently dropping `order`, `duration`,
+`degree`, `modality`, `profile`, and `curriculum` — confirmed via
+`git show 8cf594b -- src/content/careers/sistemas.json`. This is exactly the
+failure mode `settings.content: false` (the default) was expected to cause;
+`settings.content: true` did **not** prevent it in practice, despite the
+Pages CMS docs quoted above stating merge-mode preserves undeclared keys.
+The data loss was manually fixed on `main` in commit `de92a6b`
+("fix(careers): restore curriculum/duration/degree/profile wiped by a CMS
+full-file save") by restoring the pre-CMS values for `sistemas`.
+
+**Conclusion**: the S4 mitigation (item 4, `settings.content: true` alone) is
+**superseded**. It is left enabled in `.pages.yml` (harmless, and may still
+help with other collections/fields), but it is no longer relied upon to
+protect developer-owned career data.
+
+**New mitigation (implemented in slice `site-v4-cms/s4b-careers-dev-split`,
+this file's S4b addendum)**: the design's original alternative (§3,
+"if that also fails, fall back to storing dev-owned fields in a sibling
+`src/content/careers-dev/<id>.json` merged by the loader") is now
+implemented for real:
+- `src/content/careers/<id>.json` keeps only the fields declared in
+  `.pages.yml`'s `carreras` schema (id, order, name, school, visible,
+  tagline, highlight, description, image, menciones, diferenciales).
+- `src/content/careers-dev/<id>.json` (new, 11 files) holds `duration`,
+  `degree`, `modality`, `profile`, `curriculum` — never referenced by
+  `.pages.yml`, so a CMS full-file rewrite of `careers/<id>.json` cannot
+  touch it, regardless of `settings.content` behavior.
+- `src/data/careers-loader.js` merges both files at load time (client +
+  prerender); `scripts/prerender.mjs`'s A13 assertion now sources the
+  developer-owned-field WARN from the `careers-dev` file and lightly
+  validates its own shape.
+- Verified with a break-test: writing `src/content/careers/sistemas.json`
+  with only the CMS-schema fields (simulating a full-file overwrite) and
+  rebuilding still rendered `sistemas`'s `duration`/`curriculum` correctly,
+  because `careers-dev/sistemas.json` was never touched. This proves the
+  mitigation holds even under the exact failure mode observed live — unlike
+  `settings.content: true`, which is config asserted by the CMS tool's own
+  behavior at save time and cannot be verified by this repo's build alone.
+
+This correction does not change the "no delete", school-select, media, or
+commit-identity findings (items 1, 2, 3, 5, 6 above), which remain
+docs-confirmed and unaffected by the item-4 failure.
+
 **What a human needs to do to fully close this gate** (owner or a developer
 with repo access — none of this is automated by this change):
 1. Go to `https://app.pagescms.org`, sign in with GitHub, and add the
