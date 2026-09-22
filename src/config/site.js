@@ -2,10 +2,11 @@
 // or the organization contact data are confirmed.
 import { INSTAGRAM_PROFILE_URL } from './social.js';
 
-// TO CONFIRM with the owner: production origin (no trailing slash). Canonical
-// URLs, Open Graph URLs, the sitemap and robots.txt all derive from this value.
-// The build prints a loud warning while the placeholder is still set.
-export const SITE_URL = 'https://REPLACE-ME.example';
+// Production origin (no trailing slash). Canonical URLs, Open Graph URLs, the
+// sitemap and robots.txt all derive from this value. This is the Vercel-issued
+// domain (project `pregrado-site`, team zagaljj-gmailcoms-projects); swap it
+// for a custom domain here if one is ever connected.
+export const SITE_URL = 'https://pregrado-site-zagaljj-gmailcoms-projects.vercel.app';
 export const SITE_URL_IS_PLACEHOLDER = SITE_URL.includes('REPLACE-ME');
 
 export const SITE_NAME = 'UDI';
