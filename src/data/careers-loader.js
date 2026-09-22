@@ -48,6 +48,9 @@ export function validateCareer(data, file) {
       errors.push(`"${key}" must be a string`);
     }
   }
+  if (data.order !== undefined && typeof data.order !== 'number') {
+    errors.push('"order" must be a number');
+  }
   if (data.image !== undefined && data.image !== null) {
     if (!isFilled(data.image.src)) errors.push('"image.src" must be a non-empty string when "image" is present');
     if (!isFilled(data.image.alt)) errors.push('"image.alt" must be a non-empty string when "image" is present');
@@ -81,9 +84,10 @@ export function validateCareer(data, file) {
 }
 
 // [{ file, data, parseError? }] straight from disk, not yet validated.
-// Unfiltered (includes hidden and invalid files) — used by the build's A13
-// assertion and by src/prerender/entry.js only. Never import this from a
-// client-facing consumer; use `careerList` instead.
+// Unfiltered (includes hidden and invalid files) — intended for the build's
+// A13 assertion and src/prerender/entry.js once that wiring lands (S1b), not
+// yet consumed anywhere. Never import this from a client-facing consumer;
+// use `careerList` instead.
 export const careerFiles = Object.entries(modules).map(([key, raw]) => {
   const file = key.split('/').pop();
   try {
