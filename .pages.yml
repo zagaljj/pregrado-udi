@@ -21,12 +21,15 @@ media:
     rename: safe
 
 settings:
-  # Merge mode (R6.9 spike item 4 mitigation): only the fields submitted by
-  # the editor are updated; any key not declared in this schema — including
-  # the developer-owned career fields below (duration, degree, modality,
-  # profile, curriculum) — is preserved on write instead of being dropped.
-  # Default behavior (false) rewrites the whole file from the schema only,
-  # which would silently wipe those fields. See docs/cms-spike.md item 4.
+  # Merge mode. Originally relied on (R6.9 spike item 4) to preserve keys
+  # not declared in this schema on save. A live test proved this does NOT
+  # work as documented for careers: editing only `tagline` on `sistemas`
+  # still wiped duration/degree/modality/profile/curriculum/order (see
+  # docs/cms-spike.md, "CORRECTION — item 4 live test FAILED"). Left enabled
+  # here as defense-in-depth (harmless), but the actual protection for
+  # developer-owned career fields is now structural: they live in
+  # src/content/careers-dev/<id>.json, a sibling file never referenced by
+  # this config, so no CMS save — merge mode or not — can ever touch it.
   content: true
   commit:
     identity: user

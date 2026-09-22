@@ -1,0 +1,101 @@
+{
+  "id": "industrial",
+  "duration": "9 Semestres",
+  "degree": "Licenciado en Ingeniería Industrial",
+  "modality": "Presencial",
+  "profile": [
+    {
+      "title": "Productividad",
+      "desc": "Proyectar e incrementar la eficiencia con calidad y sostenibilidad."
+    },
+    {
+      "title": "Gestión",
+      "desc": "Dominio de finanzas, operaciones y procesos industriales."
+    },
+    {
+      "title": "Integral",
+      "desc": "Capacidad para liderar proyectos complejos en diversas áreas."
+    }
+  ],
+  "curriculum": [
+    {
+      "semester": "1",
+      "subjects": [
+        "Administración general",
+        "CAD-CAM",
+        "Física",
+        "Química general"
+      ]
+    },
+    {
+      "semester": "2",
+      "subjects": [
+        "Taller de CAD-CAM",
+        "Sensores e instrumentos",
+        "Electrónica industrial",
+        "Álgebra lineal"
+      ]
+    },
+    {
+      "semester": "3",
+      "subjects": [
+        "Contabilidad financiera",
+        "Electrónica digital",
+        "Estadística I",
+        "Cálculo I"
+      ]
+    },
+    {
+      "semester": "4",
+      "subjects": [
+        "Investigación de operaciones",
+        "Programación de PLC",
+        "Estadística II",
+        "Cálculo II"
+      ]
+    },
+    {
+      "semester": "5",
+      "subjects": [
+        "Control Automático",
+        "Admin. de Producción I",
+        "Ingeniería de Métodos",
+        "Operaciones Unitarias I"
+      ]
+    },
+    {
+      "semester": "6",
+      "subjects": [
+        "Simulación de Sistemas",
+        "Admin. de Calidad",
+        "Seguridad Industrial",
+        "Práctica Laboral"
+      ]
+    },
+    {
+      "semester": "7",
+      "subjects": [
+        "Automatización Ind.",
+        "Instalaciones Ind.",
+        "Análisis Prospectivo",
+        "Emprendimiento I"
+      ]
+    },
+    {
+      "semester": "8",
+      "subjects": [
+        "Evaluación de Proyectos",
+        "Manufactura CIM",
+        "Mantenimiento Ind.",
+        "Taller de Grado I"
+      ]
+    },
+    {
+      "semester": "9",
+      "subjects": [
+        "Práctica Profesional",
+        "Taller de Grado II"
+      ]
+    }
+  ]
+}

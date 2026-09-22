@@ -14,7 +14,7 @@ import { renderEventPage } from './pages/evento.js';
 import { renderInstitucionalPage } from './pages/institucional.js';
 import { renderUdiStorePage } from './pages/udistore.js';
 import { eventFiles, validateEvent } from './events.js';
-import { careerFiles, validateCareer } from '../data/careers-loader.js';
+import { careerFiles, validateCareer, careerDevFiles, validateCareerDev } from '../data/careers-loader.js';
 import { productFiles, validateProduct, udiStoreSettingsFile, validateUdiStoreSettings } from './products.js';
 
 // Pages that own a contact form scroll to it in-document; everywhere else the
@@ -69,6 +69,8 @@ export {
   validateEvent,
   careerFiles,
   validateCareer,
+  careerDevFiles,
+  validateCareerDev,
   productFiles,
   validateProduct,
   udiStoreSettingsFile,

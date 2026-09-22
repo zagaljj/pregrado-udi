@@ -1,0 +1,100 @@
+{
+  "id": "electromecanica",
+  "duration": "9 Semestres",
+  "degree": "Licenciado en Ingeniería Electromecánica",
+  "modality": "Presencial",
+  "profile": [
+    {
+      "title": "Automatización",
+      "desc": "Aplicación de metodologías de control y automatización industrial."
+    },
+    {
+      "title": "Diseño",
+      "desc": "Gestión de procesos integrando mecánica y electricidad."
+    },
+    {
+      "title": "Proyectos",
+      "desc": "Evaluación de proyectos de inversión y programas de seguridad."
+    }
+  ],
+  "curriculum": [
+    {
+      "semester": "1",
+      "subjects": [
+        "Dibujo técnico",
+        "Fisicoquímica",
+        "Legislación y medioambiente",
+        "Álgebra lineal"
+      ]
+    },
+    {
+      "semester": "2",
+      "subjects": [
+        "Circuitos eléctricos",
+        "Física de materiales",
+        "Admin. de RRHH",
+        "Cálculo I"
+      ]
+    },
+    {
+      "semester": "3",
+      "subjects": [
+        "Estadística aplicada",
+        "Electrónica",
+        "Sensores e instrumentos",
+        "Cálculo II"
+      ]
+    },
+    {
+      "semester": "4",
+      "subjects": [
+        "Física II",
+        "Termodinámica",
+        "Electrónica digital",
+        "Redes de datos"
+      ]
+    },
+    {
+      "semester": "5",
+      "subjects": [
+        "Máquinas Eléctricas",
+        "Mecánica de Fluidos",
+        "Control Industrial",
+        "Ética"
+      ]
+    },
+    {
+      "semester": "6",
+      "subjects": [
+        "Automatización",
+        "Instalaciones Ind.",
+        "Práctica Laboral",
+        "Inglés Técnico"
+      ]
+    },
+    {
+      "semester": "7",
+      "subjects": [
+        "Robótica Ind.",
+        "Mantenimiento",
+        "Gestión de Energía",
+        "Emprendimiento"
+      ]
+    },
+    {
+      "semester": "8",
+      "subjects": [
+        "Proyectos Electromec.",
+        "Sistemas de Potencia",
+        "Taller de Grado I"
+      ]
+    },
+    {
+      "semester": "9",
+      "subjects": [
+        "Práctica Profesional",
+        "Taller de Grado II"
+      ]
+    }
+  ]
+}

@@ -54,6 +54,8 @@ const {
   validateEvent,
   careerFiles,
   validateCareer,
+  careerDevFiles,
+  validateCareerDev,
   productFiles,
   validateProduct,
   udiStoreSettingsFile,
@@ -287,8 +289,16 @@ if (udiStoreSettingsFile) {
 // failure names the file. Ids must be unique across files. Visible careers
 // missing developer-owned fields (duration/degree/modality/profile/
 // curriculum) WARN but never fail (R2.5). Hidden and invalid files still
-// validate (R4.3).
+// validate (R4.3). Developer-owned fields live in the sibling
+// src/content/careers-dev/<id>.json file (never touched by the CMS — see
+// docs/cms-spike.md); a career without one yet (e.g. brand new from the CMS)
+// is expected, not an error.
 const DEV_OWNED_FIELDS = ['duration', 'degree', 'modality', 'profile', 'curriculum'];
+const careerDevById = new Map(
+  (careerDevFiles ?? [])
+    .filter(({ parseError }) => !parseError)
+    .map(({ file, data }) => [file.replace(/\.json$/, ''), data])
+);
 const careerIdOwners = new Map();
 for (const { file, data, parseError } of careerFiles ?? []) {
   const where = `src/content/careers/${file}`;
@@ -302,10 +312,11 @@ for (const { file, data, parseError } of careerFiles ?? []) {
     else careerIdOwners.set(data.id, file);
   }
   if (data?.visible === true) {
-    const missing = DEV_OWNED_FIELDS.filter((k) => data[k] === undefined || data[k] === null);
+    const devData = typeof data.id === 'string' ? careerDevById.get(data.id) : undefined;
+    const missing = DEV_OWNED_FIELDS.filter((k) => devData?.[k] === undefined || devData?.[k] === null);
     if (missing.length) {
       warnings.push(
-        `${where}: career "${data.id}" is visible but missing developer-owned field(s): ${missing.join(', ')} — a developer must complete them`
+        `${where}: career "${data.id}" is visible but missing developer-owned field(s): ${missing.join(', ')} — a developer must complete them (src/content/careers-dev/${data.id}.json)`
       );
     }
   }
@@ -320,6 +331,17 @@ for (const { file, data, parseError } of careerFiles ?? []) {
     if (error) fail(where, `A13 ${error}`);
     warnings.push(...imgWarnings);
   }
+}
+
+// A13 (cont.): careers-dev files. Developer-only, never CMS-editable, so
+// validation stays light — valid JSON, id (when present) matches filename.
+for (const { file, data, parseError } of careerDevFiles ?? []) {
+  const where = `src/content/careers-dev/${file}`;
+  if (parseError) {
+    fail(where, `A13 invalid JSON: ${parseError}`);
+    continue;
+  }
+  for (const problem of validateCareerDev(data, file)) fail(where, `A13 ${problem}`);
 }
 
 // ---------------------------------------------------------------- report
