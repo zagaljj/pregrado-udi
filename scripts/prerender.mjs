@@ -5,11 +5,11 @@
 //     stylesheet tags,
 //  2. imports the SSR bundle and renders every route + the 404 page,
 //  3. writes dist/**, sitemap.xml and robots.txt,
-//  4. runs the build assertions (A1-A11).
+//  4. runs the build assertions (A1-A13).
 //
 // Any assertion failure sets process.exitCode = 1 and names the route.
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -46,7 +46,7 @@ if (ssrFiles.length !== 1) {
   process.exit(1);
 }
 const entry = await import(pathToFileURL(path.join(SSR_DIR, ssrFiles[0])).href);
-const { routes, renderDocument, eventFiles, validateEvent } = entry;
+const { routes, renderDocument, eventFiles, validateEvent, careerFiles, validateCareer } = entry;
 
 const siteCfg = await import(pathToFileURL(path.join(ROOT, 'src/config/site.js')).href);
 const { SITE_URL, SITE_URL_IS_PLACEHOLDER } = siteCfg;
@@ -238,6 +238,61 @@ for (const { file, data, parseError } of eventFiles ?? []) {
   }
 }
 
+// Shared 300 KB soft limit for content-referenced images (never fails the
+// build). Full extraction to src/prerender/content-images.js is S3 scope;
+// this inline check covers career images for A13 in the meantime.
+const MAX_CONTENT_IMAGE_KB = 300;
+function warnIfImageMissingOrOversize(where, src) {
+  if (typeof src !== 'string' || !src.startsWith('/')) return;
+  const abs = path.join(ROOT, 'public', src);
+  if (!existsSync(abs)) {
+    warnings.push(`${where}: image "${src}" not found under public/ (placeholder; add the file)`);
+    return;
+  }
+  const kb = statSync(abs).size / 1024;
+  if (kb > MAX_CONTENT_IMAGE_KB) {
+    warnings.push(`${where}: image "${src}" is ${Math.round(kb)} KB, over the ${MAX_CONTENT_IMAGE_KB} KB soft limit`);
+  }
+}
+
+// A13: career files. Every file in src/content/careers/ must be valid; the
+// failure names the file. Ids must be unique across files. Visible careers
+// missing developer-owned fields (duration/degree/modality/profile/
+// curriculum) WARN but never fail (R2.5). Hidden and invalid files still
+// validate (R4.3).
+const DEV_OWNED_FIELDS = ['duration', 'degree', 'modality', 'profile', 'curriculum'];
+const careerIdOwners = new Map();
+for (const { file, data, parseError } of careerFiles ?? []) {
+  const where = `src/content/careers/${file}`;
+  if (parseError) {
+    fail(where, `A13 invalid JSON: ${parseError}`);
+    continue;
+  }
+  for (const problem of validateCareer(data, file)) fail(where, `A13 ${problem}`);
+  if (data && typeof data.id === 'string') {
+    if (careerIdOwners.has(data.id)) fail(where, `A13 duplicate id "${data.id}" (also in ${careerIdOwners.get(data.id)})`);
+    else careerIdOwners.set(data.id, file);
+  }
+  if (data?.visible === true) {
+    const missing = DEV_OWNED_FIELDS.filter((k) => data[k] === undefined || data[k] === null);
+    if (missing.length) {
+      warnings.push(
+        `${where}: career "${data.id}" is visible but missing developer-owned field(s): ${missing.join(', ')} — a developer must complete them`
+      );
+    }
+  }
+  // Explicit image field, when present, already validated by validateCareer;
+  // check existence/size for it.
+  if (data?.image?.src) warnIfImageMissingOrOversize(where, data.image.src);
+  // Convention fallback path: /careers/<id>.jpg, used whenever no explicit
+  // image is set. The client already hides a broken photo via onerror, but
+  // the build still WARNs so an editor/developer knows the file is missing
+  // or oversize (R3.1/R3.2).
+  if (!data?.image && typeof data?.id === 'string') {
+    warnIfImageMissingOrOversize(where, `/careers/${data.id}.jpg`);
+  }
+}
+
 // ---------------------------------------------------------------- report
 if (SITE_URL_IS_PLACEHOLDER) {
   console.warn(
@@ -291,5 +346,5 @@ if (failures.length) {
   console.error(`\n[prerender] ${failures.length} assertion failure(s):\n${failures.join('\n')}\n`);
   process.exitCode = 1;
 } else {
-  console.log('[prerender] assertions A1-A11 passed.');
+  console.log('[prerender] assertions A1-A13 passed.');
 }
