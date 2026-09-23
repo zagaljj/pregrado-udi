@@ -58,7 +58,7 @@ export function renderAdmissionsSection(ctx) {
           <div class="contact-map">
             <iframe
               title="Mapa de la ubicación de la UDI"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.444983084323!2d-63.1738734!3d-17.7471903!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e78000000001%3A0x6b6b6b6b6b6b6b6b!2sUDI%20-%20Universidad%20para%20el%20Desarrollo%20y%20la%20Innovaci%C3%B3n!5e0!3m2!1ses!2sbo!4v1714472000000!5m2!1ses!2sbo"
+              src="https://www.google.com/maps?q=-17.734419,-63.169445&z=17&output=embed"
               width="100%"
               height="350"
               style="border:0;"
