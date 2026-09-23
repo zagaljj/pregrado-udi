@@ -2,28 +2,37 @@
   position: fixed;
   bottom: 20px;
   right: 20px;
-  /* No background/pill: the artwork is transparent and already carries its
-     own outline, so it floats directly over the page. */
+  background-color: #25d366;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 50px;
   display: flex;
   align-items: center;
+  gap: 10px;
+  font-family: var(--font-main);
+  font-weight: 700;
+  text-decoration: none;
   z-index: var(--z-modal);
+  box-shadow: var(--shadow-md);
   transition: var(--transition-smooth);
 }
 
 .whatsapp-btn:hover {
-  transform: scale(1.05);
+  transform: scale(1.1);
+  background-color: #128c7e;
 }
 
-.wa-cta-img {
-  display: block;
-  width: auto;
-  height: 64px;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+.wa-icon {
+  font-size: 1.5rem;
 }
 
 @media (max-width: 768px) {
-  .wa-cta-img {
-    height: 50px;
+  .wa-text {
+    display: none;
+  }
+  .whatsapp-btn {
+    padding: 15px;
+    border-radius: 50%;
   }
 }
 
